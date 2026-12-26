@@ -110,7 +110,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Gelesen</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select></div>
 <main id="shelf"></main>
-<footer id="version">Version 2.2</footer>
+<footer id="version">Version 2.3</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -185,8 +185,8 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <script>
 // Google-Books-API-Schlüssel zwischen die Anführungszeichen setzen:
 const GKEY='AIzaSyBhjOcg-t-cF0JYHYQ6Kl32fpsTHNFl3JM';
-// Adresse des Cloudflare-Workers (worker.js). Solange sie leer ist, bleibt „Geräte verbinden“ ausgeblendet:
-const SERVER='';
+// Adresse des Cloudflare-Workers (worker.js). Ohne Adresse ist „Geräte verbinden“ ausgeblendet:
+const SERVER='https://buecher-sync.9cv6swhts7.workers.dev';
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 let books=[],cfg=load('cfg',{}),cur,stars=0,picked='',choices=[],timer;

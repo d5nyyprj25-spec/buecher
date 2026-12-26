@@ -9,6 +9,8 @@ Private Web-App für gelesene Bücher: https://d5nyyprj25-spec.github.io/buecher
 
 ## Worker einrichten
 
+Bereits eingerichtet: Worker `buecher-sync` mit D1-Datenbank `buecher` (Speicherort EU). Nach Änderungen an `worker.js` muss der Code bei Cloudflare neu bereitgestellt werden. Zum Neuaufsetzen:
+
 1. Cloudflare: D1-Datenbank anlegen, z. B. `buecher`. Tabellen legt der Worker selbst an.
 2. Neuen Worker anlegen, Inhalt durch `worker.js` ersetzen, bereitstellen.
 3. Beim Worker unter „Bindings“ die D1-Datenbank mit dem Namen `DB` hinzufügen.
