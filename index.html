@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bücher">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACg0lEQVR4nO3YsVEbURRAUeNxCc5JHBK4AzKV4IiInGrIKYASnLkDAkJKoAinGptrS8tffSSdE+++We1c/TezF5c3m0/wls+zH4CPSxwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIH6cvsB1jFrx9fR426fnwdNeronFocA7PYHnieiVgrpJOKY/ixcYDJH9lJxcFY4iCJgyQOkjhI4iCd2kewY/R8//DvC67ubg/zJH8Qx0z/zWL7ssMnYq2QxDHNjsfG4uvfb/5aWfybZ23i8zEzjnf+FWZt4vNhrZCmxTFqgx5+E58PJwdJHCRxkMRBEgdJHKT5X0iP18/v33a/ePP0st6TrEQcS+yVxfYtx5WItUISx94WHBtD7j08cZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRykaXFc3d0On3P9+Dpk5t+2J2+eXhbP2b533zcw6o3tzslBuri82aw0+vn+YaXJvGn40eLkIImDJA6SOEjiIImDJA6SOEgrfgTj2Dk5SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIg/Qae6Tz8GdM3oAAAAABJRU5ErkJggg==">
+<title>Bücherregal</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f3;--card:#fff;--fill:#e7ece8;--ink:#14201a;--mute:#66736c;--green:#1f5c46;--on:#fff;--gold:#c48a1f}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1713;--card:#19241e;--fill:#243129;--ink:#eaf0ec;--mute:#98a89f;--green:#77c6a2;--on:#0c1a13;--gold:#e6b85f}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif;padding:0 16px calc(env(safe-area-inset-bottom) + 110px)}
+header{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -16px;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px}
+.top{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:32px;letter-spacing:-.5px;margin:0}h2{margin:0 0 12px;font-size:22px}
+button,input,textarea,.btn{font:inherit;border:0;border-radius:14px;padding:13px 14px;background:var(--fill);color:var(--ink)}
+input,textarea{width:100%;-webkit-appearance:none}
+button:active{transform:scale(.97)}
+.main{background:var(--green);color:var(--on);font-weight:600}
+.row{display:flex;gap:8px;margin-bottom:10px}.row>*{flex:1;min-width:0;text-align:center}.row button[type=submit]{flex:0 0 auto}
+#count{color:var(--mute);font-size:14px;margin:0 0 10px}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:18px 12px}
+.book{display:flex;flex-direction:column;justify-content:flex-start;gap:6px;background:none;padding:0;text-align:left;border-radius:8px}
+.book img,.ph{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px 10px 10px 4px;box-shadow:0 6px 14px #0003}
+.ph{display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden;background:var(--green);color:var(--on);font:600 13px Georgia,serif;text-align:center}
+.book strong{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+small{color:var(--mute);display:block;font-size:12px}.stars{color:var(--gold);font-size:13px}
+#shelf small{display:none}#shelf .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:60px 20px}
+#hits .book{flex-direction:row;gap:12px;width:100%;padding:8px 0}#hits img,#hits .ph{width:52px;flex:none;font-size:0}
+#fab{position:fixed;z-index:3;right:20px;bottom:calc(env(safe-area-inset-bottom) + 20px);width:64px;height:64px;padding:0;border-radius:32px;font-size:34px;font-weight:300;box-shadow:0 8px 20px #0005}
+dialog{border:0;padding:20px 16px calc(env(safe-area-inset-bottom) + 16px);margin:auto auto 0;width:100%;max-width:520px;max-height:92vh;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink)}
+dialog[open]{animation:up .25s ease-out}@keyframes up{from{transform:translateY(40%)}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+dialog::backdrop{background:#0007}
+dialog label{display:block;margin:12px 0 0;color:var(--mute);font-size:13px}dialog label input,dialog label textarea{margin-top:4px}
+label.btn{margin:0!important;color:var(--ink)!important;font-size:16px!important}
+#rate{display:flex;justify-content:center}#rate button{background:none;padding:4px 8px;font-size:38px;color:var(--gold)}
+#reader{margin-bottom:10px;border-radius:16px;overflow:hidden}
+#toast{position:fixed;left:16px;right:96px;bottom:calc(env(safe-area-inset-bottom) + 30px);z-index:3;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px}#toast:empty{display:none}
+footer{color:var(--mute);font-size:12px;text-align:center;margin-top:12px}
+</style>
+</head>
+<body>
+<header><div class="top"><h1>Regal</h1><button id="settings" aria-label="Einstellungen">⚙︎</button></div>
+<input id="filter" type="search" placeholder="Im Regal suchen" style="margin-top:10px"></header>
+<p id="count"></p>
+<div id="shelf"></div>
+<button id="fab" class="main" aria-label="Buch hinzufügen">+</button>
+<div id="toast" role="status"></div>
+
+<dialog id="add">
+<h2>Buch hinzufügen</h2>
+<div class="row"><button class="main" id="scan">Barcode scannen</button></div>
+<form class="row" id="search"><input id="q" placeholder="Titel, Autor oder ISBN"><button type="submit">Suchen</button></form>
+<div id="reader"></div>
+<div id="scanTools" hidden class="row"><button id="stop">Abbrechen</button><label class="btn">Foto wählen<input type="file" accept="image/*" id="photo" hidden></label></div>
+<p id="msg" role="status"></p>
+<div id="hits"></div>
+<div class="row"><button id="manual">Von Hand eintragen</button><button id="addClose">Schließen</button></div>
+</dialog>
+<dialog id="edit">
+<h2 id="eHead"></h2>
+<label>Titel<input id="title"></label>
+<label>Autor<input id="author"></label>
+<label>ISBN<input id="isbn" inputmode="numeric"></label>
+<label>Gelesen am<input id="date" type="date"></label>
+<label>Bewertung</label><div id="rate"></div>
+<label>Deine Notiz<textarea id="note" rows="3"></textarea></label>
+<label>Klappentext<textarea id="desc" rows="5"></textarea></label>
+<div class="row" style="margin-top:12px"><button class="main" id="save">Speichern</button><button id="close">Schließen</button><button id="del">Löschen</button></div>
+</dialog>
+
+<dialog id="cfg">
+<h2>Einstellungen</h2>
+<label>Google-Books-API-Schlüssel<input id="gkey" autocapitalize="off"></label>
+<label>Worker-Adresse<input id="url" type="url" placeholder="https://…workers.dev"></label>
+<label>Passwort (TOKEN im Worker)<input id="token" type="password"></label>
+<div class="row" style="margin-top:12px"><button class="main" id="cfgSave">Speichern</button><button id="export">Backup laden</button></div>
+<form method="dialog" class="row"><button>Schließen</button></form>
+<footer>Version 1.1</footer>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let books=load('books',[]),cfg=load('cfg',{}),cur,stars=0,scanner;
+let timer;const msg=t=>{if($('add').open)return $('msg').textContent=t;$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3000)};
+const store=()=>localStorage.setItem('books',JSON.stringify(books));
+
+function card(b,fn){
+  const el=document.createElement('button');el.className='book';
+  const img=document.createElement(b.cover?'img':'div');
+  if(b.cover){img.src=b.cover;img.alt=''}else{img.className='ph';img.textContent=b.title}
+  const t=document.createElement('div');
+  const add=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;t.append(e)};
+  add('strong',b.title);add('small',b.author||'');
+  if(b.rating)add('div','★'.repeat(b.rating),'stars');
+  if(b.note)add('small',b.note.slice(0,80));
+  el.append(img,t);el.onclick=fn;return el;
+}
+function render(){
+  const f=$('filter').value.toLowerCase();
+  const list=books.filter(b=>!b.deleted&&(b.title+b.author+b.note).toLowerCase().includes(f))
+    .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  $('shelf').replaceChildren(...list.map(b=>card(b,()=>open(b))));
+  const n=books.filter(b=>!b.deleted).length;$('count').textContent=n+(n===1?' Buch':' Bücher');
+  if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent=f?'Nichts gefunden.':'Noch leer. Tippe auf + und scanne dein erstes Buch.';$('shelf').append(e)}
+}
+function drawStars(){
+  $('rate').replaceChildren(...[1,2,3,4,5].map(n=>{const s=document.createElement('button');s.textContent=n<=stars?'★':'☆';s.ariaLabel=n+' Sterne';s.onclick=()=>{stars=n===stars?0:n;drawStars()};return s}));
+}
+function open(b){
+  cur=b;const known=books.some(x=>x.id===b.id);
+  $('eHead').textContent=known?'Buch bearbeiten':'Neues Buch';$('del').hidden=!known;
+  for(const k of['title','author','isbn','note','desc'])$(k).value=b[k]||'';
+  $('date').value=known?b.date||'':new Date().toLocaleDateString('sv');
+  stars=b.rating||0;drawStars();$('edit').showModal();
+}
+$('save').onclick=()=>{
+  if(!$('title').value.trim())return $('title').focus();
+  const b={...cur,rating:stars,updated:Date.now()};
+  for(const k of['title','author','isbn','note','desc','date'])b[k]=$(k).value.trim();
+  books=books.filter(x=>x.id!==b.id).concat(b);store();render();
+  $('edit').close();$('add').close();msg('Gespeichert');sync();
+};
+$('del').onclick=()=>{
+  if($('del').textContent==='Löschen')return $('del').textContent='Wirklich?';
+  books=books.map(x=>x.id===cur.id?{id:x.id,deleted:true,updated:Date.now()}:x);
+  store();render();$('edit').close();sync();
+};
+$('edit').onclose=()=>$('del').textContent='Löschen';
+$('close').onclick=()=>$('edit').close();
+const blank=o=>({id:crypto.randomUUID(),title:'',author:'',isbn:'',note:'',desc:'',cover:'',...o});
+$('manual').onclick=()=>open(blank());
+
+async function google(q){
+  const r=await fetch('https://www.googleapis.com/books/v1/volumes?maxResults=8&country=DE&q='+encodeURIComponent(q)+(cfg.gkey?'&key='+encodeURIComponent(cfg.gkey):''));
+  if(!r.ok)throw 0;
+  return((await r.json()).items||[]).map(({volumeInfo:v})=>blank({title:v.title,author:(v.authors||[]).join(', '),
+    isbn:(v.industryIdentifiers||[]).find(i=>i.type==='ISBN_13')?.identifier||'',
+    desc:(v.description||'').replace(/<[^>]+>/g,''),cover:(v.imageLinks?.thumbnail||'').replace('http:','https:')}));
+}
+async function openLib(q){
+  const r=await fetch('https://openlibrary.org/search.json?limit=8&fields=key,title,author_name,cover_i&q='+encodeURIComponent(q));
+  if(!r.ok)throw 0;
+  return(await r.json()).docs.map(d=>blank({title:d.title,author:(d.author_name||[]).join(', '),work:d.key,
+    cover:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg`:''}));
+}
+async function find(text){
+  const code=text.replace(/[\s-]/g,''),isbn=/^(\d{13}|\d{9}[\dXx])$/.test(code)?code:'';
+  msg('Suche …');$('hits').replaceChildren();
+  let res=[];
+  try{res=await google(isbn?'isbn:'+isbn:text)}catch{}
+  if(!res.length)try{res=await openLib(isbn?'isbn:'+isbn:text)}catch{return msg('Datenbank nicht erreichbar. Prüfe Netz und API-Schlüssel.')}
+  if(!res.length){msg('Kein Treffer. Du kannst das Buch von Hand eintragen.');if(isbn)open(blank({isbn}));return}
+  if(isbn)res.forEach(b=>b.isbn=isbn);
+  msg('Wähle das passende Buch:');
+  $('hits').replaceChildren(...res.map(b=>card(b,async()=>{
+    if(!b.desc&&b.work)try{const d=(await(await fetch(`https://openlibrary.org${b.work}.json`)).json()).description;b.desc=d?.value||d||''}catch{}
+    delete b.work;open(b);
+  })));
+}
+$('search').onsubmit=e=>{e.preventDefault();if($('q').value.trim())find($('q').value.trim())};
+
+const newScanner=()=>new Html5Qrcode('reader',{formatsToSupport:[Html5QrcodeSupportedFormats.EAN_13],verbose:false});
+async function stop(){try{await scanner.stop()}catch{}$('reader').replaceChildren();$('scanTools').hidden=true}
+$('scan').onclick=async()=>{
+  await stop();$('scanTools').hidden=false;msg('Halte den Barcode auf der Rückseite vor die Kamera.');
+  try{
+    scanner=newScanner();
+    await scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:280,height:140}},async c=>{
+      if(!/^97[89]/.test(c))return;
+      scanner.pause();await stop();find(c);
+    });
+  }catch{msg('Kamera nicht verfügbar. Wähle stattdessen ein Foto vom Barcode.')}
+};
+$('stop').onclick=()=>{stop();msg('')};
+$('photo').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  await stop();
+  try{scanner=newScanner();find(await scanner.scanFile(f,false))}
+  catch{msg('Kein Barcode erkannt. Fotografiere näher und gerade.')}
+  e.target.value='';
+};
+
+async function sync(){
+  if(!cfg.url||!cfg.token)return;
+  try{
+    const r=await fetch(cfg.url.replace(/\/$/,''),{method:'POST',headers:{Authorization:'Bearer '+cfg.token,'Content-Type':'application/json'},body:JSON.stringify(books)});
+    if(!r.ok)throw 0;
+    const remote=await r.json(),map=new Map(books.map(b=>[b.id,b]));
+    for(const b of remote)if(!map.has(b.id)||b.updated>map.get(b.id).updated)map.set(b.id,b);
+    books=[...map.values()];store();render();
+  }catch{msg('Online-Sicherung fehlgeschlagen. Lokal ist alles gespeichert.')}
+}
+$('settings').onclick=()=>{for(const k of['gkey','url','token'])$(k).value=cfg[k]||'';$('cfg').showModal()};
+$('cfgSave').onclick=()=>{for(const k of['gkey','url','token'])cfg[k]=$(k).value.trim();localStorage.setItem('cfg',JSON.stringify(cfg));$('cfg').close();sync()};
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(books,null,2)],{type:'application/json'}));a.download='buecher-backup.json';a.click()};
+$('filter').oninput=render;
+$('fab').onclick=()=>{$('q').value='';$('msg').textContent='';$('hits').replaceChildren();$('add').showModal()};
+$('addClose').onclick=()=>$('add').close();
+$('add').onclose=()=>stop();
+render();sync();
+</script>
+</body>
+</html>
