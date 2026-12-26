@@ -46,7 +46,8 @@ header{padding:calc(env(safe-area-inset-top) + 20px) 0 4px}
 .shelf h3 span{font:15px -apple-system,system-ui,sans-serif;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:22px 16px}
 .book{min-height:0;padding:0;background:none;border-radius:4px;text-align:left;min-width:0;display:flex;flex-direction:column;justify-content:flex-start}
-.stand{position:relative;aspect-ratio:2/3;display:flex;align-items:flex-end;margin-bottom:20px}
+.stand{position:relative;flex:none;width:100%;height:0;padding-top:150%;margin-bottom:20px}
+.stand>.cover{position:absolute;left:0;bottom:0}
 .stand::before,.stand::after{content:"";position:absolute;left:-100vw;right:-100vw}
 .stand::before{top:100%;height:9px;background:linear-gradient(var(--board) 0 55%,var(--edge) 55%)}
 .stand::after{top:calc(100% + 9px);height:7px;background:linear-gradient(color-mix(in srgb,var(--bg),#000 16%),var(--bg))}
@@ -78,10 +79,12 @@ label{display:block;margin-top:16px;font-size:15px;color:var(--mute)}label>input
 #reader{border-radius:16px;overflow:hidden;margin-top:12px}#reader video{display:block}
 #msg{margin:16px 0 4px}#msg:empty{display:none}
 #hits .book{flex-direction:row;align-items:center;gap:14px;width:100%;padding:12px 0;border-radius:0;border-bottom:1px solid var(--fill)}
-#hits .stand{width:56px;flex:none;margin:0}#hits .stand::before,#hits .stand::after{display:none}
+#hits .stand{width:56px;padding-top:84px;margin:0}#hits .stand::before,#hits .stand::after{display:none}
 #hits .label{min-width:0}#hits strong{font-size:17px}#hits small{font-size:15px}
 
 .hero{display:flex;gap:20px;align-items:flex-end}
+#vClose{position:absolute;top:16px;right:16px}#view{padding-top:28px}#view .hero h2{padding-top:44px}
+#vEdit{display:block;width:100%;margin-top:22px;text-align:center;font-weight:600}
 .hero .pic{width:min(38%,170px);flex:none}
 .hero h2{margin-bottom:6px}.hero p{margin:0 0 6px;color:var(--mute)}.hero .stars{font-size:20px}
 #view h3{font-size:18px;margin:26px 0 8px}
@@ -97,7 +100,7 @@ label{display:block;margin-top:16px;font-size:15px;color:var(--mute)}label>input
 #covers .btn{aspect-ratio:2/3;background:var(--fill);display:grid;place-items:center;align-content:center;gap:6px;text-align:center;font-size:14px;line-height:1.25;border-radius:4px}
 summary{padding:14px 0;margin-top:10px;color:var(--green);font-weight:600;cursor:pointer}details label:first-of-type{margin-top:0}
 section+section{margin-top:28px}#cfg h3{font-size:18px}
-footer{color:var(--mute);font-size:13px;text-align:center;margin-top:32px}
+footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-webkit-user-select:none;touch-action:manipulation;color:var(--mute);font-size:13px;text-align:center;margin-top:18px}
 </style>
 </head>
 <body>
@@ -105,12 +108,12 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:32px}
 <p id="count"></p></header>
 <div id="tools"><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Gelesen</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select></div>
 <main id="shelf"></main>
-<footer>Version 2.0</footer>
+<footer id="version">Version 2.1</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
 <dialog id="add" aria-labelledby="addH">
-<div class="head"><h2 id="addH">Buch hinzufügen</h2><button id="addClose" class="quiet">Schließen</button></div>
+<div class="head"><h2 id="addH">Buch hinzufügen</h2><button id="addClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <button class="main" id="scan" style="width:100%">Barcode scannen</button>
 <form class="row" id="search"><input id="q" placeholder="Titel, Autor oder ISBN" aria-label="Titel, Autor oder ISBN" enterkeyhint="search"><button type="submit">Suchen</button></form>
 <div id="reader"></div>
@@ -121,15 +124,16 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:32px}
 </dialog>
 
 <dialog id="view" aria-labelledby="vTitle">
-<div class="head"><button id="vEdit" class="quiet" style="padding-left:0">Bearbeiten</button><button id="vClose" class="quiet" style="padding-right:0">Schließen</button></div>
+<button id="vClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="hero"><div class="pic" id="vPic"></div><div><h2 id="vTitle"></h2><p id="vAuthor"></p><div id="vStars" class="stars"></div><p id="vDate"></p></div></div>
+<button id="vEdit">Bearbeiten</button>
 <div id="vNoteBox"><h3>Meine Notiz</h3><p id="vNote" class="prose"></p></div>
 <h3>Klappentext</h3><p id="vDesc" class="prose"></p><iframe id="vFrame" title="Klappentext der Deutschen Nationalbibliothek" sandbox="allow-popups" referrerpolicy="no-referrer" hidden></iframe>
 <button id="vFetch">Klappentext und Cover suchen</button>
 </dialog>
 
 <dialog id="edit" aria-labelledby="eHead">
-<div class="head"><h2 id="eHead"></h2><button id="close" class="quiet">Abbrechen</button></div>
+<div class="head"><h2 id="eHead"></h2><button id="close" class="quiet" style="margin-right:-16px">Abbrechen</button></div>
 <div id="covers"></div>
 <p id="eMsg" class="hint" role="status"></p>
 <label>Gelesen am<input id="date" type="date"></label>
@@ -148,14 +152,14 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:32px}
 </dialog>
 
 <dialog id="cfg" aria-labelledby="cfgH">
-<div class="head"><h2 id="cfgH">Einstellungen</h2><button id="cfgClose" class="quiet">Schließen</button></div>
+<div class="head"><h2 id="cfgH">Einstellungen</h2><button id="cfgClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <section><h3>Fehlendes ergänzen</h3>
 <p class="hint" id="fillMsg"></p>
 <div class="row"><button id="fill">Klappentexte und Cover suchen</button></div></section>
 <section><h3>Backup</h3>
-<p class="hint">Die Bücher liegen nur auf diesem Gerät, solange keine Online-Sicherung eingerichtet ist.</p>
+<p class="hint" id="where"></p>
 <div class="row"><button id="export">Sichern</button><label class="btn">Einspielen<input type="file" accept=".json,application/json" id="import" hidden></label></div></section>
-<section><h3>Online-Sicherung und Google</h3>
+<section id="admin" hidden><h3>Admin</h3>
 <label>Worker-Adresse<input id="url" type="url" placeholder="https://…workers.dev"></label>
 <label>Passwort (TOKEN im Worker)<input id="token" type="password"></label>
 <label>Klappentext-Worker (optional)<input id="blurb" type="url" placeholder="https://…workers.dev"></label>
@@ -501,7 +505,13 @@ $('fill').onclick=async()=>{
   }
   render();gapText();$('fillMsg').textContent=`${n} ${n===1?'Buch':'Bücher'} ergänzt. `+$('fillMsg').textContent;if(n)sync();
 };
-$('settings').onclick=()=>{for(const k of['gkey','url','token','blurb'])$(k).value=cfg[k]||'';if(!$('fill').disabled||!gaps().length||$('fillMsg').textContent==='')gapText();$('cfg').showModal();$('cfg').scrollTop=0};
+// Technische Felder erscheinen erst nach fünfmal Tippen auf die Versionsnummer.
+let taps=0,tapTimer;
+$('version').onclick=()=>{
+  clearTimeout(tapTimer);tapTimer=setTimeout(()=>taps=0,2000);
+  if(++taps===5){taps=0;$('settings').onclick();$('admin').hidden=false;$('admin').scrollIntoView()}
+};
+$('settings').onclick=()=>{$('admin').hidden=true;$('where').textContent=cfg.url&&cfg.token?'Die Online-Sicherung ist auf diesem Gerät eingerichtet.':'Deine Bücher liegen nur auf diesem Gerät. Sichere ab und zu ein Backup.';for(const k of['gkey','url','token','blurb'])$(k).value=cfg[k]||'';if(!$('fill').disabled||!gaps().length||$('fillMsg').textContent==='')gapText();$('cfg').showModal();$('cfg').scrollTop=0};
 $('cfgClose').onclick=()=>$('cfg').close();
 $('cfgSave').onclick=()=>{for(const k of['gkey','url','token','blurb'])cfg[k]=$(k).value.trim();localStorage.setItem('cfg',JSON.stringify(cfg));$('cfg').close();toast('Gespeichert');sync()};
 $('export').onclick=async()=>{
