@@ -25,4 +25,7 @@ Jedes Regal gehört zu einem zufälligen Sync-Code. Auf dem Server liegt nur des
 2. Klappentext: Deutsche Nationalbibliothek (eingebettet, mit Worker gespeichert); Cover: Open Library
 3. Google Books, andere Ausgaben desselben Buchs
 4. Klappentext: Open Library
-5. Von Hand: Cover fotografieren, Rückseite mit „Text scannen“ einlesen
+
+Seitenzahl: Deutsche Nationalbibliothek (exakte Ausgabe), dann Google Books, dann Open Library.
+
+Sonst von Hand: Cover fotografieren, Rückseite mit „Text scannen“ einlesen
