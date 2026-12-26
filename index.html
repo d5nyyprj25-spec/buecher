@@ -79,11 +79,13 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:12px}
 <label>Passwort (TOKEN im Worker)<input id="token" type="password"></label>
 <div class="row" style="margin-top:12px"><button class="main" id="cfgSave">Speichern</button><button id="export">Backup laden</button></div>
 <form method="dialog" class="row"><button>Schließen</button></form>
-<footer>Version 1.1</footer>
+<footer>Version 1.3</footer>
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <script>
+// Google-Books-API-Schlüssel zwischen die Anführungszeichen setzen:
+const GKEY='AIzaSyBhjOcg-t-cF0JYHYQ6Kl32fpsTHNFl3JM';
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 let books=load('books',[]),cfg=load('cfg',{}),cur,stars=0,scanner;
@@ -137,7 +139,7 @@ const blank=o=>({id:crypto.randomUUID(),title:'',author:'',isbn:'',note:'',desc:
 $('manual').onclick=()=>open(blank());
 
 async function google(q){
-  const r=await fetch('https://www.googleapis.com/books/v1/volumes?maxResults=8&country=DE&q='+encodeURIComponent(q)+(cfg.gkey?'&key='+encodeURIComponent(cfg.gkey):''));
+  const r=await fetch('https://www.googleapis.com/books/v1/volumes?maxResults=8&country=DE&q='+encodeURIComponent(q)+((cfg.gkey||GKEY)?'&key='+encodeURIComponent(cfg.gkey||GKEY):''));
   if(!r.ok)throw 0;
   return((await r.json()).items||[]).map(({volumeInfo:v})=>blank({title:v.title,author:(v.authors||[]).join(', '),
     isbn:(v.industryIdentifiers||[]).find(i=>i.type==='ISBN_13')?.identifier||'',
