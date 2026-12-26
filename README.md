@@ -4,7 +4,17 @@ Private Web-App für gelesene Bücher: https://d5nyyprj25-spec.github.io/buecher
 
 - `index.html`: die ganze App. Bücher liegen in IndexedDB auf dem Gerät, optional zusätzlich im eigenen Worker.
 - `literata.woff2`: Schrift (Lizenz in `literata-LICENSE.txt`).
-- `klappentext-worker.js`: optionaler Cloudflare-Worker, mit dem DNB-Klappentexte als Text gespeichert werden.
+- `qr.mjs`: erzeugt den QR-Code ([uqr](https://github.com/unjs/uqr), Lizenz in `qr-LICENSE.txt`).
+- `worker.js`: Cloudflare-Worker für „Geräte verbinden“ und speicherbare DNB-Klappentexte.
+
+## Worker einrichten
+
+1. Cloudflare: D1-Datenbank anlegen, z. B. `buecher`. Tabellen legt der Worker selbst an.
+2. Neuen Worker anlegen, Inhalt durch `worker.js` ersetzen, bereitstellen.
+3. Beim Worker unter „Bindings“ die D1-Datenbank mit dem Namen `DB` hinzufügen.
+4. Adresse des Workers in `index.html` bei `const SERVER` eintragen. Zum Testen reicht der Admin-Bereich der App (fünfmal auf die Versionsnummer tippen).
+
+Jedes Regal gehört zu einem zufälligen Sync-Code. Auf dem Server liegt nur dessen Hash.
 
 ## Woher Klappentext und Cover kommen
 

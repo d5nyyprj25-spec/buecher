@@ -99,7 +99,9 @@ label{display:block;margin-top:16px;font-size:15px;color:var(--mute)}label>input
 #covers [aria-pressed=true]{outline:3px solid var(--green);outline-offset:3px}
 #covers .btn{aspect-ratio:2/3;background:var(--fill);display:grid;place-items:center;align-content:center;gap:6px;text-align:center;font-size:14px;line-height:1.25;border-radius:4px}
 summary{padding:14px 0;margin-top:10px;color:var(--green);font-weight:600;cursor:pointer}details label:first-of-type{margin-top:0}
-section+section{margin-top:28px}#cfg h3{font-size:18px}
+section+section{margin-top:28px}
+#qr{display:block;width:min(70%,240px);margin:18px auto 0;border-radius:12px;background:#fff}#code{font:600 18px/1.5 ui-monospace,Menlo,monospace;text-align:center;margin:12px auto 0;max-width:16ch;user-select:all;-webkit-user-select:all}
+#qrCam{border-radius:16px;overflow:hidden;margin-top:12px}#qrCam video{display:block}#cfg h3{font-size:18px}
 footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-webkit-user-select:none;touch-action:manipulation;color:var(--mute);font-size:13px;text-align:center;margin-top:18px}
 </style>
 </head>
@@ -108,7 +110,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Gelesen</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select></div>
 <main id="shelf"></main>
-<footer id="version">Version 2.1</footer>
+<footer id="version">Version 2.2</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -156,13 +158,25 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <section><h3>Fehlendes ergänzen</h3>
 <p class="hint" id="fillMsg"></p>
 <div class="row"><button id="fill">Klappentexte und Cover suchen</button></div></section>
+<section id="link" hidden><h3>Geräte verbinden</h3>
+<div id="linkOff"><p class="hint">Mit einem Sync-Code siehst du dein Regal auf mehreren Geräten. Ein Konto brauchst du dafür nicht.</p>
+<div class="row"><button id="linkNew" class="main">Sync-Code erstellen</button></div>
+<form id="joinForm" class="row"><input id="codeIn" placeholder="Code eingeben" aria-label="Sync-Code" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button type="submit">Verbinden</button></form>
+<div id="qrCam"></div><div class="row"><button id="qrScan">QR-Code scannen</button></div></div>
+<div id="linkOn" hidden><p class="hint" id="linkState"></p>
+<div class="row"><button id="linkShow">Weiteres Gerät verbinden</button></div>
+<div id="codeBox" hidden><img id="qr" alt="QR-Code mit deinem Sync-Code"><p id="code"></p>
+<p class="hint">Öffne die App auf dem anderen Gerät, gehe in die Einstellungen und scanne dort diesen QR-Code. Bewahre den Code gut auf: Wer ihn kennt, kann dein Regal sehen und ändern.</p>
+<div class="row"><button id="codeCopy">Code kopieren</button></div></div>
+<div class="row"><button id="linkEnd" class="danger">Dieses Gerät trennen</button></div></div>
+<p class="hint" id="linkMsg" role="status"></p></section>
 <section><h3>Backup</h3>
 <p class="hint" id="where"></p>
 <div class="row"><button id="export">Sichern</button><label class="btn">Einspielen<input type="file" accept=".json,application/json" id="import" hidden></label></div></section>
 <section id="admin" hidden><h3>Admin</h3>
-<label>Worker-Adresse<input id="url" type="url" placeholder="https://…workers.dev"></label>
-<label>Passwort (TOKEN im Worker)<input id="token" type="password"></label>
-<label>Klappentext-Worker (optional)<input id="blurb" type="url" placeholder="https://…workers.dev"></label>
+<label>Neuer Worker (Geräte verbinden, Klappentexte)<input id="server" type="url" placeholder="https://…workers.dev"></label>
+<label>Alter Worker: Adresse<input id="url" type="url" placeholder="https://…workers.dev"></label>
+<label>Alter Worker: Passwort (TOKEN)<input id="token" type="password"></label>
 <label>Eigener Google-Books-API-Schlüssel<input id="gkey" autocapitalize="off" autocomplete="off"></label>
 <div class="row"><button class="main" id="cfgSave">Speichern</button></div></section>
 </dialog>
@@ -171,6 +185,8 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <script>
 // Google-Books-API-Schlüssel zwischen die Anführungszeichen setzen:
 const GKEY='AIzaSyBhjOcg-t-cF0JYHYQ6Kl32fpsTHNFl3JM';
+// Adresse des Cloudflare-Workers (worker.js). Solange sie leer ist, bleibt „Geräte verbinden“ ausgeblendet:
+const SERVER='';
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 let books=[],cfg=load('cfg',{}),cur,stars=0,picked='',choices=[],timer;
@@ -197,8 +213,13 @@ function idb(mode,fn){
     };
   });
 }
+// Abgleich-Stand: bis zu welcher Nummer wir den Server kennen und welche Fassung er von uns kennt.
+// Liegt in derselben Transaktion wie die Bücher, damit beides immer zusammenpasst.
+let link={code:'',since:0,seen:{}};
+const server=()=>(cfg.server||SERVER).replace(/\/+$/,'');
+const saveCfg=()=>localStorage.setItem('cfg',JSON.stringify(cfg));
 async function store(){
-  try{await idb('readwrite',s=>s.put(books,'books'))}
+  try{await idb('readwrite',s=>{s.put(link,'link');return s.put(books,'books')})}
   catch{try{localStorage.setItem('books',JSON.stringify(books))}catch{toast('Speichern fehlgeschlagen. Bitte sichere ein Backup.')}}
 }
 
@@ -389,8 +410,8 @@ async function dnb(isbn){
   return list.sort((x,y)=>x.audio-y.audio||!!y.blurb-!!x.blurb)[0]||null;
 }
 async function blurbText(idn){
-  if(!cfg.blurb||!idn)return'';
-  const r=await fetch(cfg.blurb.replace(/\/$/,'')+'/'+idn,{signal:AbortSignal.timeout?.(10000)});
+  if(!server()||!idn)return'';
+  const r=await fetch(server()+'/blurb/'+idn,{signal:AbortSignal.timeout?.(10000)});
   return r.ok?plain(await r.text()).replace(/\s*Quelle\/Source:[\s\S]*$/,''):'';
 }
 const loads=u=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i.naturalWidth>20);i.onerror=()=>ok(false);i.src=u;setTimeout(ok,10000,false)});
@@ -488,6 +509,7 @@ $('photo').onchange=async e=>{
 
 /* ---------- Online-Sicherung, Backup, Einstellungen ---------- */
 async function sync(){
+  if(cfg.code&&server())return syncCode();
   if(!cfg.url||!cfg.token)return;
   try{
     const r=await fetch(cfg.url.replace(/\/$/,''),{method:'POST',headers:{Authorization:'Bearer '+cfg.token,'Content-Type':'application/json'},body:JSON.stringify(books)});
@@ -495,7 +517,107 @@ async function sync(){
     books=merge(books,await r.json());await store();render();
   }catch{toast('Online-Sicherung fehlgeschlagen. Auf dem Gerät ist alles gespeichert.')}
 }
-const gaps=()=>alive().filter(b=>!b.cover||!b.desc&&(!b.blurb||cfg.blurb));
+
+/* Geräte verbinden: Jedes Regal hat einen zufälligen Code (120 Bit). Wer ihn kennt, sieht das Regal. */
+const ABC='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const newCode=()=>[...crypto.getRandomValues(new Uint8Array(24))].map(n=>ABC[n%32]).join('');
+const pretty=c=>c.match(/.{4}/g).join('-');
+function readCode(t){
+  const c=(t.match(/#code=([\w-]+)/)?.[1]||t).toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
+  return /^[0-9A-HJKMNP-TV-Z]{24}$/.test(c)?c:'';
+}
+async function exchange(code,since,list){
+  const r=await fetch(server()+'/sync',{method:'POST',headers:{Authorization:'Bearer '+code,'Content-Type':'application/json'},body:JSON.stringify({since,books:list}),signal:AbortSignal.timeout?.(30000)});
+  if(!r.ok)throw Error(r.status);return r.json();
+}
+let syncing=false,again=false,lastSync=0;
+async function syncCode(){
+  if(syncing){again=true;return}
+  syncing=true;const code=cfg.code;let ok=true;
+  try{
+    if(link.code!==code)link={code,since:0,seen:{}};
+    let more=true;
+    while(more){
+      // Nur Geändertes senden, in Paketen unter der Größengrenze des Servers.
+      const out=[];let size=0;
+      for(const b of books)if(link.seen[b.id]!==(b.updated||0)){
+        const n=new Blob([JSON.stringify(b)]).size;if(out.length&&size+n>1500000)break;
+        out.push({...b,updated:b.updated||0});size+=n;
+      }
+      const r=await exchange(code,link.since,out);
+      if(cfg.code!==code)return;
+      for(const b of out)link.seen[b.id]=b.updated;
+      books=merge(books,r.books);
+      for(const b of r.books)link.seen[b.id]=Math.max(b.updated,link.seen[b.id]||0);
+      link.since=r.rev;await store();
+      more=r.more||books.some(b=>link.seen[b.id]!==(b.updated||0));
+    }
+    lastSync=Date.now();render();
+  }catch{ok=false;toast('Abgleich fehlgeschlagen. Auf dem Gerät ist alles gespeichert.')}
+  finally{syncing=false;drawLink();if(again){again=false;if(ok)sync()}}
+  return ok;
+}
+function drawLink(){
+  $('link').hidden=!server();const on=!!cfg.code;
+  $('linkOff').hidden=on;$('linkOn').hidden=!on;
+  $('linkState').textContent=on?(lastSync?'Verbunden. Zuletzt abgeglichen um '+new Date(lastSync).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr.':'Verbunden. Noch nicht abgeglichen.'):'';
+  $('where').textContent=on||cfg.url&&cfg.token?'Dein Regal wird online gesichert. Ein Backup als Datei schadet trotzdem nicht.':'Deine Bücher liegen nur auf diesem Gerät. Sichere ab und zu ein Backup.';
+}
+$('linkNew').onclick=async()=>{
+  if(!books.length)return $('linkMsg').textContent='Füge zuerst ein Buch hinzu.';
+  $('linkNew').disabled=true;$('linkMsg').textContent='Regal wird hochgeladen …';
+  cfg.code=newCode();saveCfg();const ok=await syncCode();$('linkNew').disabled=false;
+  if(!ok){delete cfg.code;saveCfg();drawLink();return $('linkMsg').textContent='Das hat nicht geklappt. Prüfe die Internetverbindung.'}
+  $('linkMsg').textContent='';showCode();
+};
+async function showCode(){
+  $('codeBox').hidden=false;$('code').textContent=pretty(cfg.code);
+  try{
+    const{renderSVG}=await import('./qr.mjs');
+    $('qr').src='data:image/svg+xml,'+encodeURIComponent(renderSVG(location.origin+location.pathname+'#code='+cfg.code,{border:2}));
+  }catch{$('qr').hidden=true}
+}
+$('linkShow').onclick=()=>$('codeBox').hidden?showCode():$('codeBox').hidden=true;
+$('codeCopy').onclick=async()=>{try{await navigator.clipboard.writeText(pretty(cfg.code));toast('Code kopiert')}catch{getSelection().selectAllChildren($('code'))}};
+$('linkEnd').onclick=()=>{
+  if(!confirm('Dieses Gerät trennen? Die Bücher bleiben hier, werden aber nicht mehr abgeglichen. Ohne den Code und ohne ein anderes verbundenes Gerät kommst du nicht mehr an die Online-Kopie.'))return;
+  delete cfg.code;saveCfg();lastSync=0;$('codeBox').hidden=true;drawLink();
+};
+async function join(text){
+  const code=readCode(text),n=alive().length;
+  if(!code)return $('linkMsg').textContent='Das ist kein gültiger Code. Er hat 24 Zeichen.';
+  if(code===cfg.code)return toast('Dieses Gerät ist schon verbunden.');
+  $('linkMsg').textContent='Suche Regal …';
+  try{
+    if(!(await exchange(code,0,[])).books.length)return $('linkMsg').textContent='Zu diesem Code gibt es kein Regal. Prüfe die Eingabe.';
+  }catch{return $('linkMsg').textContent='Das hat nicht geklappt. Prüfe die Internetverbindung.'}
+  $('linkMsg').textContent='';
+  if(n&&!confirm(`Mit diesem Regal verbinden? ${n===1?'Das Buch':`Die ${n} Bücher`} auf diesem Gerät ${n===1?'wird':'werden'} dazugelegt und ${n===1?'ist':'sind'} dann für alle sichtbar, die den Code haben.`))return;
+  cfg.code=code;saveCfg();$('codeIn').value='';drawLink();
+  if(await syncCode())toast('Verbunden');
+}
+$('joinForm').onsubmit=e=>{e.preventDefault();$('codeIn').blur();join($('codeIn').value)};
+let qrStream;
+function qrStop(){qrStream?.getTracks().forEach(t=>t.stop());qrStream=null;$('qrCam').replaceChildren();$('qrScan').textContent='QR-Code scannen'}
+$('qrScan').onclick=async()=>{
+  if(qrStream)return qrStop();
+  try{
+    const s=qrStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    if(!$('cfg').open)return qrStop();
+    $('qrScan').textContent='Scannen abbrechen';$('linkMsg').textContent='Halte den QR-Code vom anderen Gerät ins Bild.';
+    const v=el('video');v.muted=true;v.playsInline=true;v.srcObject=s;v.style.width='100%';$('qrCam').replaceChildren(v);await v.play();
+    const det=new BarcodeDetectionAPI.BarcodeDetector({formats:['qr_code']});
+    while(qrStream===s){
+      const hit=(await det.detect(v)).map(x=>x.rawValue).find(readCode);
+      if(hit&&qrStream===s){qrStop();return join(hit)}
+      await new Promise(r=>setTimeout(r,200));
+    }
+  }catch{qrStop();$('linkMsg').textContent='Die Kamera ist nicht verfügbar. Gib den Code von Hand ein.'}
+};
+$('cfg').onclose=()=>{qrStop();$('codeBox').hidden=true;$('linkMsg').textContent=''};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg.code)sync()});
+
+const gaps=()=>alive().filter(b=>!b.cover||!b.desc&&(!b.blurb||server()));
 const gapText=()=>{const n=gaps().length;$('fillMsg').textContent=n?`Bei ${n} von ${alive().length} Büchern fehlt der Klappentext oder das Cover.`:'Alle Bücher haben Klappentext und Cover.';$('fill').disabled=!n};
 $('fill').onclick=async()=>{
   const todo=gaps();let n=0,i=0;$('fill').disabled=true;
@@ -511,9 +633,9 @@ $('version').onclick=()=>{
   clearTimeout(tapTimer);tapTimer=setTimeout(()=>taps=0,2000);
   if(++taps===5){taps=0;$('settings').onclick();$('admin').hidden=false;$('admin').scrollIntoView()}
 };
-$('settings').onclick=()=>{$('admin').hidden=true;$('where').textContent=cfg.url&&cfg.token?'Die Online-Sicherung ist auf diesem Gerät eingerichtet.':'Deine Bücher liegen nur auf diesem Gerät. Sichere ab und zu ein Backup.';for(const k of['gkey','url','token','blurb'])$(k).value=cfg[k]||'';if(!$('fill').disabled||!gaps().length||$('fillMsg').textContent==='')gapText();$('cfg').showModal();$('cfg').scrollTop=0};
+$('settings').onclick=()=>{$('admin').hidden=true;drawLink();for(const k of['server','gkey','url','token'])$(k).value=cfg[k]||'';if(!$('fill').disabled||!gaps().length||$('fillMsg').textContent==='')gapText();$('cfg').showModal();$('cfg').scrollTop=0};
 $('cfgClose').onclick=()=>$('cfg').close();
-$('cfgSave').onclick=()=>{for(const k of['gkey','url','token','blurb'])cfg[k]=$(k).value.trim();localStorage.setItem('cfg',JSON.stringify(cfg));$('cfg').close();toast('Gespeichert');sync()};
+$('cfgSave').onclick=()=>{for(const k of['server','gkey','url','token'])cfg[k]=$(k).value.trim();saveCfg();$('cfg').close();toast('Gespeichert');sync()};
 $('export').onclick=async()=>{
   const file=new File([JSON.stringify(books,null,2)],'buecher-backup.json',{type:'application/json'});
   // In der Homescreen-App auf dem iPhone klappt nur das Teilen-Menü zuverlässig.
@@ -539,11 +661,14 @@ for(const d of document.querySelectorAll('dialog:not(#edit)'))d.addEventListener
 
 (async()=>{
   // Bücher aus Version 1 lagen in localStorage; sie werden übernommen und dort nicht gelöscht.
-  let saved=[];try{saved=await idb('readonly',s=>s.get('books'))||[]}catch{}
+  let saved=[];try{saved=await idb('readonly',s=>s.get('books'))||[];link=await idb('readonly',s=>s.get('link'))||link}catch{}
   books=merge(books,merge(saved,load('books',[])));
   render();navigator.storage?.persist?.();
   if(books.length&&!saved.length)await store();
   sync();
+  // Link aus dem QR-Code, falls er mit der normalen Kamera geöffnet wurde
+  const hash=location.hash;
+  if(hash.startsWith('#code=')){history.replaceState(null,'',location.pathname);if(server()){$('settings').onclick();join(hash)}}
 })();
 </script>
 </body>
