@@ -47,6 +47,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:12px}
 <input id="filter" type="search" placeholder="Im Regal suchen" style="margin-top:10px"></header>
 <p id="count"></p>
 <div id="shelf"></div>
+<footer>Version 1.5</footer>
 <button id="fab" class="main" aria-label="Buch hinzufügen">+</button>
 <div id="toast" role="status"></div>
 
@@ -58,16 +59,16 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:12px}
 <div id="scanTools" hidden class="row"><button id="stop">Abbrechen</button><label class="btn">Foto wählen<input type="file" accept="image/*" id="photo" hidden></label></div>
 <p id="msg" role="status"></p>
 <div id="hits"></div>
-<div class="row"><button id="manual">Von Hand eintragen</button><button id="addClose">Schließen</button></div>
+<div class="row"><button id="manual" hidden>Nicht dabei? Selbst eintragen</button><button id="addClose">Schließen</button></div>
 </dialog>
 <dialog id="edit">
 <h2 id="eHead"></h2>
-<label>Titel<input id="title"></label>
-<label>Autor<input id="author"></label>
-<label>ISBN<input id="isbn" inputmode="numeric"></label>
 <label>Gelesen am<input id="date" type="date"></label>
 <label>Bewertung</label><div id="rate"></div>
 <label>Deine Notiz<textarea id="note" rows="3"></textarea></label>
+<label>Titel<input id="title"></label>
+<label>Autor<input id="author"></label>
+<label>ISBN<input id="isbn" inputmode="numeric"></label>
 <label>Klappentext<textarea id="desc" rows="5"></textarea></label>
 <div class="row" style="margin-top:12px"><button class="main" id="save">Speichern</button><button id="close">Schließen</button><button id="del">Löschen</button></div>
 </dialog>
@@ -79,10 +80,10 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin-top:12px}
 <label>Passwort (TOKEN im Worker)<input id="token" type="password"></label>
 <div class="row" style="margin-top:12px"><button class="main" id="cfgSave">Speichern</button><button id="export">Backup laden</button></div>
 <form method="dialog" class="row"><button>Schließen</button></form>
-<footer>Version 1.3</footer>
+
 </dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/barcode-detector@3.0.8/dist/iife/ponyfill.min.js"></script>
 <script>
 // Google-Books-API-Schlüssel zwischen die Anführungszeichen setzen:
 const GKEY='AIzaSyBhjOcg-t-cF0JYHYQ6Kl32fpsTHNFl3JM';
@@ -116,7 +117,7 @@ function drawStars(){
 }
 function open(b){
   cur=b;const known=books.some(x=>x.id===b.id);
-  $('eHead').textContent=known?'Buch bearbeiten':'Neues Buch';$('del').hidden=!known;
+  $('eHead').textContent=b.title||'Neues Buch';$('del').hidden=!known;
   for(const k of['title','author','isbn','note','desc'])$(k).value=b[k]||'';
   $('date').value=known?b.date||'':new Date().toLocaleDateString('sv');
   stars=b.rating||0;drawStars();$('edit').showModal();
@@ -136,7 +137,7 @@ $('del').onclick=()=>{
 $('edit').onclose=()=>$('del').textContent='Löschen';
 $('close').onclick=()=>$('edit').close();
 const blank=o=>({id:crypto.randomUUID(),title:'',author:'',isbn:'',note:'',desc:'',cover:'',...o});
-$('manual').onclick=()=>open(blank());
+$('manual').onclick=()=>{const q=$('q').value.trim();open(blank(/^[\d\s-]{10,}[Xx]?$/.test(q)?{isbn:q.replace(/[\s-]/g,'')}:{title:q}))};
 
 async function google(q){
   const r=await fetch('https://www.googleapis.com/books/v1/volumes?maxResults=8&country=DE&q='+encodeURIComponent(q)+((cfg.gkey||GKEY)?'&key='+encodeURIComponent(cfg.gkey||GKEY):''));
@@ -153,7 +154,7 @@ async function openLib(q){
 }
 async function find(text){
   const code=text.replace(/[\s-]/g,''),isbn=/^(\d{13}|\d{9}[\dXx])$/.test(code)?code:'';
-  msg('Suche …');$('hits').replaceChildren();
+  msg('Suche …');$('manual').hidden=false;$('hits').replaceChildren();
   let res=[];
   try{res=await google(isbn?'isbn:'+isbn:text)}catch{}
   if(!res.length)try{res=await openLib(isbn?'isbn:'+isbn:text)}catch{return msg('Datenbank nicht erreichbar. Prüfe Netz und API-Schlüssel.')}
@@ -167,25 +168,35 @@ async function find(text){
 }
 $('search').onsubmit=e=>{e.preventDefault();if($('q').value.trim())find($('q').value.trim())};
 
-const newScanner=()=>new Html5Qrcode('reader',{formatsToSupport:[Html5QrcodeSupportedFormats.EAN_13],verbose:false});
-async function stop(){try{await scanner.stop()}catch{}$('reader').replaceChildren();$('scanTools').hidden=true}
+let stream,run=0;
+const reader=()=>new BarcodeDetectionAPI.BarcodeDetector({formats:['ean_13']});
+const isbnFrom=r=>r.map(x=>x.rawValue).find(v=>/^97[89]\d{10}$/.test(v));
+function stop(){run++;stream?.getTracks().forEach(t=>t.stop());stream=null;$('reader').replaceChildren();$('scanTools').hidden=true}
 $('scan').onclick=async()=>{
-  await stop();$('scanTools').hidden=false;msg('Halte den Barcode auf der Rückseite vor die Kamera.');
+  stop();const mine=run;$('scanTools').hidden=false;msg('Kamera startet …');
   try{
-    scanner=newScanner();
-    await scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:280,height:140}},async c=>{
-      if(!/^97[89]/.test(c))return;
-      scanner.pause();await stop();find(c);
-    });
-  }catch{msg('Kamera nicht verfügbar. Wähle stattdessen ein Foto vom Barcode.')}
+    const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}});
+    if(mine!==run)return s.getTracks().forEach(t=>t.stop());
+    stream=s;
+    const v=document.createElement('video');v.muted=true;v.playsInline=true;v.srcObject=s;v.style.width='100%';
+    $('reader').replaceChildren(v);await v.play();
+    const det=reader();msg('Halte den Barcode ins Bild. Er wird automatisch erkannt.');
+    while(mine===run){
+      const code=isbnFrom(await det.detect(v));
+      if(code&&mine===run){stop();return find(code)}
+      await new Promise(r=>setTimeout(r,150));
+    }
+  }catch{if(mine===run){stop();msg('Scannen nicht möglich. Tippe die Zahl unter dem Barcode ins Suchfeld.')}}
 };
 $('stop').onclick=()=>{stop();msg('')};
 $('photo').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
-  await stop();
-  try{scanner=newScanner();find(await scanner.scanFile(f,false))}
-  catch{msg('Kein Barcode erkannt. Fotografiere näher und gerade.')}
-  e.target.value='';
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  stop();msg('Lese Foto …');
+  try{
+    const code=isbnFrom(await reader().detect(f));
+    if(code)return find(code);
+  }catch{}
+  msg('Kein Barcode erkannt. Tippe die Zahl unter dem Barcode ins Suchfeld.');
 };
 
 async function sync(){
@@ -202,7 +213,7 @@ $('settings').onclick=()=>{for(const k of['gkey','url','token'])$(k).value=cfg[k
 $('cfgSave').onclick=()=>{for(const k of['gkey','url','token'])cfg[k]=$(k).value.trim();localStorage.setItem('cfg',JSON.stringify(cfg));$('cfg').close();sync()};
 $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(books,null,2)],{type:'application/json'}));a.download='buecher-backup.json';a.click()};
 $('filter').oninput=render;
-$('fab').onclick=()=>{$('q').value='';$('msg').textContent='';$('hits').replaceChildren();$('add').showModal()};
+$('fab').onclick=()=>{$('q').value='';$('msg').textContent='';$('hits').replaceChildren();$('manual').hidden=true;$('add').showModal()};
 $('addClose').onclick=()=>$('add').close();
 $('add').onclose=()=>stop();
 render();sync();
