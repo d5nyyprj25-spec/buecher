@@ -28,4 +28,6 @@ Jedes Regal gehört zu einem zufälligen Sync-Code. Auf dem Server liegt nur des
 
 Seitenzahl: Deutsche Nationalbibliothek (exakte Ausgabe), dann Google Books, dann Open Library.
 
+Genre: Kategorien von Google und Angaben der Deutschen Nationalbibliothek, zugeordnet über die Tabelle `GENRES` in `index.html`.
+
 Sonst von Hand: Cover fotografieren, Rückseite mit „Text scannen“ einlesen
