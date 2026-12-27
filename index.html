@@ -106,7 +106,15 @@ dialog{border:0;padding:24px 20px calc(env(safe-area-inset-bottom) + 20px);margi
 dialog:focus{outline:0}
 dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(60px);opacity:0}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
-dialog::backdrop{background:#06100baa}
+dialog::backdrop{background:#06100baa;opacity:var(--dim,1)}
+/* Am Handy: Griff zum Herunterwischen statt X */
+.grab{display:none}
+@media(pointer:coarse){
+dialog:not(#edit){padding-top:0}
+.grab{display:grid;place-items:center;position:sticky;top:0;z-index:3;width:calc(100% + 40px);height:32px;min-height:0;margin:0 -20px;padding:0;border-radius:0;background:var(--card)}
+.grab::before{content:"";width:40px;height:5px;border-radius:3px;background:var(--mute);opacity:.55}
+dialog .round[aria-label="Schließen"]{display:none}
+}
 .head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
 label{display:block;margin-top:16px;font-size:15px;color:var(--mute)}label>input,label>textarea{margin-top:6px;color:var(--ink)}
 .btn{margin:0;color:var(--ink);font-size:16px}
@@ -119,7 +127,7 @@ label{display:block;margin-top:16px;font-size:15px;color:var(--mute)}label>input
 #hits .label{min-width:0}#hits strong{font-size:17px}#hits small{font-size:15px}
 
 .hero{display:flex;gap:20px;align-items:flex-end}
-#vClose{position:absolute;top:16px;right:16px}#view{padding-top:28px}#view .hero h2{padding-top:44px}
+#vClose{position:absolute;top:16px;right:16px}@media(pointer:fine){#view{padding-top:28px}#view .hero h2{padding-top:44px}}@media(pointer:coarse){#view .hero{margin-top:6px}}
 #vActs{margin-top:22px}#vActs button{font-weight:600}
 .hero .pic{width:min(38%,170px);flex:none}
 .hero h2{margin-bottom:6px}.hero p{margin:0 0 6px;color:var(--mute)}.hero .stars{font-size:20px}
@@ -147,7 +155,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.3</footer>
+<footer id="version">Version 3.4</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -961,6 +969,38 @@ $('fab').onclick=()=>{$('q').value='';$('msg').textContent='';$('hits').replaceC
 $('addClose').onclick=()=>$('add').close();
 $('add').onclose=()=>{search++;stop()};
 for(const d of document.querySelectorAll('dialog:not(#edit)'))d.addEventListener('click',e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()});
+// Herunterwischen schließt. Das Formular „Bearbeiten“ ist ausgenommen, damit keine Eingaben verloren gehen.
+for(const d of document.querySelectorAll('dialog:not(#edit)')){
+  const grab=el('button','grab');grab.type='button';grab.setAttribute('aria-label','Schließen');grab.onclick=()=>d.close();d.prepend(grab);
+  let from=null,drag=false,dy=0,began=0,busy=false;
+  const calm=matchMedia('(prefers-reduced-motion:reduce)');
+  const reset=()=>{d.style.transform=d.style.transition='';d.style.removeProperty('--dim');busy=false};
+  d.addEventListener('touchstart',e=>{
+    from=!busy&&e.touches.length===1&&(d.scrollTop<=0||e.target===grab)&&!e.target.closest('textarea,select')?e.touches[0]:null;
+    drag=false;dy=0;began=e.timeStamp;
+  },{passive:true});
+  d.addEventListener('touchmove',e=>{
+    if(!from)return;
+    const t=e.touches[0],x=t.clientX-from.clientX,y=t.clientY-from.clientY;
+    if(!drag){
+      if(!x&&!y)return;
+      if(e.touches.length>1||y<=Math.abs(x)){from=null;return} // Scrollen oder seitliches Wischen
+      drag=true;d.style.transition='none';
+    }
+    if(e.cancelable)e.preventDefault();
+    dy=Math.max(0,y);
+    d.style.transform=`translateY(${dy}px)`;d.style.setProperty('--dim',Math.max(0,1-dy/d.offsetHeight));
+  },{passive:false});
+  const end=e=>{
+    if(!from||!drag)return;
+    from=null;drag=false;busy=true;
+    const away=e.type==='touchend'&&(dy>Math.min(140,d.offsetHeight/3)||dy>30&&dy/(e.timeStamp-began)>.35);
+    const ms=calm.matches?0:200;
+    d.style.transition=`transform ${ms}ms ease-out`;d.style.transform=away?'translateY(100%)':'none';d.style.setProperty('--dim',away?0:1);
+    setTimeout(()=>{if(away)d.close();reset()},ms);
+  };
+  d.addEventListener('touchend',end);d.addEventListener('touchcancel',end);
+}
 
 (async()=>{
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
