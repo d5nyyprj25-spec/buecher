@@ -2,6 +2,7 @@
 //   POST /sync         gleicht ein Regal ab. Der Sync-Code im Authorization-Header bestimmt, welches.
 //   POST /share        verwaltet geteilte Regale ({"action":"get|on|off|rename|delete","id":…,"name":…}).
 //   GET  /shared/<T>   liefert nur die Bücher des geteilten Regals zu diesem Link, ohne Notizen.
+//   POST /gift/<T>     reserviert ein Wunschbuch als Geschenk ({"id":…,"on":true|false}). Das eigene Regal erfährt davon nichts.
 //   POST /delete       löscht das Online-Regal samt allen Links.
 //   GET  /blurb/<IDN>  reicht den Klappentext der Deutschen Nationalbibliothek weiter.
 const ORIGIN = 'https://d5nyyprj25-spec.github.io';
@@ -28,6 +29,7 @@ const setup = db => ready ??= db.batch([
   // Bis Version 3.2 gab es genau ein geteiltes Regal pro Nutzer. Sein Link gilt weiter.
   db.prepare("INSERT OR IGNORE INTO lists (shelf, id, name, token) SELECT shelf, 'main', 'Geteiltes Regal', token FROM shares"),
   db.prepare('DELETE FROM shares'),
+  db.prepare('CREATE TABLE IF NOT EXISTS gifts (shelf TEXT, id TEXT, PRIMARY KEY (shelf, id))'),
   // Gelöschte Regale: Andere verbundene Geräte sollen sie nicht versehentlich neu anlegen.
   db.prepare('CREATE TABLE IF NOT EXISTS gone (shelf TEXT PRIMARY KEY)'),
 ]).catch(e => { ready = null; throw e; });
@@ -103,15 +105,34 @@ async function shared(token, since, db) {
   const row = await db.prepare('SELECT shelf, id, name FROM lists WHERE token = ?').bind(token).first();
   if (!row) return fail(404, 'Link nicht aktiv');
   const { results } = await db.prepare('SELECT rev, data FROM books WHERE shelf = ? AND rev > ? ORDER BY rev LIMIT ?').bind(row.shelf, since, PAGE).all();
+  const gifts = new Set((await db.prepare('SELECT id FROM gifts WHERE shelf = ?').bind(row.shelf).all()).results.map(g => g.id));
   const books = results.map(r => JSON.parse(r.data)).filter(b => inList(b, row.id))
-    .map(b => Object.fromEntries(PUBLIC.filter(k => b[k] !== undefined).map(k => [k, b[k]])));
+    .map(b => ({ ...Object.fromEntries(PUBLIC.filter(k => b[k] !== undefined).map(k => [k, b[k]])), ...(b.status === 'wish' && gifts.has(b.id) && { gift: true }) }));
   return json(JSON.stringify({ name: row.name, rev: results.at(-1)?.rev ?? since, more: results.length === PAGE, books }));
+}
+
+// Reservierungen stehen nur in der Antwort von /shared, nie in /sync oder /share. So bleibt das Geschenk eine Überraschung.
+async function gift(token, request, db) {
+  const { id, on } = await request.json().catch(() => ({})) ?? {};
+  if (typeof id !== 'string' || id.length > 100 || typeof on !== 'boolean') return fail(400, 'Ungültige Daten');
+  const row = await db.prepare('SELECT shelf, id FROM lists WHERE token = ?').bind(token).first();
+  if (!row) return fail(404, 'Link nicht aktiv');
+  if (!on) {
+    await db.prepare('DELETE FROM gifts WHERE shelf = ? AND id = ?').bind(row.shelf, id).run();
+    return json('{"gift":false}');
+  }
+  const found = await db.prepare('SELECT data FROM books WHERE shelf = ? AND id = ?').bind(row.shelf, id).first();
+  const book = found && JSON.parse(found.data);
+  if (!book || book.status !== 'wish' || !inList(book, row.id)) return fail(404, 'Kein Wunschbuch');
+  const { meta } = await db.prepare('INSERT OR IGNORE INTO gifts (shelf, id) VALUES (?, ?)').bind(row.shelf, id).run();
+  return meta.changes ? json('{"gift":true}') : fail(409, 'Schon vergeben');
 }
 
 const remove = async (db, shelf) => {
   await db.batch([
     db.prepare('INSERT OR IGNORE INTO gone (shelf) VALUES (?)').bind(shelf),
     db.prepare('DELETE FROM lists WHERE shelf = ?').bind(shelf),
+    db.prepare('DELETE FROM gifts WHERE shelf = ?').bind(shelf),
     db.prepare('DELETE FROM books WHERE shelf = ?').bind(shelf),
   ]);
   return json('{"deleted":true}');
@@ -139,6 +160,11 @@ export default {
       if (request.method === 'GET' && token) {
         await setup(env.DB);
         return await shared(token, Math.max(0, parseInt(searchParams.get('since')) || 0), env.DB);
+      }
+      const wish = pathname.match(/^\/gift\/([0-9a-f]{32})$/)?.[1];
+      if (request.method === 'POST' && wish) {
+        await setup(env.DB);
+        return await gift(wish, request, env.DB);
       }
       const idn = pathname.match(/^\/blurb\/(\d{8,10}[\dX])$/)?.[1];
       if (request.method === 'GET' && idn) return await blurb(idn);

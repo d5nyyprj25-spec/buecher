@@ -61,6 +61,15 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 @media(max-width:374px){#tabs button{font-size:13px;padding:6px 3px}}
 @media(max-width:350px){#tabs button{font-size:12px;padding:6px 1px;letter-spacing:-.02em}}
 
+#findBox{flex-wrap:wrap}#lentAll{flex:1 0 100%}
+.out{color:var(--green)!important;font-weight:600}
+#vGift{display:block;width:100%;margin-top:22px;font-weight:600}#vGift+#vGiftMsg:empty{display:none}#vGift:not([hidden])~#vActs{margin-top:10px}#vLent{margin:0 0 10px}#vLent:empty{display:none}
+#batch{margin-top:8px}#bCam{margin-top:12px;border-radius:16px;overflow:hidden;outline:4px solid transparent;transition:outline-color .5s}#bCam.hit{outline-color:var(--green);transition:none}#bCam video{display:block;max-height:38dvh;object-fit:cover}
+#bList{list-style:none;margin:12px 0 0;padding:0}#bList li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--fill)}#bList div{flex:1;min-width:0}#bList b,#bList small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bList small{color:var(--mute);font-size:14px}#bList button{flex:none;min-height:44px;font-size:15px}
+.goal{background:var(--fill);border-radius:16px;padding:14px 16px;margin-top:20px}#statBody .goal h3{margin:0;padding:0;display:flex;justify-content:space-between;align-items:center;font-size:18px}.goal h3 button{min-height:44px;margin:-8px -16px -8px 0;font-family:-apple-system,system-ui,sans-serif;font-size:15px}.goal p{margin:6px 0 0}
+.goal .track{height:10px;border-radius:5px;background:var(--card);margin-top:12px;overflow:hidden}.goal .track i{display:block;height:100%;border-radius:5px;background:var(--green)}
+.goal form{display:flex;gap:10px;margin-top:10px}.goal input{flex:1;min-width:0;background:var(--card)}
+
 /* Statistik */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}.tiles b{display:block;font:700 34px/1.1 var(--serif)}.tiles span{font-size:14px;color:var(--mute);display:block;line-height:1.3;margin-top:4px}
 #stat h3{font-size:18px;margin:30px 0 10px}
@@ -153,9 +162,9 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <body>
 <header><div class="top"><h1 id="head">Bücherregal</h1><div class="acts"><button id="stats" class="round" aria-label="Lesestatistik"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg></button><button id="settings" class="round" aria-label="Einstellungen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button></div></div>
 <p id="count"></p></header>
-<div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select></div></div>
+<div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><button id="lentAll" hidden></button></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.4</footer>
+<footer id="version">Version 3.5</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -168,14 +177,19 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="msg" role="status"></p>
 <div id="hits"></div>
 <div class="row"><button id="manual" class="quiet" hidden>Nicht dabei? Selbst eintragen</button></div>
+<div class="row" id="batchRow"><button id="batchOn" class="quiet">Mehrere nacheinander scannen</button></div>
+<div id="batch" hidden><label id="bL">Wohin mit den Büchern?</label><div id="bStatus" class="seg" role="group" aria-labelledby="bL"></div>
+<div id="bCam"></div><p id="bMsg" class="hint" role="status"></p><ul id="bList"></ul>
+<div class="row"><button id="bDone" class="main">Fertig</button></div></div>
 </dialog>
 
 <dialog id="view" aria-labelledby="vTitle">
 <button id="vClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="hero"><div class="pic" id="vPic"></div><div><h2 id="vTitle"></h2><p id="vAuthor"></p><div id="vStars" class="stars"></div><p id="vDate"></p><p id="vPages"></p></div></div>
-<button id="vNext" class="main" hidden></button>
+<button id="vNext" class="main" hidden></button><button id="vGift" hidden></button><p id="vGiftMsg" class="hint" role="status"></p>
 <div class="row" id="vActs"><button id="vEdit">Bearbeiten</button><button id="vShare">Buch teilen</button></div>
 <div id="vShelf"><h3>In geteilten Regalen</h3><div id="vLists" class="chips"></div></div>
+<div id="vLendBox"><h3>Verliehen</h3><p id="vLent"></p><div class="chips"><button id="vLend"></button><button id="vBack">Zurückbekommen</button></div></div>
 <div id="vNoteBox"><h3>Meine Notiz</h3><p id="vNote" class="prose"></p></div>
 <h3>Klappentext</h3><p id="vDesc" class="prose"></p><iframe id="vFrame" title="Klappentext der Deutschen Nationalbibliothek" sandbox="allow-popups" referrerpolicy="no-referrer" hidden></iframe>
 <button id="vFetch">Klappentext und Cover suchen</button>
@@ -206,6 +220,15 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <dialog id="stat" aria-labelledby="statH">
 <div class="head"><h2 id="statH">Lesestatistik</h2><button id="statClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="statBody"></div>
+</dialog>
+
+<dialog id="lendDlg" aria-labelledby="lHead">
+<div class="head"><h2 id="lHead">Buch verleihen</h2><button id="lClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<form id="lForm"><label>An wen?<input id="lName" maxlength="60" enterkeyhint="done" autocomplete="off" list="lNames"></label><datalist id="lNames"></datalist>
+<label>Seit<input id="lDate" type="date"></label>
+<p class="hint">Das siehst nur du. In geteilten Regalen erscheint es nicht.</p>
+<p class="hint" id="lMsg" role="status"></p>
+<div class="row"><button type="submit" class="main">Speichern</button></div></form>
 </dialog>
 
 <dialog id="shelfDlg" aria-labelledby="sHead">
@@ -323,6 +346,8 @@ function card(b,fn){
   const c=el('button','book'),s=el('div','stand'),t=el('div','label');
   s.append(picture(b));t.append(el('strong','',b.title),el('small','',b.author||''));
   if(b.rating&&st(b)==='read')t.append(starLine(b.rating));
+  if(isLent(b))t.append(el('small','out','Bei '+b.lent));
+  if(giftShown(b))t.append(el('small','out',myGifts().includes(b.id)?'Schenkst du':'Schon vergeben'));
   t.style.maxWidth='100%';c.append(s,t);c.onclick=fn;return c;
 }
 function starLine(n){const e=el('div','stars','★'.repeat(n));e.setAttribute('role','img');e.setAttribute('aria-label',n+' von 5 Sternen');return e}
@@ -336,7 +361,7 @@ function render(){
     by==='title'?de(a.title,b.title):by==='author'?de(surname(a.author),surname(b.author))||de(a.title,b.title):
     by==='rating'?(b.rating||0)-(a.rating||0)||de(a.title,b.title):(b.date||'').localeCompare(a.date||'')||(b.added||b.updated||0)-(a.added||a.updated||0);
   // Beim Suchen zählt das ganze Regal, sonst nur der offene Reiter.
-  const list=all.filter(b=>f?[b.title,b.author,b.note,b.isbn].join(' ').toLowerCase().includes(f):guest||st(b)===tab).sort(sort);
+  const list=all.filter(b=>f?[b.title,b.author,b.note,b.isbn,isLent(b)?'verliehen '+b.lent:''].join(' ').toLowerCase().includes(f):guest||st(b)===tab).sort(sort);
   const order=Object.keys(STATUS),mixed=f||guest;if(mixed)list.sort((a,b)=>order.indexOf(st(a))-order.indexOf(st(b)));
   const groups=groupBy(list,b=>mixed||tab!=='read'?STATUS[st(b)]:by==='date'?((b.date||'').slice(0,4)||'Ohne Datum'):by==='rating'?(b.rating?'★'.repeat(b.rating):'Ohne Bewertung'):'Gelesen');
   const section=(name,bs,bar)=>{
@@ -353,6 +378,8 @@ function render(){
   $('count').textContent=guest&&all.length?count(all.length)+', nur zum Ansehen':'';
   $('tools').hidden=!all.length;$('stats').hidden=!!guest||!all.some(b=>st(b)==='read');
   $('tabs').hidden=!!guest;
+  const out=all.filter(isLent).length;$('lentAll').hidden=!out;$('lentAll').textContent=`Verliehene Bücher zeigen (${out})`;
+  if(guest&&!f&&all.some(b=>st(b)==='wish'))$('shelf').prepend(giftBar());
   $('tabs').replaceChildren(...Object.keys(TABS).map(k=>{
     const t=el('button','',TABS[k]);t.setAttribute('aria-pressed',!f&&k===tab);
     t.onclick=()=>{tab=k;localStorage.setItem('tab',JSON.stringify(k));$('filter').value='';render();scrollTo(0,0);if(k==='shared'||k==='wish')askShare()};return t;
@@ -370,6 +397,64 @@ function render(){
   }
 }
 
+/* ---------- Verleihen ---------- */
+const isLent=b=>!!b.lent&&st(b)!=='wish';
+const day=d=>{const x=new Date(d+'T12:00');return d&&!isNaN(x)?x.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}):''};
+function drawLent(){
+  const on=isLent(cur);$('vLendBox').hidden=!!guest||st(cur)==='wish';
+  $('vLent').textContent=on?`An ${cur.lent}${day(cur.lentOn)?' seit '+day(cur.lentOn):''}`:'';
+  $('vLend').textContent=on?'Ändern':'Buch verleihen';$('vBack').hidden=!on;
+}
+async function lend(name,date){
+  const id=cur.id;books=books.map(b=>b.id===id?cur={...b,lent:name,lentOn:date,updated:Date.now()}:b);
+  drawLent();render();toast(name?'Gespeichert':'Wieder da');await store();sync();
+}
+$('vLend').onclick=()=>{
+  $('lName').value=cur.lent||'';$('lDate').value=cur.lent&&cur.lentOn||new Date().toLocaleDateString('sv');$('lMsg').textContent='';
+  $('lNames').replaceChildren(...[...new Set(alive().map(b=>b.lent).filter(Boolean))].map(n=>{const o=el('option');o.value=n;return o}));
+  $('lendDlg').showModal();$('lName').focus();
+};
+$('vBack').onclick=()=>lend('','');
+$('lForm').onsubmit=e=>{
+  e.preventDefault();const n=$('lName').value.trim();if(!n)return $('lMsg').textContent='Trag ein, wer das Buch hat.';
+  $('lendDlg').close();lend(n,$('lDate').value);
+};
+$('lClose').onclick=()=>$('lendDlg').close();
+$('lentAll').onclick=()=>{$('filter').value='verliehen';render()};
+
+/* ---------- Geschenke reservieren (nur in geteilten Regalen) ----------
+   Reservierungen erscheinen erst nach „Nachsehen“. Wer den eigenen Link irgendwo zur Probe öffnet, verdirbt sich so nicht die Überraschung. */
+const ownLink=()=>(cfg.lists||[]).some(l=>l.token===guest);
+const myGifts=()=>load('gifts',[]);
+const looking=()=>load('looking',[]).includes(guest);
+const giftShown=b=>!!guest&&!ownLink()&&looking()&&!!b.gift&&st(b)==='wish';
+function look(){if(!looking())localStorage.setItem('looking',JSON.stringify([...load('looking',[]),guest]))}
+function giftBar(){
+  const bar=el('div','shareBar'),own=ownLink();
+  bar.append(el('p','',own?'So sehen andere dein Regal. Ob jemand ein Geschenk reserviert hat, verrät dir die App nicht.':
+    looking()?'Tippe auf ein Buch, um es als Geschenk zu reservieren. Wer es sich wünscht, erfährt davon nichts.':'Möchtest du etwas schenken? Sieh nach, was schon vergeben ist.'));
+  if(!own&&!looking()){const go=el('button','main','Nachsehen');go.onclick=()=>{look();render()};bar.append(go)}
+  return bar;
+}
+function drawGift(text=''){
+  const can=!!guest&&!ownLink()&&st(cur)==='wish',shown=giftShown(cur),mine=myGifts().includes(cur.id);
+  $('vGift').hidden=!can;$('vGift').disabled=false;$('vGift').className=shown?'':'main';
+  $('vGift').textContent=shown?'Reservierung aufheben':'Ich schenke dieses Buch';
+  $('vGiftMsg').textContent=text||(!can?'':shown?(mine?'Du schenkst dieses Buch. Andere sehen, dass es vergeben ist.':'Dieses Buch ist schon vergeben.'):'');
+}
+$('vGift').onclick=async()=>{
+  const b=cur,on=!giftShown(b),mine=myGifts().includes(b.id);
+  if(!on&&!mine&&!confirm('Jemand hat dieses Buch reserviert, vielleicht jemand anderes. Trotzdem aufheben?'))return;
+  $('vGift').disabled=true;let text='';
+  try{
+    const r=await fetch(server()+'/gift/'+guest,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.id,on}),signal:AbortSignal.timeout?.(15000)});
+    if(!r.ok&&r.status!==409)throw r.status;
+    b.gift=on;if(r.ok)localStorage.setItem('gifts',JSON.stringify(myGifts().filter(x=>x!==b.id).concat(on?b.id:[])));
+    look();if(r.status===409&&!mine)text='Dieses Buch hat schon jemand anderes reserviert.';
+  }catch(e){text=e===404?'Dieses Buch steht nicht mehr auf der Wunschliste.':OFFLINE}
+  render();if(cur===b)drawGift(text);
+};
+
 /* ---------- Buch ansehen ---------- */
 function show(b){
   cur=b;$('vPic').replaceChildren(picture(b));
@@ -380,6 +465,7 @@ function show(b){
   const d=read&&b.date&&new Date(b.date+'T12:00');
   $('vDate').textContent=d&&!isNaN(d)?'Gelesen am '+d.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}):read?'':STATUS[st(b)];
   $('vPages').textContent=b.pages?num(b.pages)+' Seiten':'';
+  drawLent();drawGift();
   $('vNoteBox').hidden=!b.note;$('vNote').textContent=b.note||'';
   const framed=!b.desc&&!!b.blurb;
   $('vDesc').hidden=framed;$('vDesc').textContent=b.desc||'Noch kein Klappentext gespeichert.';
@@ -653,6 +739,71 @@ $('photo').onchange=async e=>{
   msg('Kein Barcode erkannt. Tippe die Zahl unter dem Barcode ins Suchfeld.');
 };
 
+/* ---------- Mehrere Bücher nacheinander ----------
+   Jedes erkannte Buch wird sofort gespeichert. Ein Lesedatum bekommt es nicht, sonst stimmt die Statistik nicht. */
+let bRun=0,bStream,bTo='',bSeen=new Set(),bFind=Promise.resolve(),bFill=Promise.resolve();
+function bStop(){bRun++;bStream?.getTracks().forEach(t=>t.stop());bStream=null;$('bCam').replaceChildren()}
+function bMode(on){
+  bStop();bTo='';bSeen=new Set();$('batch').hidden=!on;$('bList').replaceChildren();
+  $('bMsg').textContent=on?'Wähle zuerst einen Bereich, dann startet die Kamera.':'';
+  for(const k of['scan','search','batchRow'])$(k).hidden=on;
+  if(on){stop();search++;msg('');$('hits').replaceChildren();$('manual').hidden=true;bDraw()}
+}
+function bDraw(){
+  $('bStatus').replaceChildren(...Object.entries(STATUS).map(([k,name])=>{
+    const t=el('button','',name);t.type='button';t.setAttribute('aria-pressed',k===bTo);t.onclick=()=>{bTo=k;bDraw();if(!bStream)bScan()};return t;
+  }));
+}
+async function bScan(){
+  bStop();const mine=bRun;$('bMsg').textContent='Kamera startet …';
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}});
+    if(mine!==bRun)return s.getTracks().forEach(t=>t.stop());
+    bStream=s;const v=el('video');v.muted=true;v.playsInline=true;v.srcObject=s;v.style.width='100%';
+    $('bCam').replaceChildren(v);await v.play();
+    const det=reader();$('bMsg').textContent='Halte einen Barcode nach dem anderen ins Bild. Jedes Buch wird sofort gespeichert'+(bTo==='read'?', ohne Lesedatum.':'.');
+    while(mine===bRun){
+      const code=isbnFrom(await det.detect(v));
+      if(code&&mine===bRun&&!bSeen.has(code)){
+        $('bCam').classList.add('hit');setTimeout(()=>$('bCam').classList.remove('hit'),250);bAdd(code,bTo);
+      }
+      await new Promise(r=>setTimeout(r,150));
+    }
+  }catch{if(mine===bRun){bStop();$('bMsg').textContent='Die Kamera ist nicht verfügbar. Tippe oben auf einen Bereich, um es noch einmal zu versuchen.'}}
+}
+function bAdd(isbn,to){
+  bSeen.add(isbn);
+  const li=el('li'),box=el('div'),name=el('b','',isbn),info=el('small','','Suche …'),act=el('button','quiet');act.hidden=true;
+  box.append(name,info);li.append(box,act);$('bList').prepend(li);
+  const offer=(t,fn)=>{act.hidden=!t;act.textContent=t;act.onclick=fn};
+  const run=()=>{info.textContent='Suche …';offer('');bFind=bFind.then(work).catch(()=>{info.textContent='Hat nicht geklappt';offer('Nochmal',run)})};
+  const work=async()=>{
+    const have=alive().find(b=>b.isbn===isbn);
+    if(have){name.textContent=have.title;info.textContent=`Hast du schon (${STATUS[st(have)]})`;return}
+    let hit,down=0;
+    for(const ask of[()=>google('isbn:'+isbn),async()=>[await dnb(isbn)],()=>openLib('isbn:'+isbn)]){
+      try{hit=(await ask()).find(b=>b?.title)}catch{down++}
+      if(hit)break;
+    }
+    if(!hit){
+      info.textContent=down>1?'Buchdatenbanken nicht erreichbar':'Nicht gefunden';
+      return offer(down>1?'Nochmal':'Selbst eintragen',down>1?run:()=>{bStop();open(blank({isbn}))});
+    }
+    const{gid,work,lang,audio,...b}={...hit,isbn,status:to,date:'',added:Date.now(),updated:Date.now()};
+    books=books.concat(b);name.textContent=b.title;info.textContent='Gespeichert unter '+STATUS[to];
+    offer('Entfernen',async()=>{
+      books=books.map(x=>x.id===b.id?{id:x.id,deleted:true,updated:Date.now()}:x);
+      li.remove();bSeen.delete(isbn);render();await store();sync();
+    });
+    render();await store();sync();
+    // Klappentext, Cover und Seiten kommen nach, ohne das Scannen aufzuhalten.
+    bFill=bFill.then(async()=>{if(await complete(b)){await store();render();sync()}}).catch(()=>{});
+  };
+  run();
+}
+$('batchOn').onclick=()=>bMode(true);
+$('bDone').onclick=()=>{if(bTo){tab=bTo;localStorage.setItem('tab',JSON.stringify(tab));render()}$('add').close()};
+
 /* ---------- Online-Sicherung, Backup, Einstellungen ---------- */
 async function sync(){
   if(guest||navigator.onLine===false)return;
@@ -781,7 +932,7 @@ async function askShare(action='get',id,name){
 const OFFLINE='Gerade nicht erreichbar. Prüfe die Internetverbindung.';
 function shareBar(l){
   const bar=el('div','shareBar'),go=el('button','main',l.token?'Link teilen':'Link erstellen'),wish=l.id==='wish';
-  bar.append(el('p','',l.token?(wish?'Wer den Link hat, sieht deine Wunschliste.':'Wer den Link hat, sieht nur diese Bücher.'):wish?'Zeig anderen, was du dir wünschst.':'Kein Link aktiv. Niemand sieht diese Bücher.'),go);
+  bar.append(el('p','',l.token?(wish?'Wer den Link hat, sieht deine Wunschliste und kann Geschenke reservieren.':'Wer den Link hat, sieht nur diese Bücher.'):wish?'Zeig anderen, was du dir wünschst.':'Kein Link aktiv. Niemand sieht diese Bücher.'),go);
   go.onclick=async()=>{
     if(l.token)return send({title:l.name,url:location.origin+location.pathname+'#regal='+l.token},'Link kopiert');
     if(!cfg.code)return needCode();
@@ -855,6 +1006,29 @@ async function visit(token){
 addEventListener('hashchange',()=>{if(/^#(regal|code)=/.test(location.hash))location.reload()});
 
 /* ---------- Statistik ---------- */
+// Das Jahresziel reist als unsichtbarer Eintrag (deleted) in der Bücherliste mit. So landet es ohne Sonderweg im Abgleich und im Backup.
+const goals=()=>books.find(b=>b.id==='goal')?.goal||{};
+async function setGoal(y,n){
+  books=books.filter(b=>b.id!=='goal').concat({id:'goal',deleted:true,goal:{...goals(),[y]:n},updated:Date.now()});
+  drawStats();await store();sync();
+}
+function goalBox(y,done){
+  const box=el('div','goal'),goal=goals()[y]||0,h=el('h3','','Jahresziel '+y),now=new Date(),edit=el('button','quiet',goal?'Ändern':'Festlegen');
+  box.append(h);h.append(edit);
+  const p=el('p');box.append(p);
+  if(!goal)p.textContent=`Wie viele Bücher möchtest du ${y} lesen?`;
+  else if(+y>now.getFullYear())p.textContent=count(goal)+' hast du dir vorgenommen.';
+  else{
+    const a=new Date(+y,0,1),part=(now-a)/(new Date(+y+1,0,1)-a),diff=done-Math.round(goal*part);
+    p.textContent=`${done} von ${count(goal,'Buch','Büchern')}. `+(done>=goal?'Geschafft!':diff>0?`Du bist ${count(diff)} voraus.`:diff<0?`Noch ${count(goal-done)} bis zum Ziel.`:'Du liegst im Plan.');
+    const t=el('div','track'),i=el('i');i.style.width=Math.min(100,done/goal*100)+'%';t.append(i);t.setAttribute('aria-hidden','true');box.append(t);
+  }
+  edit.onclick=()=>{
+    const f=el('form'),n=el('input'),ok=el('button','main','Speichern');n.inputMode='numeric';n.maxLength=3;n.value=goal||'';n.placeholder='Anzahl';n.setAttribute('aria-label','Bücher im Jahr '+y);
+    f.append(n,ok);f.onsubmit=e=>{e.preventDefault();n.blur();setGoal(y,parseInt(n.value)||0)};edit.hidden=true;box.append(f);n.focus();
+  };
+  return box;
+}
 let statYear='',unit='books';
 function drawStats(){
   const read=alive().filter(b=>st(b)==='read'),rated=read.filter(b=>b.rating),dated=read.filter(b=>/^\d{4}-\d\d/.test(b.date||''));
@@ -867,7 +1041,8 @@ function drawStats(){
     tile(num(year.length),`${year.length===1?'Buch':'Bücher'} dieses Jahr`),tile(num(sum(year)),'Seiten dieses Jahr'),
     tile(paged.length?num(Math.round(sum(paged)/paged.length)):'–','Seiten pro Buch'),
     tile(rated.length?(rated.reduce((s,b)=>s+b.rating,0)/rated.length).toLocaleString('de-DE',{maximumFractionDigits:1}):'–',rated.length?'Sterne im Schnitt':'noch nichts bewertet'));
-  const out=[tiles],gap=read.length-paged.length;
+  const out=[tiles,goalBox(now,year.length)],gap=read.length-paged.length;
+  if(new Date().getMonth()===11)out.push(goalBox(String(+now+1),0)); // im Dezember schon fürs neue Jahr
   if(gap)out.push(el('p','hint',`Bei ${count(gap,'Buch','Büchern')} fehlt die Seitenzahl. Du kannst sie in den Einstellungen suchen lassen.`));
   const seg=el('div','seg');seg.style.marginTop='24px';seg.setAttribute('role','group');seg.setAttribute('aria-label','Diagramme zeigen');
   for(const[k,name]of[['books','Bücher'],['pages','Seiten']]){const t=el('button','',name);t.setAttribute('aria-pressed',k===unit);t.onclick=()=>{unit=k;const y=$('stat').scrollTop;drawStats();$('stat').scrollTop=y;$('statBody').querySelector('.seg [aria-pressed=true]').focus({preventScroll:true})};seg.append(t)}
@@ -967,7 +1142,7 @@ $('sort').value=load('sort','date');
 $('sort').onchange=()=>{if(!guest)localStorage.setItem('sort',JSON.stringify($('sort').value));render()};
 $('fab').onclick=()=>{$('q').value='';$('msg').textContent='';$('hits').replaceChildren();$('manual').hidden=true;$('add').showModal()};
 $('addClose').onclick=()=>$('add').close();
-$('add').onclose=()=>{search++;stop()};
+$('add').onclose=()=>{search++;stop();bMode(false)};
 for(const d of document.querySelectorAll('dialog:not(#edit)'))d.addEventListener('click',e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()});
 // Herunterwischen schließt. Das Formular „Bearbeiten“ ist ausgenommen, damit keine Eingaben verloren gehen.
 for(const d of document.querySelectorAll('dialog:not(#edit)')){
