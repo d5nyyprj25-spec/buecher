@@ -17,7 +17,7 @@ Bereits eingerichtet: Worker `buecher-sync` mit D1-Datenbank `buecher` (Speicher
 3. Beim Worker unter „Bindings“ die D1-Datenbank mit dem Namen `DB` hinzufügen.
 4. Adresse des Workers in `index.html` bei `const SERVER` eintragen. Zum Testen reicht der Admin-Bereich der App (fünfmal auf die Versionsnummer tippen).
 
-Jedes Regal gehört zu einem zufälligen Sync-Code. Auf dem Server liegt nur dessen Hash. Der Ansehen-Link hat eine eigene Kennung und liefert weder Notizen noch Lesedatum oder ISBN.
+Jedes Regal gehört zu einem zufälligen Sync-Code. Auf dem Server liegt nur dessen Hash. Der Ansehen-Link hat eine eigene Kennung und liefert nur Bücher mit der Markierung `shared`, ohne Notizen, Lesedatum und ISBN.
 
 ## Woher Klappentext und Cover kommen
 

@@ -1,7 +1,7 @@
 // Cloudflare-Worker für die Bücher-App. Braucht eine D1-Datenbank mit dem Bindungsnamen DB.
 //   POST /sync         gleicht ein Regal ab. Der Sync-Code im Authorization-Header bestimmt, welches.
 //   POST /share        Ansehen-Link abfragen, einschalten oder abschalten ({"action":"get|on|off"}).
-//   GET  /shared/<T>   liefert ein geteiltes Regal zum Ansehen, ohne Notizen.
+//   GET  /shared/<T>   liefert nur die Bücher, die ins geteilte Regal gestellt wurden, ohne Notizen.
 //   POST /delete       löscht das Online-Regal samt Ansehen-Link.
 //   GET  /blurb/<IDN>  reicht den Klappentext der Deutschen Nationalbibliothek weiter.
 const ORIGIN = 'https://d5nyyprj25-spec.github.io';
@@ -81,7 +81,7 @@ async function shared(token, since, db) {
   const row = await db.prepare('SELECT shelf FROM shares WHERE token = ?').bind(token).first();
   if (!row) return fail(404, 'Link nicht aktiv');
   const { results } = await db.prepare('SELECT rev, data FROM books WHERE shelf = ? AND rev > ? ORDER BY rev LIMIT ?').bind(row.shelf, since, PAGE).all();
-  const books = results.map(r => JSON.parse(r.data)).filter(b => !b.deleted)
+  const books = results.map(r => JSON.parse(r.data)).filter(b => b.shared === true && !b.deleted)
     .map(b => Object.fromEntries(PUBLIC.filter(k => b[k] !== undefined).map(k => [k, b[k]])));
   return json(JSON.stringify({ rev: results.at(-1)?.rev ?? since, more: results.length === PAGE, books }));
 }
