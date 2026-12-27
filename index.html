@@ -52,15 +52,14 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 #vFetch{display:block;width:100%;margin-top:16px;text-align:center}
 #vNext{display:block;width:100%;margin-top:22px;text-align:center}#vNext:not([hidden])+#vActs{margin-top:10px}
 
-.switch{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;color:var(--ink);font-size:16px;cursor:pointer}
-.switch input{flex:none;width:52px;height:32px;min-height:0;margin:0;padding:0;border-radius:16px;background:var(--fill);box-shadow:inset 0 0 0 1.5px var(--mute);position:relative;cursor:pointer;transition:background .15s}
-.switch input::after{content:"";position:absolute;top:5px;left:5px;width:22px;height:22px;border-radius:50%;background:var(--mute);transition:transform .15s}
-.switch input:checked{background:var(--green);box-shadow:none}.switch input:checked::after{background:var(--on);transform:translateX(20px)}
-@media(prefers-reduced-motion:reduce){.switch input,.switch input::after{transition:none}}
-#shareBar{display:flex;align-items:center;gap:14px;margin:6px 0 4px}#shareBar p{flex:1;margin:0;font-size:15px;color:var(--mute)}#shareBar button{flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{min-height:44px;padding:8px 16px;border-radius:22px;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips [aria-pressed=true]{background:var(--green);color:var(--on);font-weight:600}.chips .quiet{padding-inline:10px}
+.shareBar{display:flex;align-items:center;gap:8px;margin:0 0 16px}.shareBar p{flex:1;min-width:0;margin:0 6px 0 0;font-size:15px;line-height:1.35;color:var(--mute)}.shareBar button{flex:none;min-height:44px}
+#shelf>.shareBar{margin:6px 0 0}.shelf .none{color:var(--mute);margin:0 0 8px}#newShelf{display:block;margin:20px auto 0}
 #finder{margin-left:auto}#tabs button{font-size:14px;padding:6px 4px}
 
 @media(max-width:374px){#tabs button{font-size:13px;padding:6px 3px}}
+@media(max-width:350px){#tabs button{font-size:12px;padding:6px 1px;letter-spacing:-.02em}}
 
 /* Statistik */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}.tiles b{display:block;font:700 34px/1.1 var(--serif)}.tiles span{font-size:14px;color:var(--mute);display:block;line-height:1.3;margin-top:4px}
@@ -147,9 +146,8 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <header><div class="top"><h1 id="head">Bücherregal</h1><div class="acts"><button id="stats" class="round" aria-label="Lesestatistik"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg></button><button id="settings" class="round" aria-label="Einstellungen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button></div></div>
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select></div></div>
-<div id="shareBar" hidden><p id="shareInfo"></p><button id="shareGo" class="main"></button></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.2</footer>
+<footer id="version">Version 3.3</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -169,7 +167,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <div class="hero"><div class="pic" id="vPic"></div><div><h2 id="vTitle"></h2><p id="vAuthor"></p><div id="vStars" class="stars"></div><p id="vDate"></p><p id="vPages"></p></div></div>
 <button id="vNext" class="main" hidden></button>
 <div class="row" id="vActs"><button id="vEdit">Bearbeiten</button><button id="vShare">Buch teilen</button></div>
-<label class="switch" id="vShelf"><span>Im geteilten Regal</span><input id="vShared" type="checkbox" role="switch"></label>
+<div id="vShelf"><h3>In geteilten Regalen</h3><div id="vLists" class="chips"></div></div>
 <div id="vNoteBox"><h3>Meine Notiz</h3><p id="vNote" class="prose"></p></div>
 <h3>Klappentext</h3><p id="vDesc" class="prose"></p><iframe id="vFrame" title="Klappentext der Deutschen Nationalbibliothek" sandbox="allow-popups" referrerpolicy="no-referrer" hidden></iframe>
 <button id="vFetch">Klappentext und Cover suchen</button>
@@ -180,12 +178,12 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <div id="covers"></div>
 <p id="eMsg" class="hint" role="status"></p>
 <label id="statusL">Status</label><div id="status" class="seg" role="group" aria-labelledby="statusL"></div><p id="statusMsg" class="hint" role="alert"></p>
-<label class="switch"><span>Ins geteilte Regal stellen</span><input id="shared" type="checkbox" role="switch"></label>
 <div id="readBox"><label>Gelesen am<input id="date" type="date"></label>
 <label id="rateL">Bewertung</label><div id="rate" role="group" aria-labelledby="rateL"></div></div>
 <label>Meine Notiz<textarea id="note" rows="3"></textarea></label>
 <label>Klappentext<textarea id="desc" rows="7"></textarea></label>
 <p class="hint">Tipp fürs iPhone: Lange ins Textfeld tippen, „Text scannen“ wählen und die Buchrückseite vor die Kamera halten.</p>
+<label id="listsL">In geteilten Regalen</label><div id="eLists" class="chips" role="group" aria-labelledby="listsL"></div>
 <details id="meta"><summary>Titel, Autor, Seiten und ISBN</summary>
 <label>Titel<input id="title"></label>
 <label>Autor<input id="author"></label>
@@ -200,6 +198,15 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <dialog id="stat" aria-labelledby="statH">
 <div class="head"><h2 id="statH">Lesestatistik</h2><button id="statClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="statBody"></div>
+</dialog>
+
+<dialog id="shelfDlg" aria-labelledby="sHead">
+<div class="head"><h2 id="sHead"></h2><button id="sClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<form id="sForm"><label>Name<input id="sName" maxlength="60" enterkeyhint="done" autocomplete="off"></label>
+<p class="hint">Der Name steht auch auf der Seite, die andere über den Link sehen.</p>
+<p class="hint" id="sMsg" role="status"></p>
+<div class="row"><button type="submit" class="main" id="sSave"></button></div></form>
+<div class="row"><button id="sOff" class="danger">Link abschalten</button><button id="sDel" class="danger">Regal löschen</button></div>
 </dialog>
 
 <dialog id="cfg" aria-labelledby="cfgH">
@@ -223,10 +230,6 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <div class="row"><button id="linkEnd" class="danger">Dieses Gerät trennen</button></div>
 <div class="row" style="margin-top:0"><button id="wipe" class="danger">Online-Regal löschen</button></div></div>
 <p class="hint" id="linkMsg" role="status"></p></section>
-<section id="share" hidden><h3>Regal teilen</h3>
-<p class="hint" id="shareMsg" role="status"></p>
-<div class="row"><button id="shareOn" hidden>Ansehen-Link erstellen</button><button id="shareSend" class="main" hidden>Link teilen</button></div>
-<div class="row"><button id="shareOff" class="danger" hidden>Link abschalten</button></div></section>
 <section><h3>Backup</h3>
 <p class="hint" id="where"></p>
 <div class="row"><button id="export">Sichern</button><label class="btn">Einspielen<input type="file" accept=".json,application/json" id="import" hidden></label></div></section>
@@ -276,7 +279,7 @@ function idb(mode,fn){
 }
 // Abgleich-Stand: bis zu welcher Nummer wir den Server kennen und welche Fassung er von uns kennt.
 // Liegt in derselben Transaktion wie die Bücher, damit beides immer zusammenpasst.
-let shareUrl='',guest=''; // Kennung eines geteilten Regals, das gerade nur angesehen wird
+let guest=''; // Kennung eines geteilten Regals, das gerade nur angesehen wird
 let link={code:'',since:0,seen:{}};
 const server=()=>(cfg.server||SERVER).replace(/\/+$/,'');
 const saveCfg=()=>localStorage.setItem('cfg',JSON.stringify(cfg));
@@ -325,29 +328,37 @@ function render(){
     by==='title'?de(a.title,b.title):by==='author'?de(surname(a.author),surname(b.author))||de(a.title,b.title):
     by==='rating'?(b.rating||0)-(a.rating||0)||de(a.title,b.title):(b.date||'').localeCompare(a.date||'')||(b.added||b.updated||0)-(a.added||a.updated||0);
   // Beim Suchen zählt das ganze Regal, sonst nur der offene Reiter.
-  const list=all.filter(b=>f?[b.title,b.author,b.note,b.isbn].join(' ').toLowerCase().includes(f):guest||(tab==='shared'?b.shared:st(b)===tab)).sort(sort);
-  const order=Object.keys(STATUS),mixed=f||guest||tab==='shared';if(mixed)list.sort((a,b)=>order.indexOf(st(a))-order.indexOf(st(b)));
+  const list=all.filter(b=>f?[b.title,b.author,b.note,b.isbn].join(' ').toLowerCase().includes(f):guest||st(b)===tab).sort(sort);
+  const order=Object.keys(STATUS),mixed=f||guest;if(mixed)list.sort((a,b)=>order.indexOf(st(a))-order.indexOf(st(b)));
   const groups=groupBy(list,b=>mixed||tab!=='read'?STATUS[st(b)]:by==='date'?((b.date||'').slice(0,4)||'Ohne Datum'):by==='rating'?(b.rating?'★'.repeat(b.rating):'Ohne Bewertung'):'Gelesen');
-  $('shelf').replaceChildren(...groups.map(([k,bs])=>{
-    const s=el('section','shelf'),g=el('div','grid'),h=el('h3','',k);
-    h.append(el('span','',count(bs.length)));
-    g.append(...bs.map(b=>card(b,()=>show(b))));s.append(h,g);return s;
-  }));
+  const section=(name,bs,bar)=>{
+    const s=el('section','shelf'),g=el('div','grid'),h=el('h3','',name);
+    h.append(el('span','',count(bs.length)));g.append(...bs.map(b=>card(b,()=>show(b))));
+    s.append(h);if(bar)s.append(bar);s.append(bs.length?g:el('p','none','Noch leer. Öffne ein Buch und wähle dort dieses Regal aus.'));return s;
+  };
+  const sharing=tab==='shared'&&!f&&!guest,shelves=sharing?sharedShelves():[];
+  if(sharing){
+    const add=el('button','','Neues geteiltes Regal');add.id='newShelf';add.onclick=()=>shelfDialog();
+    $('shelf').replaceChildren(...shelves.map(l=>section(l.name,all.filter(b=>inShelf(b,l.id)).sort(sort),shareBar(l))),...(shelves.length?[add]:[]));
+  }else $('shelf').replaceChildren(...groups.map(([k,bs])=>section(k,bs)));
+  if(tab==='wish'&&!f&&!guest&&list.length&&server())$('shelf').prepend(shareBar(wishShelf()));
   $('count').textContent=guest&&all.length?count(all.length)+', nur zum Ansehen':'';
   $('tools').hidden=!all.length;$('stats').hidden=!!guest||!all.some(b=>st(b)==='read');
-  $('tabs').hidden=!!guest;drawBar();
+  $('tabs').hidden=!!guest;
   $('tabs').replaceChildren(...Object.keys(TABS).map(k=>{
     const t=el('button','',TABS[k]);t.setAttribute('aria-pressed',!f&&k===tab);
-    t.onclick=()=>{tab=k;localStorage.setItem('tab',JSON.stringify(k));$('filter').value='';render();scrollTo(0,0);if(k==='shared')askShare()};return t;
+    t.onclick=()=>{tab=k;localStorage.setItem('tab',JSON.stringify(k));$('filter').value='';render();scrollTo(0,0);if(k==='shared'||k==='wish')askShare()};return t;
   }));
-  if(!list.length){
+  if(sharing?all.length&&!shelves.length:!list.length){
     const e=el('div','empty'),t=f?['Nichts gefunden','Kein Buch passt zu dieser Suche.']:
       guest?['Hier steht noch nichts','In dieses Regal wurde noch kein Buch gestellt.']:
       !all.length?['Dein Regal ist noch leer','Tippe auf „Buch“ und scanne den Barcode auf der Rückseite.']:
-      tab==='shared'?['Noch nichts geteilt','Öffne ein Buch und schalte „Im geteilten Regal“ ein.']:
+      tab==='shared'?['Noch nichts geteilt','Lege ein Regal für bestimmte Bücher an und schick anderen den Link. Der Rest deiner Bücher bleibt privat.']:
       tab==='wish'?['Noch keine Wünsche','Füge Bücher hinzu, die du lesen möchtest.']:
       tab==='reading'?['Gerade kein Buch offen','Füge das Buch hinzu, das du gerade liest.']:['Noch nichts gelesen','Fertige Bücher landen hier.'];
-    e.append(el('h2','',t[0]),el('p','',t[1]));$('shelf').append(e);
+    e.append(el('h2','',t[0]),el('p','',t[1]));
+    if(sharing){const n=el('button','main','Geteiltes Regal anlegen');n.onclick=()=>shelfDialog();e.append(n)}
+    $('shelf').append(e);
   }
 }
 
@@ -356,7 +367,7 @@ function show(b){
   cur=b;$('vPic').replaceChildren(picture(b));
   $('vTitle').textContent=b.title;$('vAuthor').textContent=b.author||'';
   const read=st(b)==='read',next={wish:'Ich lese es jetzt',reading:'Fertig gelesen'}[st(b)];
-  $('vNext').hidden=!!guest||!next;$('vNext').textContent=next||'';$('vEdit').hidden=$('vShelf').hidden=!!guest;$('vShared').checked=!!b.shared;
+  $('vNext').hidden=!!guest||!next;$('vNext').textContent=next||'';$('vEdit').hidden=$('vShelf').hidden=!!guest;if(!guest)drawViewLists();$('vShare').textContent=guest?'Bei Google suchen':'Buch teilen';
   $('vStars').replaceChildren(...(b.rating&&read?[starLine(b.rating)]:[]));
   const d=read&&b.date&&new Date(b.date+'T12:00');
   $('vDate').textContent=d&&!isNaN(d)?'Gelesen am '+d.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}):read?'':STATUS[st(b)];
@@ -375,15 +386,20 @@ $('vNext').onclick=async()=>{
   const id=cur.id;books=books.map(b=>b.id===id?{...b,status:'reading',date:'',updated:Date.now()}:b);
   tab='reading';render();toast('Viel Spaß beim Lesen');await store();sync();
 };
-$('vShared').onchange=async()=>{
-  const id=cur.id,on=$('vShared').checked;
-  books=books.map(b=>b.id===id?cur={...b,shared:on,updated:Date.now()}:b);
-  render();toast(on?'Steht jetzt im geteilten Regal':'Nicht mehr im geteilten Regal');await store();sync();
-};
+function drawViewLists(){
+  const id=cur.id;
+  chips($('vLists'),l=>inShelf(cur,l),async(l,on)=>{
+    books=books.map(b=>b.id===id?{...putShelf(b,l,on),updated:Date.now()}:b);
+    if(cur.id===id){cur=books.find(b=>b.id===id);drawViewLists()}
+    render();await store();sync();
+  });
+}
 // Einzelnes Buch: führt zur Google-Suche und verrät nichts über das eigene Regal.
 $('vShare').onclick=()=>{
   const a=(cur.author||'').split(',')[0].trim();
-  send({title:cur.title,text:`„${cur.title}“${a?' von '+a:''}`,url:'https://www.google.com/search?'+new URLSearchParams({q:[cur.title,a,'Buch'].filter(Boolean).join(' ')})},'Link kopiert');
+  const url='https://www.google.com/search?'+new URLSearchParams({q:[cur.title,a,'Buch'].filter(Boolean).join(' ')});
+  if(guest){const l=el('a');l.href=url;l.target='_blank';l.rel='noopener';return l.click()}
+  send({title:cur.title,text:`„${cur.title}“${a?' von '+a:''}`,url},'Link kopiert');
 };
 $('vEdit').onclick=()=>{$('view').close();open(cur)};
 $('vFetch').onclick=async()=>{
@@ -425,7 +441,8 @@ async function shrink(file){
     c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.78);
   }finally{URL.revokeObjectURL(url)}
 }
-let status='';
+let status='',picks={}; // picks: Zuordnung zu geteilten Regalen, solange das Formular offen ist
+function drawPicks(){chips($('eLists'),l=>inShelf(picks,l),(l,on)=>{picks=putShelf(picks,l,on);drawPicks()})}
 function setStatus(k){
   // Wer ein Buch auf „Gelesen“ stellt, hat es meist heute beendet.
   if(k==='read'&&status!=='read'&&!$('date').value)$('date').value=new Date().toLocaleDateString('sv');
@@ -440,7 +457,7 @@ function open(b){
   $('eHead').textContent=b.title||'Neues Buch';$('del').hidden=!known;$('del').textContent='Löschen';
   for(const k of['title','author','isbn','note','desc'])$(k).value=b[k]||'';
   $('pages').value=b.pages||'';
-  $('date').value=known?b.date||'':'';status=known?st(b):'';setStatus(status);$('shared').checked=known?!!b.shared:tab==='shared';$('statusMsg').textContent='';
+  $('date').value=known?b.date||'':'';status=known?st(b):'';setStatus(status);picks={shared:b.shared,lists:b.lists};drawPicks();$('statusMsg').textContent='';
   stars=b.rating||0;picked=b.cover||'';choices=picked?[picked]:[];$('eMsg').textContent='';
   drawStars();drawCovers();$('meta').open=!b.title;
   $('edit').showModal();$('edit').scrollTop=0;
@@ -470,7 +487,7 @@ $('again').onclick=()=>{$('edit').scrollTop=0;lookup(true)};
 $('save').onclick=async()=>{
   if(!$('title').value.trim()){$('meta').open=true;return $('title').focus()}
   if(!status){$('statusMsg').textContent='Wähle zuerst einen Status.';return $('statusL').scrollIntoView({block:'center'})}
-  const{gid,work,lang,audio,...b}={...cur,status,shared:$('shared').checked,rating:stars,cover:picked,updated:Date.now()};
+  const{gid,work,lang,audio,...b}={...cur,...picks,status,rating:stars,cover:picked,updated:Date.now()};
   b.added??=books.find(x=>x.id===b.id)?.updated??Date.now();
   for(const k of['title','author','isbn','note','desc','date'])b[k]=$(k).value.trim();
   b.pages=parseInt($('pages').value)||0;
@@ -653,7 +670,7 @@ async function api(path,body,code=cfg.code){
   if(!r.ok)throw Error(r.status);return r.json();
 }
 const exchange=(code,since,list)=>api('/sync',{since,books:list},code);
-function unlink(){delete cfg.code;delete cfg.saved;saveCfg();lastSync=0;$('codeBox').hidden=true;drawLink()}
+function unlink(){delete cfg.lists;delete cfg.code;delete cfg.saved;saveCfg();lastSync=0;$('codeBox').hidden=true;drawLink()}
 let syncing=false,again=false,lastSync=0;
 async function syncCode(){
   if(syncing){again=true;return}
@@ -683,7 +700,6 @@ async function syncCode(){
 }
 function drawLink(){
   $('link').hidden=!server();const on=!!cfg.code;
-  $('share').hidden=!server();if(!on)drawShare(null);
   $('remind').hidden=!on||cfg.saved===cfg.code;
   $('linkOff').hidden=on;$('linkOn').hidden=!on;
   $('linkState').textContent=on?(lastSync?'Verbunden. Zuletzt abgeglichen um '+new Date(lastSync).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr.':'Verbunden. Noch nicht abgeglichen.'):'';
@@ -730,41 +746,87 @@ async function send(data,copied){
 $('codeSave').onclick=()=>send({title:'Sync-Code Bücherregal',text:pretty(cfg.code)},'Code kopiert');
 $('codeDone').onclick=()=>{cfg.saved=cfg.code;saveCfg();drawLink()};
 $('wipe').onclick=async()=>{
-  if(!confirm('Online-Regal endgültig löschen? Alle verbundenen Geräte werden getrennt und der Ansehen-Link funktioniert nicht mehr. Die Bücher auf den Geräten bleiben erhalten.'))return;
+  if(!confirm('Online-Regal endgültig löschen? Alle verbundenen Geräte werden getrennt, geteilte Regale und ihre Links verschwinden. Die Bücher auf den Geräten bleiben erhalten.'))return;
   try{await api('/delete',{});unlink();toast('Online-Regal gelöscht')}
   catch(e){if(e.message==='410')unlink();else toast('Löschen fehlgeschlagen. Prüfe die Internetverbindung.')}
 };
 
-/* Regal teilen: Der Link enthält eine eigene Kennung, nie den Sync-Code. */
-function drawShare(token,text){
-  shareUrl=token?location.origin+location.pathname+'#regal='+token:'';
-  $('shareOn').hidden=!!token||!cfg.code||!!text;$('shareSend').hidden=$('shareOff').hidden=!token;
-  $('shareMsg').textContent=text||(!cfg.code?'Erstelle zuerst einen Sync-Code. Dann kannst du ausgewählte Bücher mit einem Link zeigen.':
-    token?'Der Link ist aktiv. Wer ihn hat, sieht nur die Bücher unter „Geteilt“ und kann nichts ändern. Deine Notizen bleiben privat.':
-    'Mit einem Link können andere die Bücher unter „Geteilt“ ansehen, aber nichts ändern. Alles andere bleibt privat.');
-  drawBar();
+/* Geteilte Regale: Name und Link verwaltet der Server, die Zuordnung steht am Buch.
+   Der Link enthält eine eigene Kennung, nie den Sync-Code. „main“ ist das geteilte Regal aus Version 3.2. */
+const inShelf=(b,id)=>id==='main'?b.shared===true:(b.lists||[]).includes(id);
+const putShelf=(b,id,on)=>id==='main'?{...b,shared:on}:{...b,lists:(b.lists||[]).filter(x=>x!==id).concat(on?id:[])};
+const lists=()=>cfg.code&&cfg.lists||[];
+const wishShelf=()=>lists().find(l=>l.id==='wish')||{id:'wish',name:'Wunschliste',token:null};
+function sharedShelves(){
+  const own=lists().filter(l=>l.id!=='wish');
+  return own.some(l=>l.id==='main')||!alive().some(b=>b.shared===true)?own:[{id:'main',name:'Geteiltes Regal',token:null},...own];
 }
-// Leiste über dem Reiter „Geteilt“
-function drawBar(){
-  const n=alive().filter(b=>b.shared).length;
-  $('shareBar').hidden=!!guest||tab!=='shared'||!!$('filter').value||!server()||!n&&!shareUrl;
-  $('shareInfo').textContent=shareUrl?'Wer den Link hat, sieht nur diese Bücher.':'Noch gibt es keinen Link. Niemand sieht diese Bücher.';
-  $('shareGo').textContent=shareUrl?'Link teilen':'Link erstellen';
+async function askShare(action='get',id,name){
+  if(!cfg.code||!server())return false;
+  const code=cfg.code;
+  try{
+    const r=await api('/share',{action,id,name});if(cfg.code!==code)return false;
+    if(JSON.stringify(cfg.lists)!==JSON.stringify(r.lists)){cfg.lists=r.lists;saveCfg();render()}
+    return true;
+  }catch{return false}
 }
-$('shareGo').onclick=async()=>{
-  if(shareUrl)return $('shareSend').onclick();
-  if(!cfg.code){$('settings').onclick();return $('link').scrollIntoView()}
-  $('shareGo').disabled=true;await askShare('on');$('shareGo').disabled=false;
-  toast(shareUrl?'Link erstellt':'Gerade nicht erreichbar. Prüfe die Internetverbindung.');
+const OFFLINE='Gerade nicht erreichbar. Prüfe die Internetverbindung.';
+function shareBar(l){
+  const bar=el('div','shareBar'),go=el('button','main',l.token?'Link teilen':'Link erstellen'),wish=l.id==='wish';
+  bar.append(el('p','',l.token?(wish?'Wer den Link hat, sieht deine Wunschliste.':'Wer den Link hat, sieht nur diese Bücher.'):wish?'Zeig anderen, was du dir wünschst.':'Kein Link aktiv. Niemand sieht diese Bücher.'),go);
+  go.onclick=async()=>{
+    if(l.token)return send({title:l.name,url:location.origin+location.pathname+'#regal='+l.token},'Link kopiert');
+    if(!cfg.code)return needCode();
+    go.disabled=true;toast(await askShare('on',l.id,l.name)?'Link erstellt':OFFLINE);go.disabled=false;
+  };
+  if(lists().some(x=>x.id===l.id)){
+    const more=el('button','round');more.setAttribute('aria-label',`„${l.name}“ verwalten`);
+    more.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+    more.onclick=()=>shelfDialog(l);bar.append(more);
+  }
+  return bar;
+}
+function needCode(){
+  $('settings').onclick();$('linkMsg').textContent='Zum Teilen brauchst du zuerst einen Sync-Code.';$('link').scrollIntoView();
+}
+function chips(box,has,toggle){
+  const add=el('button','quiet','+ Neues Regal');add.type='button';
+  add.onclick=()=>shelfDialog(null,id=>toggle(id,true));
+  box.replaceChildren(...sharedShelves().map(l=>{
+    const on=has(l.id),c=el('button','',l.name);c.type='button';c.setAttribute('aria-pressed',on);
+    c.onclick=()=>toggle(l.id,!on);return c;
+  }),add);
+}
+// Anlegen (ohne l) oder verwalten; done bekommt die Kennung eines neuen Regals.
+let shelf=null,shelfDone=null;
+function shelfDialog(l=null,done=null){
+  if(!cfg.code)return needCode();
+  shelf=l;shelfDone=done;$('sMsg').textContent='';
+  $('sHead').textContent=l?'Regal verwalten':'Neues geteiltes Regal';$('sName').value=l?l.name:'';$('sName').placeholder=l?'':'zum Beispiel: Für Mama';
+  $('sSave').textContent=l?'Name speichern':'Anlegen';
+  $('sOff').hidden=!l?.token;$('sDel').hidden=!l||l.id==='wish';
+  $('shelfDlg').showModal();if(!l)$('sName').focus();
+}
+async function shelfDo(action,id,name){
+  for(const b of['sSave','sOff','sDel'])$(b).disabled=true;$('sMsg').textContent='Einen Moment …';
+  const ok=await askShare(action,id,name);
+  for(const b of['sSave','sOff','sDel'])$(b).disabled=false;$('sMsg').textContent=ok?'':OFFLINE;
+  if(ok)$('shelfDlg').close();return ok;
+}
+$('sForm').onsubmit=async e=>{
+  e.preventDefault();const name=$('sName').value.trim(),done=shelfDone;
+  if(!name)return $('sMsg').textContent='Gib dem Regal einen Namen.';
+  if(shelf)return void await shelfDo('rename',shelf.id,name);
+  const id=uid();if(await shelfDo('on',id,name))done?done(id):toast('Regal angelegt');
 };
-async function askShare(action='get'){
-  if(!cfg.code||!server())return;
-  try{drawShare((await api('/share',{action})).token)}
-  catch{drawShare(null,'Gerade nicht erreichbar. Prüfe die Internetverbindung.')}
-}
-$('shareOn').onclick=()=>askShare('on');
-$('shareOff').onclick=()=>{if(confirm('Link abschalten? Wer ihn hat, sieht das geteilte Regal dann nicht mehr. Ein neuer Link hat eine andere Adresse.'))askShare('off')};
-$('shareSend').onclick=()=>send({title:'Mein geteiltes Bücherregal',url:shareUrl},'Link kopiert');
+$('sOff').onclick=()=>{if(confirm('Link abschalten? Wer ihn hat, sieht das Regal dann nicht mehr. Ein neuer Link hat eine andere Adresse.'))shelfDo('off',shelf.id)};
+$('sDel').onclick=async()=>{
+  const id=shelf.id;
+  if(!confirm(`„${shelf.name}“ löschen? Der Link funktioniert dann nicht mehr. Die Bücher bleiben in deiner Bibliothek.`)||!await shelfDo('delete',id))return;
+  books=books.map(b=>!b.deleted&&inShelf(b,id)?{...putShelf(b,id,false),updated:Date.now()}:b);
+  render();toast('Regal gelöscht');await store();sync();
+};
+$('sClose').onclick=()=>$('shelfDlg').close();
 
 // Zeigt ein fremdes Regal. Das eigene wird dabei weder gelesen noch verändert.
 async function visit(token){
@@ -774,7 +836,7 @@ async function visit(token){
   $('shelf').replaceChildren(el('p','empty','Regal wird geladen …'));
   try{
     let since=0,more=true;
-    while(more){const r=await json(server()+'/shared/'+token+'?since='+since);books.push(...r.books);since=r.rev;more=r.more}
+    while(more){const r=await json(server()+'/shared/'+token+'?since='+since);books.push(...r.books);since=r.rev;more=r.more;if(r.name)document.title=$('head').textContent=r.name}
     render();
   }catch(e){
     $('tools').hidden=true;$('stats').hidden=true;const b=el('div','empty');
@@ -869,7 +931,7 @@ $('version').onclick=()=>{
   clearTimeout(tapTimer);tapTimer=setTimeout(()=>taps=0,2000);
   if(++taps===5){taps=0;$('settings').onclick();$('admin').hidden=false;$('admin').scrollIntoView()}
 };
-$('settings').onclick=()=>{$('admin').hidden=true;drawLink();if(cfg.code)drawShare(null,'Wird geladen …');askShare();for(const k of['server','gkey','url','token'])$(k).value=cfg[k]||'';if(!$('fill').disabled||!gaps().length||$('fillMsg').textContent==='')gapText();$('cfg').showModal();$('cfg').scrollTop=0};
+$('settings').onclick=()=>{$('admin').hidden=true;drawLink();for(const k of['server','gkey','url','token'])$(k).value=cfg[k]||'';if(!$('fill').disabled||!gaps().length||$('fillMsg').textContent==='')gapText();$('cfg').showModal();$('cfg').scrollTop=0};
 $('cfgClose').onclick=()=>$('cfg').close();
 $('cfgSave').onclick=()=>{for(const k of['server','gkey','url','token'])cfg[k]=$(k).value.trim();saveCfg();$('cfg').close();toast('Gespeichert');sync()};
 $('export').onclick=async()=>{
@@ -909,7 +971,7 @@ for(const d of document.querySelectorAll('dialog:not(#edit)'))d.addEventListener
   books=merge(books,merge(saved,load('books',[])));
   render();navigator.storage?.persist?.();
   if(books.length&&!saved.length)await store();
-  sync();dropCovers();if(tab==='shared')askShare();
+  sync();dropCovers();askShare();
   // Link aus dem QR-Code, falls er mit der normalen Kamera geöffnet wurde
   const hash=location.hash;
   if(hash.startsWith('#code=')){history.replaceState(null,'',location.pathname);if(server()){$('settings').onclick();join(hash)}}

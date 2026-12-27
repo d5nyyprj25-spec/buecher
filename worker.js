@@ -1,12 +1,13 @@
 // Cloudflare-Worker für die Bücher-App. Braucht eine D1-Datenbank mit dem Bindungsnamen DB.
 //   POST /sync         gleicht ein Regal ab. Der Sync-Code im Authorization-Header bestimmt, welches.
-//   POST /share        Ansehen-Link abfragen, einschalten oder abschalten ({"action":"get|on|off"}).
-//   GET  /shared/<T>   liefert nur die Bücher, die ins geteilte Regal gestellt wurden, ohne Notizen.
-//   POST /delete       löscht das Online-Regal samt Ansehen-Link.
+//   POST /share        verwaltet geteilte Regale ({"action":"get|on|off|rename|delete","id":…,"name":…}).
+//   GET  /shared/<T>   liefert nur die Bücher des geteilten Regals zu diesem Link, ohne Notizen.
+//   POST /delete       löscht das Online-Regal samt allen Links.
 //   GET  /blurb/<IDN>  reicht den Klappentext der Deutschen Nationalbibliothek weiter.
 const ORIGIN = 'https://d5nyyprj25-spec.github.io';
 const MAX_BODY = 1_900_000; // D1 erlaubt höchstens 2 MB pro Wert
 const MAX_BOOKS = 5000;     // pro Regal
+const MAX_LISTS = 30;       // geteilte Regale pro Nutzer
 const PAGE = 40;
 
 const CORS = {
@@ -23,6 +24,10 @@ const setup = db => ready ??= db.batch([
   db.prepare('CREATE TABLE IF NOT EXISTS books (shelf TEXT, id TEXT, updated INTEGER, rev INTEGER, data TEXT, PRIMARY KEY (shelf, id))'),
   db.prepare('CREATE INDEX IF NOT EXISTS books_rev ON books (shelf, rev)'),
   db.prepare('CREATE TABLE IF NOT EXISTS shares (shelf TEXT PRIMARY KEY, token TEXT UNIQUE)'),
+  db.prepare('CREATE TABLE IF NOT EXISTS lists (shelf TEXT, id TEXT, name TEXT, token TEXT UNIQUE, PRIMARY KEY (shelf, id))'),
+  // Bis Version 3.2 gab es genau ein geteiltes Regal pro Nutzer. Sein Link gilt weiter.
+  db.prepare("INSERT OR IGNORE INTO lists (shelf, id, name, token) SELECT shelf, 'main', 'Geteiltes Regal', token FROM shares"),
+  db.prepare('DELETE FROM shares'),
   // Gelöschte Regale: Andere verbundene Geräte sollen sie nicht versehentlich neu anlegen.
   db.prepare('CREATE TABLE IF NOT EXISTS gone (shelf TEXT PRIMARY KEY)'),
 ]).catch(e => { ready = null; throw e; });
@@ -63,33 +68,50 @@ async function sync(request, db, shelf) {
   return json(`{"rev":${results.at(-1)?.rev ?? since},"more":${results.length === PAGE},"books":[${results.map(r => r.data).join(',')}]}`);
 }
 
+// Geteilte Regale haben eine eigene Kennung (id). Fest vergeben sind „main“ (das erste geteilte Regal) und „wish“ (die Wunschliste).
 async function share(request, db, shelf) {
-  const { action } = await request.json().catch(() => ({})) ?? {};
+  const { action, id = 'main', name } = await request.json().catch(() => ({})) ?? {};
+  if (typeof id !== 'string' || !/^[\w-]{1,40}$/.test(id)) return fail(400, 'Ungültige Daten');
+  const title = typeof name === 'string' ? name.trim().slice(0, 60) : '';
   if (action === 'on') {
+    const { n } = await db.prepare('SELECT count(*) AS n FROM lists WHERE shelf = ? AND id <> ?').bind(shelf, id).first();
+    if (n >= MAX_LISTS) return fail(413, 'Zu viele geteilte Regale');
     const token = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
-    await db.prepare('INSERT INTO shares (shelf, token) VALUES (?, ?) ON CONFLICT (shelf) DO NOTHING').bind(shelf, token).run();
+    await db.prepare(`INSERT INTO lists (shelf, id, name, token) VALUES (?, ?, ?, ?)
+      ON CONFLICT (shelf, id) DO UPDATE SET token = coalesce(token, excluded.token)`)
+      .bind(shelf, id, title || (id === 'wish' ? 'Wunschliste' : 'Geteiltes Regal'), token).run();
   } else if (action === 'off') {
-    await db.prepare('DELETE FROM shares WHERE shelf = ?').bind(shelf).run();
+    await db.prepare('UPDATE lists SET token = NULL WHERE shelf = ? AND id = ?').bind(shelf, id).run();
+  } else if (action === 'rename' && title) {
+    await db.prepare('UPDATE lists SET name = ? WHERE shelf = ? AND id = ?').bind(title, shelf, id).run();
+  } else if (action === 'delete') {
+    await db.prepare('DELETE FROM lists WHERE shelf = ? AND id = ?').bind(shelf, id).run();
   } else if (action !== 'get') return fail(400, 'Ungültige Daten');
-  const row = await db.prepare('SELECT token FROM shares WHERE shelf = ?').bind(shelf).first();
-  return json(JSON.stringify({ token: row?.token ?? null }));
+  const { results } = await db.prepare('SELECT id, name, token FROM lists WHERE shelf = ? ORDER BY rowid').bind(shelf).all();
+  // token auf oberster Ebene: für Geräte, auf denen noch Version 3.2 geöffnet ist
+  return json(JSON.stringify({ lists: results, token: results.find(l => l.id === 'main')?.token ?? null }));
 }
+
+const inList = (b, id) => !b.deleted && (
+  id === 'wish' ? b.status === 'wish' :
+  id === 'main' ? b.shared === true :
+  Array.isArray(b.lists) && b.lists.includes(id));
 
 // Nur diese Felder verlassen den Server. Notizen, Lesedatum und ISBN gehören bewusst nicht dazu.
 const PUBLIC = ['id', 'title', 'author', 'rating', 'status', 'desc', 'blurb', 'cover'];
 async function shared(token, since, db) {
-  const row = await db.prepare('SELECT shelf FROM shares WHERE token = ?').bind(token).first();
+  const row = await db.prepare('SELECT shelf, id, name FROM lists WHERE token = ?').bind(token).first();
   if (!row) return fail(404, 'Link nicht aktiv');
   const { results } = await db.prepare('SELECT rev, data FROM books WHERE shelf = ? AND rev > ? ORDER BY rev LIMIT ?').bind(row.shelf, since, PAGE).all();
-  const books = results.map(r => JSON.parse(r.data)).filter(b => b.shared === true && !b.deleted)
+  const books = results.map(r => JSON.parse(r.data)).filter(b => inList(b, row.id))
     .map(b => Object.fromEntries(PUBLIC.filter(k => b[k] !== undefined).map(k => [k, b[k]])));
-  return json(JSON.stringify({ rev: results.at(-1)?.rev ?? since, more: results.length === PAGE, books }));
+  return json(JSON.stringify({ name: row.name, rev: results.at(-1)?.rev ?? since, more: results.length === PAGE, books }));
 }
 
 const remove = async (db, shelf) => {
   await db.batch([
     db.prepare('INSERT OR IGNORE INTO gone (shelf) VALUES (?)').bind(shelf),
-    db.prepare('DELETE FROM shares WHERE shelf = ?').bind(shelf),
+    db.prepare('DELETE FROM lists WHERE shelf = ?').bind(shelf),
     db.prepare('DELETE FROM books WHERE shelf = ?').bind(shelf),
   ]);
   return json('{"deleted":true}');
