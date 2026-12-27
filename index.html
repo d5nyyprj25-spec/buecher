@@ -172,7 +172,7 @@ dialog .round[aria-label="Schließen"]{display:none}
 }
 .head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
 label{display:block;margin-top:16px;font-size:15px;color:var(--mute)}label>input,label>textarea{margin-top:6px;color:var(--ink)}
-.btn{margin:0;color:var(--ink);font-size:16px}
+.btn{margin:0;color:var(--ink);font-size:16px}#help{display:block;text-align:center;text-decoration:none;margin:14px 0 26px}
 .hint{color:var(--mute);font-size:15px;margin:8px 0 0}
 
 #reader{border-radius:16px;overflow:hidden;margin-top:12px}#reader video{display:block}
@@ -210,7 +210,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div><button id="lentAll" hidden></button></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.9.2</footer>
+<footer id="version">Version 3.9.3</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -299,6 +299,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 
 <dialog id="cfg" aria-labelledby="cfgH">
 <div class="head"><h2 id="cfgH">Einstellungen</h2><button id="cfgClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<a class="btn" id="help" href="anleitung/">Anleitung öffnen</a>
 <section><h3 id="looksH">Regal-Design</h3><div id="looks" role="group" aria-labelledby="looksH"></div></section>
 <section><h3>Fehlendes ergänzen</h3>
 <p class="hint" id="fillMsg"></p>
