@@ -1,5 +1,6 @@
 // Cloudflare-Worker für die Bücher-App. Braucht eine D1-Datenbank mit dem Bindungsnamen DB.
 //   POST /sync         gleicht ein Regal ab. Der Sync-Code im Authorization-Header bestimmt, welches.
+//   POST /devices      listet verbundene Geräte, benennt sie um oder entfernt sie ({"action":"get|rename|remove","id":…,"name":…}).
 //   POST /share        verwaltet geteilte Regale ({"action":"get|on|off|rename|delete","id":…,"name":…}).
 //   GET  /shared/<T>   liefert nur die Bücher des geteilten Regals zu diesem Link, ohne Notizen.
 //   POST /gift/<T>     reserviert ein Wunschbuch als Geschenk ({"id":…,"on":true|false}). Das eigene Regal erfährt davon nichts.
@@ -30,6 +31,7 @@ const setup = db => ready ??= db.batch([
   db.prepare("INSERT OR IGNORE INTO lists (shelf, id, name, token) SELECT shelf, 'main', 'Geteiltes Regal', token FROM shares"),
   db.prepare('DELETE FROM shares'),
   db.prepare('CREATE TABLE IF NOT EXISTS gifts (shelf TEXT, id TEXT, PRIMARY KEY (shelf, id))'),
+  db.prepare('CREATE TABLE IF NOT EXISTS devices (shelf TEXT, id TEXT, name TEXT, seen INTEGER, removed INTEGER DEFAULT 0, PRIMARY KEY (shelf, id))'),
   // Gelöschte Regale: Andere verbundene Geräte sollen sie nicht versehentlich neu anlegen.
   db.prepare('CREATE TABLE IF NOT EXISTS gone (shelf TEXT PRIMARY KEY)'),
 ]).catch(e => { ready = null; throw e; });
@@ -44,16 +46,42 @@ async function shelfOf(request) {
 }
 const isGone = async (db, shelf) => !!await db.prepare('SELECT 1 FROM gone WHERE shelf = ?').bind(shelf).first();
 
+// Merkt sich, welches Gerät sich zuletzt gemeldet hat. false: Das Gerät wurde entfernt und soll sich trennen.
+const isDevice = id => typeof id === 'string' && /^[\w-]{1,40}$/.test(id);
+const label = name => typeof name === 'string' ? name.trim().slice(0, 40) : '';
+async function checkIn(db, shelf, { id, name }) {
+  if (!isDevice(id)) return true;
+  const now = Date.now(), row = await db.prepare('SELECT seen, removed FROM devices WHERE shelf = ? AND id = ?').bind(shelf, id).first();
+  if (row?.removed) return false;
+  if (row && now - row.seen < 60000) return true;
+  await db.batch([
+    db.prepare('INSERT INTO devices (shelf, id, name, seen) VALUES (?, ?, ?, ?) ON CONFLICT (shelf, id) DO UPDATE SET seen = excluded.seen').bind(shelf, id, label(name) || 'Gerät', now),
+    db.prepare('DELETE FROM devices WHERE shelf = ?1 AND id NOT IN (SELECT id FROM devices WHERE shelf = ?1 ORDER BY seen DESC LIMIT 100)').bind(shelf),
+  ]);
+  return true;
+}
+async function devices(request, db, shelf) {
+  const { action, id, name } = await request.json().catch(() => ({})) ?? {};
+  if (action === 'rename' && isDevice(id) && label(name)) {
+    await db.prepare('UPDATE devices SET name = ? WHERE shelf = ? AND id = ?').bind(label(name), shelf, id).run();
+  } else if (action === 'remove' && isDevice(id)) {
+    await db.prepare('UPDATE devices SET removed = 1 WHERE shelf = ? AND id = ?').bind(shelf, id).run();
+  } else if (action !== 'get') return fail(400, 'Ungültige Daten');
+  const { results } = await db.prepare('SELECT id, name, seen FROM devices WHERE shelf = ? AND removed = 0 ORDER BY seen DESC').bind(shelf).all();
+  return json(JSON.stringify({ devices: results }));
+}
+
 async function sync(request, db, shelf) {
   if (Number(request.headers.get('Content-Length')) > MAX_BODY) return fail(413, 'Zu groß');
   const text = await request.text();
   if (new TextEncoder().encode(text).length > MAX_BODY) return fail(413, 'Zu groß');
   let body;
   try { body = JSON.parse(text); } catch { return fail(400, 'Kein JSON'); }
-  const { since = 0, books = [] } = body ?? {};
+  const { since = 0, books = [], device } = body ?? {};
   if (!Number.isSafeInteger(since) || !Array.isArray(books) ||
       !books.every(b => b && typeof b.id === 'string' && b.id.length <= 100 && Number.isFinite(b.updated))) return fail(400, 'Ungültige Daten');
 
+  if (device && !await checkIn(db, shelf, device)) return fail(403, 'Gerät wurde entfernt');
   if (books.length) {
     const { n } = await db.prepare('SELECT count(*) AS n FROM books WHERE shelf = ?').bind(shelf).first();
     if (n + books.length > MAX_BOOKS * 2) return fail(413, 'Regal ist voll');
@@ -133,6 +161,7 @@ const remove = async (db, shelf) => {
     db.prepare('INSERT OR IGNORE INTO gone (shelf) VALUES (?)').bind(shelf),
     db.prepare('DELETE FROM lists WHERE shelf = ?').bind(shelf),
     db.prepare('DELETE FROM gifts WHERE shelf = ?').bind(shelf),
+    db.prepare('DELETE FROM devices WHERE shelf = ?').bind(shelf),
     db.prepare('DELETE FROM books WHERE shelf = ?').bind(shelf),
   ]);
   return json('{"deleted":true}');
@@ -148,7 +177,7 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     const { pathname, searchParams } = new URL(request.url);
     try {
-      const action = { '/sync': sync, '/share': share, '/delete': (_, db, shelf) => remove(db, shelf) }[pathname];
+      const action = { '/sync': sync, '/share': share, '/devices': devices, '/delete': (_, db, shelf) => remove(db, shelf) }[pathname];
       if (request.method === 'POST' && action) {
         const shelf = await shelfOf(request);
         if (!shelf) return fail(401, 'Ungültiger Code');
