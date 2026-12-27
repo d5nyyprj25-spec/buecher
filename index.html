@@ -112,7 +112,7 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 
 dialog{border:0;padding:24px 20px calc(env(safe-area-inset-bottom) + 20px);margin:auto auto 0;width:100%;max-width:600px;max-height:94dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;background:var(--card);color:var(--ink)}
 @media(min-width:700px){dialog{margin:auto;border-radius:22px;max-height:88dvh}}
-dialog:focus{outline:0}
+dialog:focus,dialog:focus-visible{outline:0}
 dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(60px);opacity:0}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 dialog::backdrop{background:#06100baa;opacity:var(--dim,1)}
@@ -121,7 +121,8 @@ dialog::backdrop{background:#06100baa;opacity:var(--dim,1)}
 @media(pointer:coarse){
 dialog:not(#edit){padding-top:0}
 .grab{display:grid;place-items:center;position:sticky;top:0;z-index:3;width:calc(100% + 40px);height:32px;min-height:0;margin:0 -20px;padding:0;border-radius:0;background:var(--card)}
-.grab::before{content:"";width:40px;height:5px;border-radius:3px;background:var(--mute);opacity:.55}
+.grab::before{content:"";width:40px;height:5px;border-radius:3px;background:#8e8e93;opacity:.6}
+.grab:focus,.grab:focus-visible{outline:0}.grab+.head{margin-top:14px}
 dialog .round[aria-label="Schließen"]{display:none}
 }
 .head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
@@ -136,7 +137,7 @@ label{display:block;margin-top:16px;font-size:15px;color:var(--mute)}label>input
 #hits .label{min-width:0}#hits strong{font-size:17px}#hits small{font-size:15px}
 
 .hero{display:flex;gap:20px;align-items:flex-end}
-#vClose{position:absolute;top:16px;right:16px}@media(pointer:fine){#view{padding-top:28px}#view .hero h2{padding-top:44px}}@media(pointer:coarse){#view .hero{margin-top:6px}}
+#vClose{position:absolute;top:16px;right:16px}@media(pointer:fine){#view{padding-top:28px}#view .hero h2{padding-top:44px}}@media(pointer:coarse){#view .hero{margin-top:12px}}
 #vActs{margin-top:22px}#vActs button{font-weight:600}
 .hero .pic{width:min(38%,170px);flex:none}
 .hero h2{margin-bottom:6px}.hero p{margin:0 0 6px;color:var(--mute)}.hero .stars{font-size:20px}
@@ -164,7 +165,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><button id="lentAll" hidden></button></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.5</footer>
+<footer id="version">Version 3.6</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -1144,6 +1145,8 @@ $('fab').onclick=()=>{$('q').value='';$('msg').textContent='';$('hits').replaceC
 $('addClose').onclick=()=>$('add').close();
 $('add').onclose=()=>{search++;stop();bMode(false)};
 for(const d of document.querySelectorAll('dialog:not(#edit)'))d.addEventListener('click',e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()});
+// Beim Öffnen bekommt das Fenster selbst den Fokus. Sonst umrandet das iPhone den ersten Knopf, also den Griff.
+for(const d of document.querySelectorAll('dialog')){d.tabIndex=-1;d.showModal=()=>{HTMLDialogElement.prototype.showModal.call(d);d.focus({preventScroll:true})}}
 // Herunterwischen schließt. Das Formular „Bearbeiten“ ist ausgenommen, damit keine Eingaben verloren gehen.
 for(const d of document.querySelectorAll('dialog:not(#edit)')){
   const grab=el('button','grab');grab.type='button';grab.setAttribute('aria-label','Schließen');grab.onclick=()=>d.close();d.prepend(grab);
