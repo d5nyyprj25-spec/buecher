@@ -210,7 +210,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div><button id="lentAll" hidden></button></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.9</footer>
+<footer id="version">Version 3.9.1</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -219,7 +219,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <button class="main" id="scan" style="width:100%">Barcode scannen</button>
 <form class="row" id="search"><input id="q" placeholder="Titel, Autor oder ISBN" aria-label="Titel, Autor oder ISBN" enterkeyhint="search"><button type="submit">Suchen</button></form>
 <div id="reader"></div>
-<div id="scanTools" hidden class="row"><button id="stop">Abbrechen</button><label class="btn">Foto wählen<input type="file" accept="image/*" id="photo" hidden></label></div>
+<div id="scanTools" hidden class="row"><button id="stop">Abbrechen</button><label class="btn">Barcode fotografieren<input type="file" accept="image/*" id="photo" hidden></label></div>
 <p id="msg" role="status"></p>
 <div id="hits"></div>
 <div class="row"><button id="manual" class="quiet" hidden>Nicht dabei? Selbst eintragen</button></div>
@@ -809,9 +809,22 @@ $('search').onsubmit=e=>{e.preventDefault();$('q').blur();stop();if($('q').value
 
 /* ---------- Barcode ---------- */
 let stream,run=0;
+// Sagt, warum die Kamera nicht startet. Ist sie gesperrt, fragt das iPhone nicht noch einmal nach.
+function camWhy(e){
+  if(!navigator.mediaDevices?.getUserMedia)return'Dieser Browser gibt die Kamera nicht frei. Öffne die App in Safari oder über den Homebildschirm.';
+  const n=e?.name||'';
+  if(n==='NotAllowedError'||n==='SecurityError')return/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)?
+    'Die Kamera ist gesperrt. Erlaube sie in der Einstellungen-App unter Apps bei deinem Browser, oder öffne diese Seite in Safari.':
+    /iPhone|iPad/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1?
+    'Die Kamera ist gesperrt. Stelle sie in der Einstellungen-App unter Apps → Safari → Kamera auf „Fragen“ oder „Erlauben“. Schließe diese App danach ganz und öffne sie neu.':
+    'Die Kamera ist gesperrt. Erlaube sie in den Einstellungen deines Browsers für diese Seite und lade sie neu.';
+  if(n==='NotReadableError'||n==='AbortError')return'Die Kamera wird gerade von einer anderen App benutzt. Schließe sie und versuch es noch einmal.';
+  if(n==='NotFoundError'||n==='OverconstrainedError')return'Es wurde keine passende Kamera gefunden.';
+  return'Der Scanner konnte nicht starten. Prüfe die Internetverbindung und versuch es noch einmal.'+(n?` (${n})`:'');
+}
 const reader=()=>new BarcodeDetectionAPI.BarcodeDetector({formats:['ean_13']});
 const isbnFrom=r=>r.map(x=>x.rawValue).find(v=>/^97[89]\d{10}$/.test(v));
-function stop(){run++;stream?.getTracks().forEach(t=>t.stop());stream=null;$('reader').replaceChildren();$('scanTools').hidden=true}
+function stop(){run++;stream?.getTracks().forEach(t=>t.stop());stream=null;$('reader').replaceChildren();$('scanTools').hidden=true;$('stop').hidden=false}
 $('scan').onclick=async()=>{
   stop();const mine=run;$('scanTools').hidden=false;msg('Kamera startet …');
   try{
@@ -826,7 +839,7 @@ $('scan').onclick=async()=>{
       if(code&&mine===run){stop();return find(code)}
       await new Promise(r=>setTimeout(r,150));
     }
-  }catch{if(mine===run){stop();msg('Scannen nicht möglich. Tippe die Zahl unter dem Barcode ins Suchfeld.')}}
+  }catch(e){if(mine===run){stop();msg(camWhy(e)+' Bis dahin kannst du den Barcode fotografieren oder die Zahl darunter ins Suchfeld tippen.');$('scanTools').hidden=false;$('stop').hidden=true}}
 };
 $('stop').onclick=()=>{stop();msg('')};
 $('photo').onchange=async e=>{
@@ -836,7 +849,8 @@ $('photo').onchange=async e=>{
     const code=isbnFrom(await reader().detect(f));
     if(code)return find(code);
   }catch{}
-  msg('Kein Barcode erkannt. Tippe die Zahl unter dem Barcode ins Suchfeld.');
+  msg('Kein Barcode erkannt. Fotografiere ihn noch einmal von nah und scharf oder tippe die Zahl darunter ins Suchfeld.');
+  $('scanTools').hidden=false;$('stop').hidden=true;
 };
 
 /* ---------- Mehrere Bücher nacheinander ----------
@@ -869,7 +883,7 @@ async function bScan(){
       }
       await new Promise(r=>setTimeout(r,150));
     }
-  }catch{if(mine===bRun){bStop();$('bMsg').textContent='Die Kamera ist nicht verfügbar. Tippe oben auf einen Bereich, um es noch einmal zu versuchen.'}}
+  }catch(e){if(mine===bRun){bStop();$('bMsg').textContent=camWhy(e)}}
 }
 function bAdd(isbn,to){
   bSeen.add(isbn);
@@ -1236,7 +1250,7 @@ $('qrScan').onclick=async()=>{
       if(hit&&qrStream===s){qrStop();return join(hit)}
       await new Promise(r=>setTimeout(r,200));
     }
-  }catch{qrStop();$('linkMsg').textContent='Die Kamera ist nicht verfügbar. Gib den Code von Hand ein.'}
+  }catch(e){qrStop();$('linkMsg').textContent=camWhy(e)+' Du kannst den Code auch von Hand eingeben.'}
 };
 $('cfg').onclose=()=>{qrStop();$('codeBox').hidden=true;$('linkMsg').textContent=''};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg.code)sync()});
