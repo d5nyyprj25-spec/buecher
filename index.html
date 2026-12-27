@@ -210,7 +210,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div><button id="lentAll" hidden></button></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.9.1</footer>
+<footer id="version">Version 3.9.2</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -277,6 +277,15 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p class="hint">Das siehst nur du. In geteilten Regalen erscheint es nicht.</p>
 <p class="hint" id="lMsg" role="status"></p>
 <div class="row"><button type="submit" class="main">Speichern</button></div></form>
+</dialog>
+
+<dialog id="needDlg" aria-labelledby="nHead">
+<div class="head"><h2 id="nHead">Teilen einschalten</h2><button id="nClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p style="margin:0">Damit andere deine Bücher über einen Link sehen können, wird dein Regal online gespeichert. Sichtbar ist nur, was du teilst.</p>
+<p class="hint">Alle deine Bücher und Notizen liegen dann bei Cloudflare in der EU. Wer diese App betreibt, könnte sie dort lesen.</p>
+<p class="hint" id="nMsg" role="status"></p>
+<div class="row"><button id="nGo" class="main">Einschalten und weiter</button></div>
+<div class="row" style="margin-top:4px"><button id="nHave" class="quiet">Ich habe schon einen Sync-Code</button></div>
 </dialog>
 
 <dialog id="shelfDlg" aria-labelledby="sHead">
@@ -986,11 +995,18 @@ function drawLink(){
   $('linkState').textContent=on?(lastSync?'Verbunden. Zuletzt abgeglichen um '+new Date(lastSync).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr.':'Verbunden. Noch nicht abgeglichen.'):'';
   $('where').textContent=on||cfg.url&&cfg.token?'':'Deine Bücher liegen nur auf diesem Gerät. Exportiere sie ab und zu.';
 }
+// Legt ein Online-Regal mit neuem Sync-Code an.
+async function createCode(){
+  cfg.code=newCode();cfg.device=newDevice();saveCfg();
+  const ok=await syncCode();
+  if(!ok){delete cfg.code;delete cfg.device;saveCfg()}
+  drawLink();return ok;
+}
 $('linkNew').onclick=async()=>{
   if(!books.length)return $('linkMsg').textContent='Füge zuerst ein Buch hinzu.';
   $('linkNew').disabled=true;$('linkMsg').textContent='Regal wird hochgeladen …';
-  cfg.code=newCode();cfg.device=newDevice();saveCfg();const ok=await syncCode();$('linkNew').disabled=false;
-  if(!ok){delete cfg.code;delete cfg.device;saveCfg();drawLink();return $('linkMsg').textContent='Das hat nicht geklappt. Prüfe die Internetverbindung.'}
+  const ok=await createCode();$('linkNew').disabled=false;
+  if(!ok)return $('linkMsg').textContent='Das hat nicht geklappt. Prüfe die Internetverbindung.';
   $('linkMsg').textContent='';showCode();askShare();askDevices();
 };
 async function showCode(){
@@ -1086,7 +1102,7 @@ function shareBar(l){
   bar.append(el('p','',l.token?(wish?'Wer den Link hat, sieht deine Wunschliste und kann Geschenke reservieren.':'Wer den Link hat, sieht nur diese Bücher.'):wish?'Zeig anderen, was du dir wünschst.':'Kein Link aktiv. Niemand sieht diese Bücher.'),go);
   go.onclick=async()=>{
     if(l.token)return send({title:l.name,url:location.origin+location.pathname+'#regal='+l.token},'Link kopiert');
-    if(!cfg.code)return needCode();
+    if(!cfg.code)return needCode(()=>go.onclick());
     go.disabled=true;toast(await askShare('on',l.id,l.name)?'Link erstellt':OFFLINE);go.disabled=false;
   };
   if(lists().some(x=>x.id===l.id)){
@@ -1096,9 +1112,17 @@ function shareBar(l){
   }
   return bar;
 }
-function needCode(){
-  $('settings').onclick();$('linkMsg').textContent='Zum Teilen brauchst du zuerst einen Sync-Code.';$('link').scrollIntoView();
-}
+// Teilen braucht ein Online-Regal. Fehlt es, wird es hier angelegt und danach geht es mit then weiter.
+let needThen=null;
+function needCode(then){needThen=then;$('nMsg').textContent='';$('needDlg').showModal()}
+$('nGo').onclick=async()=>{
+  const then=needThen;$('nGo').disabled=true;$('nMsg').textContent='Regal wird hochgeladen …';
+  const ok=await createCode();$('nGo').disabled=false;
+  if(!ok)return $('nMsg').textContent='Das hat nicht geklappt. Prüfe die Internetverbindung.';
+  const open=$('needDlg').open;$('needDlg').close();render();if(open)then?.();
+};
+$('nHave').onclick=()=>{$('needDlg').close();if($('view').open)$('view').close();$('settings').onclick();$('link').scrollIntoView();$('codeIn').focus()};
+$('nClose').onclick=()=>$('needDlg').close();
 function chips(box,has,toggle){
   const add=el('button','quiet','+ Neues Regal');add.type='button';
   add.onclick=()=>shelfDialog(null,id=>toggle(id,true));
@@ -1110,7 +1134,7 @@ function chips(box,has,toggle){
 // Anlegen (ohne l) oder verwalten; done bekommt die Kennung eines neuen Regals.
 let shelf=null,shelfDone=null;
 function shelfDialog(l=null,done=null){
-  if(!cfg.code)return needCode();
+  if(!cfg.code)return needCode(()=>shelfDialog(l,done));
   shelf=l;shelfDone=done;$('sMsg').textContent='';
   $('sHead').textContent=l?'Regal verwalten':'Neues geteiltes Regal';$('sName').value=l?l.name:'';$('sName').placeholder=l?'':'zum Beispiel: Für Mama';
   $('sSave').textContent=l?'Name speichern':'Anlegen';
