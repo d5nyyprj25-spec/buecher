@@ -1,6 +1,6 @@
 // Lässt die App ohne Internet starten. Eigene Dateien kommen immer zuerst frisch aus dem Netz,
 // damit neue Versionen sofort ankommen. Der Speicher springt nur ein, wenn das Netz fehlt oder hängt.
-const APP = 'app-3';
+const APP = 'app-4';
 const LIB = 'lib';       // Barcode-Bibliothek, Adressen enthalten die Version
 const COVERS = 'covers'; // füllt die Seite selbst, siehe keepCover in index.html
 
@@ -14,7 +14,9 @@ self.addEventListener('activate', e => {
 });
 
 async function fresh(request) {
-  const cache = await caches.open(APP), key = request.mode === 'navigate' ? './' : request;
+  // Nur die App selbst liegt unter „./“. Andere Seiten wie die Anleitung dürfen sie nicht überschreiben.
+  const home = new URL('./', location).pathname, path = new URL(request.url).pathname;
+  const cache = await caches.open(APP), key = request.mode === 'navigate' && [home, home + 'index.html'].includes(path) ? './' : request;
   const net = fetch(request.mode === 'navigate' ? new Request(request.url, { cache: 'no-cache' }) : request).then(r => {
     if (r.ok) cache.put(key, r.clone());
     return r;
