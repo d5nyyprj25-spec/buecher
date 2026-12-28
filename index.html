@@ -263,7 +263,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.17</footer>
+<footer id="version">Version 3.17.1</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -485,12 +485,15 @@ function cloth(b){
   const e=el('div','cover cloth'),i=el('i');e.style.setProperty('--c',CLOTH[h%CLOTH.length]);
   i.append(el('b','',b.title||'Ohne Titel'),el('u','',b.author||''));e.append(i);return e;
 }
-function picture(b){
+// Google nennt in der Suche nur Miniaturen (128 Pixel breit). Mit „fife“ kommt dasselbe Bild größer.
+const sharp=u=>/^https:\/\/books\.google\.[a-z.]+\/books\//.test(u)&&!u.includes('fife=')?u+'&fife=w480':u;
+function picture(b,small){
   if(!b.cover)return cloth(b);
   const img=el('img','cover');img.alt='';img.decoding='async';
-  img.onerror=()=>img.replaceWith(cloth(b));
+  const src=small?b.cover:sharp(b.cover);
+  img.onerror=()=>{if(img.src!==b.cover&&src!==b.cover)img.src=b.cover;else img.replaceWith(cloth(b))};
   img.onload=()=>{if(img.naturalWidth<20||img.naturalWidth>img.naturalHeight*1.6)img.replaceWith(cloth(b));else{fit(img);keepCover(b)}};
-  img.src=b.cover;return img;
+  img.src=src;return img;
 }
 // Das Fach im Regal ist 2:3. Höhere Cover werden schmaler gezeigt, damit oben und unten nichts fehlt.
 function fit(img){
@@ -500,10 +503,11 @@ function fit(img){
 // Merkt sich geladene Cover für offline. Erst nach dem Laden, damit keine Fehlerseite gespeichert wird.
 async function keepCover(b){
   if(guest||!b.cover.startsWith('https:')||!window.caches||!navigator.serviceWorker?.controller||!books.some(x=>x.cover===b.cover))return;
-  try{const c=await caches.open('covers');if(!await c.match(b.cover))await c.put(b.cover,await fetch(b.cover,{mode:'no-cors'}))}catch{}
+  const u=sharp(b.cover);
+  try{const c=await caches.open('covers');if(!await c.match(u)){await c.put(u,await fetch(u,{mode:'no-cors'}));if(u!==b.cover)await c.delete(b.cover)}}catch{}
 }
 async function dropCovers(){
-  try{const c=await caches.open('covers'),used=new Set(books.map(b=>b.cover));for(const q of await c.keys())if(!used.has(q.url))await c.delete(q)}catch{}
+  try{const c=await caches.open('covers'),used=new Set(books.flatMap(b=>b.cover?[b.cover,sharp(b.cover)]:[]));for(const q of await c.keys())if(!used.has(q.url))await c.delete(q)}catch{}
 }
 // Je mehr Seiten, desto dicker der Rand. E-Books haben keinen.
 function bound(b){
@@ -1118,7 +1122,7 @@ const ebRow=hit=>addRow(hit,hit.author,()=>{if(!ebTo){$('ebWarn').textContent='W
 // Zeile mit Cover und Plus. to() liefert, was beim Speichern gesetzt wird, oder nichts.
 function addRow(hit,sub,to){
   const li=el('li'),pic=el('div','stand'),txt=el('div','txt'),info=el('small'),act=el('button','round');
-  pic.append(picture(hit.cover||!hit.isbn?hit:{...hit,cover:`https://covers.openlibrary.org/b/isbn/${hit.isbn}-M.jpg?default=false`}));txt.append(el('b','',hit.title),el('small','',sub),info);li.append(pic,txt,act);act.type='button';
+  pic.append(picture(hit.cover||!hit.isbn?hit:{...hit,cover:`https://covers.openlibrary.org/b/isbn/${hit.isbn}-M.jpg?default=false`},true));txt.append(el('b','',hit.title),el('small','',sub),info);li.append(pic,txt,act);act.type='button';
   const have=alive().find(b=>hit.isbn&&b.isbn===hit.isbn||sameBook(b,hit));let id='',at='';
   const draw=()=>{
     const on=!!id;info.className=on?'in':'';info.textContent=on?'Gespeichert unter '+STATUS[at]:'';info.hidden=!on;
