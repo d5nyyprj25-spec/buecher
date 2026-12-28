@@ -119,10 +119,10 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 @media(max-width:350px){.facts dd{font-size:17px}.facts dt{font-size:12px}.sum .pickUnit b{font-size:21px}.sum .pickUnit{padding:8px 6px}.ring{width:68px;height:68px}}
 
 /* E-Books: feste Höhe, damit das Fenster beim Tippen nicht springt. */
-#add:has(#eb:not([hidden])){height:94dvh;padding-bottom:0}#ebList[inert]{opacity:.4}#eb{margin-top:-6px;display:flex;flex-direction:column;min-height:calc(94dvh - 120px)}#eb[hidden]{display:none}#ebQ{margin-top:14px;flex:none}#ebWarn{color:var(--red)}#ebWarn:empty{display:none}#eb .foot{margin-top:auto}
-#ebList{list-style:none;margin:8px 0 12px;padding:0}#ebList li{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--fill)}#ebList .stand{flex:none;width:46px;padding-top:69px;margin:0}#ebList .stand::before,#ebList .stand::after{display:none}
-#ebList .txt{flex:1;min-width:0}#ebList b,#ebList small{display:block;overflow:hidden;text-overflow:ellipsis}#ebList b{font:600 16px/1.25 var(--serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#ebList small{white-space:nowrap;font-size:14px;color:var(--mute);margin-top:2px}#ebList .in{color:var(--green);font-weight:600}
-#ebList .round{width:44px;height:44px;min-height:44px;color:var(--green)}#ebList .round[aria-pressed=true]{background:var(--green);color:var(--on)}
+#add:has(#eb:not([hidden])){height:94dvh;padding-bottom:0}#ebList[inert]{opacity:.4}#auDlg{min-height:70dvh}#auMsg{margin:-6px 0 0}#auList h3{font-size:18px;margin:22px 0 0}#eb{margin-top:-6px;display:flex;flex-direction:column;min-height:calc(94dvh - 120px)}#eb[hidden]{display:none}#ebQ{margin-top:14px;flex:none}#ebWarn{color:var(--red)}#ebWarn:empty{display:none}#eb .foot{margin-top:auto}
+.picks.picks{list-style:none;margin:8px 0 12px;padding:0}.picks.picks li{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--fill)}.picks.picks .stand{flex:none;width:46px;padding-top:69px;margin:0}.picks.picks .stand::before,.picks.picks .stand::after{display:none}
+.picks.picks .txt{flex:1;min-width:0}.picks.picks b,.picks.picks small{display:block;overflow:hidden;text-overflow:ellipsis}.picks.picks b{font:600 16px/1.25 var(--serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.picks.picks small{white-space:nowrap;font-size:14px;color:var(--mute);margin-top:2px}.picks.picks .in{color:var(--green);font-weight:600}
+.picks.picks .round{width:44px;height:44px;min-height:44px;color:var(--green)}.picks.picks .round[aria-pressed=true]{background:var(--green);color:var(--on)}
 
 /* Speichern bleibt beim Bearbeiten immer sichtbar. */
 #edit{padding-bottom:0;scroll-padding-bottom:110px}.foot{position:sticky;bottom:0;z-index:5;margin:8px -20px 0;padding:10px 20px calc(env(safe-area-inset-bottom) + 14px);background:var(--card);box-shadow:0 -1px 0 var(--fill)}.foot .main{width:100%}
@@ -131,7 +131,15 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 #genres{display:flex;gap:8px;overflow-x:auto;margin:8px -20px 0;padding:0 20px 2px;scrollbar-width:none;flex:0 0 calc(100% + 40px)}#genres::-webkit-scrollbar{display:none}#genres button{flex:none;min-height:40px;padding:6px 14px;border-radius:20px;font-size:15px}
 #genres [aria-pressed=true]{background:var(--green);color:var(--on);font-weight:600}
 .ebook{position:absolute;right:4px;top:4px;z-index:1;font:600 11px/1 -apple-system,system-ui,sans-serif;padding:4px 6px;border-radius:5px;background:#101418d9;color:#fff}
-.stand.e>.cover{position:relative;inset:auto}.stand.e{container-type:inline-size}.stand.e>.wrap>.cover{max-height:150cqw}.stand.e>.wrap{position:absolute;left:0;bottom:0;width:100%;max-height:100%}
+.stand{container-type:inline-size}.stand>.wrap{position:absolute;left:0;bottom:0;width:100%}.stand>.wrap>.cover{max-height:150cqw}
+/* Plastische Bücher: Falz, etwas Glanz und rechts die Seiten. --t kommt aus der Seitenzahl. */
+.wrap{position:relative;padding-right:var(--t,0px);border-radius:2px 4px 4px 2px;box-shadow:3px 0 7px -1px var(--shade)}
+.wrap>.cover{box-shadow:0 0 0 .5px #0003}
+.wrap.pp>.cover{border-radius:2px 1px 1px 2px}
+.wrap::before{content:"";position:absolute;z-index:1;inset:0 var(--t,0px) 0 0;pointer-events:none;border-radius:2px;background:linear-gradient(90deg,#fff3 0 1%,#0000 2.5%,#0003 4.5%,#0001 5.5%,#fff3 7%,#0000 11%),linear-gradient(105deg,#fff2,#0000 35% 70%,#0001)}
+.wrap:has(>.cloth)::before{display:none}
+.wrap.pp::after{content:"";position:absolute;right:0;top:1px;bottom:0;width:var(--t);transform-origin:0 100%;transform:skewY(-20deg);background:linear-gradient(90deg,#0005,#0000 2px),repeating-linear-gradient(90deg,#f5efdf 0 1px,#d3c9b2 1px 1.6px)}
+#hits .wrap.pp{--t:2px!important}
 .switch{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;color:var(--ink);font-size:16px;cursor:pointer}
 .switch input{flex:none;width:52px;height:32px;min-height:0;margin:0;padding:0;border-radius:16px;background:var(--fill);box-shadow:inset 0 0 0 1.5px var(--mute);position:relative;cursor:pointer;transition:background .15s}
 .switch input::after{content:"";position:absolute;top:5px;left:5px;width:22px;height:22px;border-radius:50%;background:var(--mute);transition:transform .15s}
@@ -225,7 +233,7 @@ label{display:block;margin-top:16px;font-size:15px;color:var(--mute)}label>input
 @media(pointer:fine){#view{padding-top:16px}#vTools{top:0;margin:2px 52px 12px 0}}
 @media(pointer:coarse){#view .grab{height:58px;place-items:start center;padding-top:13px}#vTools{margin:-51px 0 11px 0}#view:has(#vTools[hidden]) .grab{height:36px}}
 #vDesc.short{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}#vFrame.short{height:190px}#vMore{padding:8px 0;min-height:44px;text-align:left}
-#vRows{margin-top:24px;background:var(--fill);border-radius:14px}#vRows:not(:has(>:not([hidden]))){display:none}#vShelf:not([hidden])+#vLendBox{border-top:1px solid color-mix(in srgb,var(--mute) 28%,transparent)}
+#vRows{margin-top:24px;background:var(--fill);border-radius:14px}#vRows:not(:has(>:not([hidden]))){display:none}#vRows>:not([hidden])~:not([hidden]){border-top:1px solid color-mix(in srgb,var(--mute) 28%,transparent)}
 .line{display:flex;align-items:center}.line button{background:none;min-height:56px;padding:9px 16px}.line button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left}.line span{flex:1;min-width:0}.line b,.line small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.line b{font-weight:600}.line small{color:var(--mute);font-size:14px}.line small:empty{display:none}.chev{flex:none;color:var(--mute);transition:transform .2s}[aria-expanded=true]>.chev{transform:rotate(90deg)}#vLend:has(+#vBack:not([hidden]))>.chev{display:none}#vBack{flex:none;color:var(--green);font-weight:600}#vRows .chips{padding:2px 16px 14px;margin:0}#vRows .chips [aria-pressed=false]{background:var(--card)}
 @media(prefers-reduced-motion:reduce){.chev{transition:none}}
 .hero .pic{width:min(34%,150px);flex:none}
@@ -255,7 +263,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.16.1</footer>
+<footer id="version">Version 3.17</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -272,7 +280,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <div class="row" id="batchRow"><button id="batchOn" class="quiet">Mehrere nacheinander scannen</button></div>
 <div id="eb" hidden><label id="ebL">Wohin mit den E-Books?</label><div id="ebStatus" class="seg" role="group" aria-labelledby="ebL"></div><p id="ebWarn" class="hint" role="alert"></p>
 <input id="ebQ" type="search" placeholder="Titel oder Autor" aria-label="Titel oder Autor" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false">
-<p id="ebMsg" class="hint" role="status"></p><ul id="ebList"></ul>
+<p id="ebMsg" class="hint" role="status"></p><ul id="ebList" class="picks"></ul>
 <div class="foot"><button id="ebDone" class="main">Fertig</button></div></div>
 <div id="batch" hidden><label id="bL">Wohin mit den Büchern?</label><div id="bStatus" class="seg" role="group" aria-labelledby="bL"></div>
 <div id="bCam"></div><p id="bMsg" class="hint" role="status"></p><ul id="bList"></ul>
@@ -288,7 +296,8 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <button id="vMore" class="quiet" aria-expanded="false" hidden></button>
 <div id="vNoteBox"><h3>Meine Notiz</h3><p id="vNote" class="prose"></p></div>
 <div id="vRows"><div id="vShelf"><div class="line"><button id="vShelfRow" aria-expanded="false" aria-controls="vLists"><span><b>Geteilte Regale</b><small id="vIn"></small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="vLists" class="chips" hidden></div></div>
-<div id="vLendBox" class="line"><button id="vLend"><span><b id="vLendT"></b><small id="vLent"></small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button id="vBack">Wieder da</button></div></div>
+<div id="vLendBox" class="line"><button id="vLend"><span><b id="vLendT"></b><small id="vLent"></small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button id="vBack">Wieder da</button></div>
+<div id="vAuthBox" class="line"><button id="vAuthRow"><span><b id="vAuthT"></b></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 </dialog>
 
 <dialog id="edit" aria-labelledby="eHead">
@@ -320,6 +329,11 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <div id="statBody"></div>
 </dialog>
 
+<dialog id="auDlg" aria-labelledby="auH">
+<div class="head"><h2 id="auH"></h2><button id="auClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p class="hint" id="auMsg" role="status"></p>
+<div id="auList"></div>
+</dialog>
 <dialog id="lendDlg" aria-labelledby="lHead">
 <div class="head"><h2 id="lHead">Buch verleihen</h2><button id="lClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <form id="lForm"><label>An wen?<input id="lName" maxlength="60" enterkeyhint="done" autocomplete="off" list="lNames"></label><datalist id="lNames"></datalist>
@@ -481,7 +495,7 @@ function picture(b){
 // Das Fach im Regal ist 2:3. Höhere Cover werden schmaler gezeigt, damit oben und unten nichts fehlt.
 function fit(img){
   const r=img.naturalHeight/img.naturalWidth;
-  if(r>1.5&&img.closest('.stand'))(img.closest('.wrap')||img).style.maxWidth=150/r+'%';
+  if(r>1.5&&img.closest('.stand'))(img.closest('.wrap')||img).style.maxWidth=`calc(${150/r}% + var(--t,0px))`;
 }
 // Merkt sich geladene Cover für offline. Erst nach dem Laden, damit keine Fehlerseite gespeichert wird.
 async function keepCover(b){
@@ -491,9 +505,15 @@ async function keepCover(b){
 async function dropCovers(){
   try{const c=await caches.open('covers'),used=new Set(books.map(b=>b.cover));for(const q of await c.keys())if(!used.has(q.url))await c.delete(q)}catch{}
 }
+// Je mehr Seiten, desto dicker der Rand. E-Books haben keinen.
+function bound(b){
+  const w=el('div',b.ebook?'wrap':'wrap pp');
+  if(!b.ebook)w.style.setProperty('--t',b.pages?Math.min(7,Math.max(1.5,b.pages/130)).toFixed(1)+'px':'3px');
+  w.append(picture(b));return w;
+}
 function card(b,fn){
   const c=el('button','book'),s=el('div','stand'),t=el('div','label');
-  if(b.ebook){const w=el('div','wrap');w.append(picture(b),el('span','ebook','E-Book'));s.classList.add('e');s.append(w)}else s.append(picture(b));
+  const w=bound(b);if(b.ebook)w.append(el('span','ebook','E-Book'));s.append(w);
   t.append(el('strong','',b.title),el('small','',b.author||''));
   if(b.rating&&st(b)==='read')t.append(starLine(b.rating));
   if(isLent(b))t.append(el('small','out','Bei '+b.lent));
@@ -626,7 +646,7 @@ $('vGift').onclick=async()=>{
 
 /* ---------- Buch ansehen ---------- */
 function show(b){
-  cur=b;$('vPic').replaceChildren(picture(b));
+  cur=b;$('vPic').replaceChildren(bound(b));
   $('vTitle').textContent=b.title;$('vAuthor').textContent=b.author||'';
   const read=st(b)==='read',next={wish:'Ich lese es jetzt',reading:'Fertig gelesen'}[st(b)];
   $('vNext').hidden=!!guest||!next;$('vNext').textContent=next||'';$('vEdit').hidden=$('vShelf').hidden=!!guest;if(!guest)drawViewLists();$('vGoogle').hidden=!guest;$('vTools').hidden=!!guest;
@@ -634,6 +654,7 @@ function show(b){
   const d=read&&b.date&&new Date(b.date+'T12:00');
   $('vDate').textContent=d&&!isNaN(d)?'Gelesen am '+d.toLocaleDateString('de-DE',{day:'numeric',month:'short',year:'numeric'}):read?'':STATUS[st(b)];
   $('vPages').textContent=[b.pages?num(b.pages)+' Seiten':'',b.ebook?'E-Book':''].filter(Boolean).join(', ');$('vGenres').textContent=(b.genres||[]).join(', ');
+  const who=(b.author||'').split(',')[0].trim();$('vAuthBox').hidden=!!guest||!who;$('vAuthRow').dataset.name=who;$('vAuthT').textContent='Mehr von '+who;
   drawLent();drawGift();
   $('vNoteBox').hidden=!b.note;$('vNote').textContent=b.note||'';
   const framed=!b.desc&&!!b.blurb;
@@ -762,7 +783,7 @@ async function lookup(more){
   if(r.pages&&(!$('pages').value||!books.some(b=>b.id===id)&&+$('pages').value===cur.pages))$('pages').value=r.pages;
   if(!genrePick&&r.genres.length){genrePick=r.genres;drawGenres()}
   if(r.blurb)cur={...cur,blurb:r.blurb};
-  choices=[...new Set([...choices,...r.covers])];if(!picked&&!had)picked=r.covers[0]||'';
+  choices=[...new Set([...choices,...r.covers])];if(!picked&&!had||r.disc&&picked===cur.cover&&!books.some(b=>b.id===id))picked=r.covers[0]||'';
   drawCovers();
   const d=$('desc').value.trim()||cur.blurb;
   $('eMsg').textContent=d&&picked?(r.other?'Der Klappentext stammt von einer anderen Ausgabe.':$('desc').value.trim()?'':'Der Klappentext kommt von der Deutschen Nationalbibliothek und erscheint nach dem Speichern beim Buch.'):
@@ -845,7 +866,7 @@ async function dnb(isbn){
   if(!r.ok)throw Error(r.status);
   const doc=new DOMParser().parseFromString(await r.text(),'text/xml');
   const list=[...doc.getElementsByTagNameNS('*','record')].filter(x=>[...x.children].some(c=>c.localName==='datafield')).map(rec=>{
-    const get=(tag,code)=>[...rec.children].filter(f=>f.getAttribute('tag')===tag).flatMap(f=>[...f.children].filter(c=>c.getAttribute('code')===code).map(c=>c.textContent.replace(/[\x80-\x9f]/g,'').trim()));
+    const get=(tag,code)=>[...rec.children].filter(f=>f.getAttribute('tag')===tag).flatMap(f=>[...f.children].filter(c=>c.getAttribute('code')===code).map(c=>c.textContent.normalize('NFC').replace(/[\x80-\x9f]/g,'').trim()));
     const a=(get('100','a')[0]||get('700','a')[0]||'').split(', ');
     // Aus den freien Schlagwörtern (653) zählen nur Warengruppen, BISAC-Codes und eindeutige Krimi-Begriffe.
     const cats=[...get('655','a'),...get('653','a').filter(c=>/^\((VLB-WN|BISAC)/.test(c)||/krimi|thriller/i.test(c)),...get('082','a').concat(get('084','a').filter(c=>/^[BK]$/.test(c))).filter(c=>/^(\d{2,3}(\.\d+)?|[BK])$/.test(c)).map(c=>'ddc '+c)];
@@ -861,6 +882,8 @@ async function blurbText(idn){
   const r=await fetch(server()+'/blurb/'+idn,{signal:AbortSignal.timeout?.(10000)});
   return r.ok?plain(await r.text()).replace(/\s*Quelle\/Source:[\s\S]*$/,''):'';
 }
+// Quadratische Bilder gehören fast immer zu Hörbüchern.
+const square=u=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i.naturalWidth>i.naturalHeight*.87);i.onerror=()=>ok(false);i.src=u;setTimeout(ok,6000,false)});
 const loads=u=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i.naturalWidth>20);i.onerror=()=>ok(false);i.src=u;setTimeout(ok,10000,false)});
 
 /* Sucht Klappentext und Cover. Googles Suche lässt beides oft weg, der Einzelabruf eines
@@ -878,7 +901,7 @@ async function enrich(b,more){
     b.isbn&&tryIt(async()=>{const d=await dnb(b.isbn);blurb=d?.blurb||'';exact=d?.pages||0;cats.push(...d?.cats||[])}),
     b.isbn&&tryIt(async()=>{const u=`https://covers.openlibrary.org/b/isbn/${b.isbn}-L.jpg?default=false`;if(await loads(u))alt=u})
   ]);
-  cover(own);cover(alt);const sameCover=covers.length>0;pages=exact||pages;
+  own||=b.gid?b.cover:'';const disc=!!own&&await square(own);if(!disc)cover(own);cover(alt);const sameCover=covers.length>0;pages=exact||pages;
   if(!desc)await tryIt(async()=>{desc=await blurbText(blurb)});
   if(b.author&&(more||!(desc||blurb)||!covers.length))await tryIt(async()=>{
     const eds=(await google(`intitle:"${b.title}" inauthor:"${b.author.split(',')[0]}"`)).filter(x=>sameWork(b,x))
@@ -893,13 +916,17 @@ async function enrich(b,more){
     cover(d.cover);pages||=d.pages||0;
     if(!desc&&!blurb&&d.work){const t=(await json(`https://openlibrary.org${d.work}.json`)).description;desc=plain(t?.value||t||'')}
   });
-  return{desc,blurb,covers,other,pages,genres:genresOf(cats),otherCover:!sameCover&&covers.length>0,failed:failed>1};
+  if(disc){
+    const flat=await Promise.all(covers.map(square)),good=covers.filter((u,i)=>!flat[i]);
+    covers.splice(0,covers.length,...good,own,...covers.filter((u,i)=>flat[i]));
+  }
+  return{desc,blurb,covers,other,pages,disc:disc&&covers[0]!==own,genres:genresOf(cats),otherCover:!sameCover&&covers.length>0,failed:failed>1};
 }
 // Ergänzt ein gespeichertes Buch; true, wenn etwas dazugekommen ist.
 async function complete(b){
   const r=await enrich(b),now=books.find(x=>x.id===b.id);
   if(!now||now.deleted)return false;
-  const add={};if(!now.desc&&r.desc)add.desc=r.desc;if(!now.blurb&&r.blurb)add.blurb=r.blurb;if(!now.pages&&r.pages)add.pages=r.pages;if(!now.cover&&r.covers[0])add.cover=r.covers[0];if(!now.genres&&r.genres?.length)add.genres=r.genres;
+  const add={},swap=r.disc&&now.cover&&await square(now.cover);if(!now.desc&&r.desc)add.desc=r.desc;if(!now.blurb&&r.blurb)add.blurb=r.blurb;if(!now.pages&&r.pages)add.pages=r.pages;if((!now.cover||swap)&&r.covers[0])add.cover=r.covers[0];if(!now.genres&&r.genres?.length)add.genres=r.genres;
   if(!Object.keys(add).length)return false;
   books=books.map(x=>x.id===b.id?{...x,...add,updated:Date.now()}:x);return true;
 }
@@ -1053,7 +1080,7 @@ function ebDraw(){
 // Ordnet Treffer: gemeinte Bücher und deutsche Ausgaben zuerst, Lektürehilfen und Hörbücher zuletzt.
 const SIDE=/interpretation|lekt[uü]re|analyse|erl[aä]uterung|unterricht|zusammenfassung|biogra(f|ph)ie|h[oö]rbuch|\bcd\b|\bliest\b|bildungsroman|adventskalender/;
 // Strenger als sameWork: Bände einer Reihe fangen oft gleich an. Nur Zusätze nach Doppelpunkt, Punkt oder Klammer zählen nicht.
-const mainTitle=t=>{const m=norm(t.split(/: |\. | \(| : | - /)[0]);return m.length>5?m:norm(t)};
+const mainTitle=t=>{const cut=x=>norm(x).replace(/( (ein|psychothriller|thriller|kriminalroman|roman|krimi))+$/,''),m=cut(t.split(/: |\. | \(| : | [-–] /)[0]);return m.length>5?m:cut(t)};
 const sameBook=(a,b)=>mainTitle(a.title)===mainTitle(b.title)&&!!a.author&&!!b.author&&(norm(b.author).split(' ').includes(surname(a.author))||norm(a.author).split(' ').includes(surname(b.author)));
 function ebSort(res,text){
   const q=norm(text),words=q.split(' '),inAll=s=>{const w=s.split(' ');return words.every(x=>w.some(y=>y.startsWith(x)))};
@@ -1087,12 +1114,14 @@ async function ebFind(text){
   $('ebMsg').textContent=list.length?'':down>3?'Die Buchdatenbanken sind nicht erreichbar. Prüfe die Internetverbindung.':'Kein Treffer. Prüfe die Schreibweise oder such nach dem Autor.';
   $('ebList').inert=false;$('ebList').replaceChildren(...list.map(ebRow));$('add').scrollTop=0;
 }
-function ebRow(hit){
+const ebRow=hit=>addRow(hit,hit.author,()=>{if(!ebTo){$('ebWarn').textContent='Wähle zuerst, wohin das Buch soll.';$('add').scrollTop=0}return ebTo&&{status:ebTo,ebook:true}});
+// Zeile mit Cover und Plus. to() liefert, was beim Speichern gesetzt wird, oder nichts.
+function addRow(hit,sub,to){
   const li=el('li'),pic=el('div','stand'),txt=el('div','txt'),info=el('small'),act=el('button','round');
-  pic.append(picture(hit));txt.append(el('b','',hit.title),el('small','',hit.author),info);li.append(pic,txt,act);act.type='button';
-  const have=alive().find(b=>hit.isbn&&b.isbn===hit.isbn||sameBook(b,hit));let id='';
+  pic.append(picture(hit.cover||!hit.isbn?hit:{...hit,cover:`https://covers.openlibrary.org/b/isbn/${hit.isbn}-M.jpg?default=false`}));txt.append(el('b','',hit.title),el('small','',sub),info);li.append(pic,txt,act);act.type='button';
+  const have=alive().find(b=>hit.isbn&&b.isbn===hit.isbn||sameBook(b,hit));let id='',at='';
   const draw=()=>{
-    const on=!!id;info.className=on?'in':'';info.textContent=on?'Gespeichert unter '+STATUS[ebTo]:'';info.hidden=!on;
+    const on=!!id;info.className=on?'in':'';info.textContent=on?'Gespeichert unter '+STATUS[at]:'';info.hidden=!on;
     act.setAttribute('aria-pressed',on);act.setAttribute('aria-label',`„${hit.title}“ ${on?'wieder entfernen':'hinzufügen'}`);
     act.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${on?'M5 12.5l5 5L19 7':'M12 5v14M5 12h14'}"/></svg>`;
   };
@@ -1100,11 +1129,69 @@ function ebRow(hit){
   if(have){act.remove();info.hidden=false;info.textContent=`Hast du schon (${STATUS[st(have)]})`}
   act.onclick=()=>{
     if(id){quickDrop(id);id='';return draw()}
-    if(!ebTo){$('ebWarn').textContent='Wähle zuerst, wohin das Buch soll.';return $('add').scrollTop=0}
-    id=quickAdd({...hit,id:uid()},{status:ebTo,ebook:true}).id;draw();
+    const more=to();if(!more)return;
+    at=more.status;id=quickAdd({...hit,id:uid()},more).id;draw();
   };
   return li;
 }
+
+/* ---------- Mehr vom Autor ----------
+   Die Nationalbibliothek kennt die deutschen Ausgaben samt Jahr und manchmal die Reihe, Google liefert Cover dazu. */
+const SETS=/schuber|sammelband|gesamtausgabe|leseprobe|kalender|handb[uü]ch|textanalyse|i-vii|[uü]bungsbuch|malbuch|\bbox\b|bundle|in einem (band|stapel)|b[aä]nde? \d+ ?(-|–|bis|und)|\d in 1/i;
+const HOUSE=/goldmann|taschenbuch|bibliothek|edition|verlag|rote reihe|weltbild|\bdtv\b|rororo|\bkiwi\b|club|klassiker|jahrbuch/i;
+async function dnbAuthor(name){
+  const words=norm(name).split(' '),q=words.filter(w=>w.length>1).map(w=>'per='+w).concat('mat=books','spr=ger').join(' and ');
+  const r=await fetch('https://services.dnb.de/sru/dnb?'+new URLSearchParams({version:'1.1',operation:'searchRetrieve',maximumRecords:100,recordSchema:'MARC21-xml',query:q}),{signal:AbortSignal.timeout?.(20000)});
+  if(!r.ok)throw Error(r.status);
+  const doc=new DOMParser().parseFromString(await r.text(),'text/xml'),out=[];
+  for(const rec of doc.getElementsByTagNameNS('*','record')){
+    const kids=[...rec.children];if(!kids.some(c=>c.localName==='datafield'))continue;
+    const all=tag=>kids.filter(f=>f.getAttribute('tag')===tag),val=(f,code)=>[...f?.children||[]].find(c=>c.getAttribute('code')===code)?.textContent.normalize('NFC').replace(/[\x80-\x9f]/g,'').trim()||'';
+    const who=norm(val(all('100')[0],'a')).split(' '),size=val(all('300')[0],'a');
+    if(!words.every(w=>who.some(x=>x===w||w.length===1&&x[0]===w))||/b[aä]nde/i.test(size)||kids.find(c=>c.localName==='leader')?.textContent[19]==='a'||/gesprochen/i.test(val(all('336')[0],'a')))continue;
+    const t=all('245')[0],full=[val(t,'a'),val(t,'p')].filter(Boolean).join('. '),title=full.replace(/ \([^)]*\d+\)$/,'').replace(/ [-–] .*(ausgabe|bestseller|taschenbuch).*$/i,'').trim();
+    if(!title||SETS.test(full+' '+val(t,'b'))||/ (and|of) the /i.test(title)||norm(title).includes(norm(name)))continue;
+    const se=all('490').map(f=>[val(f,'a').replace(/^die /i,'').replace(/[- ]?(reihe|serie)$/i,'').replace(/-/g,' ').trim(),+(val(f,'v').match(/\d+/)?.[0]||0)]).find(([a,v])=>a&&v>0&&v<=40&&!HOUSE.test(a));
+    out.push(blank({title,author:name,isbn:val(all('020')[0],'9').replace(/-/g,''),pages:+(size.match(/(\d+)\s*(?:S\.|Seiten)/)?.[1]||0),
+      blurb:all('856').map(f=>val(f,'u').match(/\/idn\/(\w+)\/blurb/)?.[1]).find(Boolean)||'',year:+(kids.find(c=>c.getAttribute('tag')==='008')?.textContent.slice(7,11))||0,series:se?.[0]||'',band:se?.[1]||0}));
+  }
+  return{list:out,whole:+(doc.getElementsByTagNameNS('*','numberOfRecords')[0]?.textContent||0)<=100};
+}
+let auRun=0;const auSeen=new Map();
+async function byAuthor(name){
+  if(auSeen.has(name))return auSeen.get(name);
+  const more=start=>gbooks('',{maxResults:20,startIndex:start,langRestrict:'de',q:`inauthor:"${name}"`}).then(r=>(r.items||[]).map(volume)).catch(()=>[]);
+  const[d,...g]=await Promise.all([dnbAuthor(name).catch(()=>null),more(0),more(20)]);
+  const hits=ebSort(g.flat(),name).filter(b=>norm(b.author).includes(norm(name))&&!SETS.test(b.title)),list=[];
+  for(const b of d?.list||[]){
+    const x=list.find(x=>sameBook(x,b));
+    if(!x){list.push(b);continue}
+    if(b.year)x.year=Math.min(x.year||b.year,b.year);
+    if(!x.band&&b.band)Object.assign(x,{series:b.series,band:b.band});
+    x.blurb||=b.blurb;x.pages||=b.pages;if(b.title.length<x.title.length)x.title=b.title;
+  }
+  for(const h of hits){
+    const x=list.find(x=>sameBook(x,h));
+    if(x)x.cover||=h.cover;else if(!d?.list.length||h.cover&&h.lang==='de'&&!SIDE.test(norm(h.title)))list.push({...h,year:0,series:'',band:0});
+  }
+  const res={list:list.sort((a,b)=>b.year-a.year),whole:!!d?.whole,failed:!d&&!hits.length};
+  if(d&&list.length)auSeen.set(name,res);return res;
+}
+async function showAuthor(name){
+  const mine=++auRun,book=cur,box=$('auList');$('auH').textContent=name;$('auMsg').textContent='Suche Bücher …';box.replaceChildren();$('auDlg').showModal();$('auDlg').scrollTop=0;
+  const{list,whole,failed}=await byAuthor(name);if(mine!==auRun||!$('auDlg').open)return;
+  const own=list.filter(x=>alive().some(b=>sameBook(b,x))).length;
+  $('auMsg').textContent=failed?'Die Buchdatenbanken sind nicht erreichbar. Prüfe die Internetverbindung.':!list.length?'Keine weiteren Bücher gefunden.':`${whole?'':'Eine Auswahl. '}Du hast ${own} von ${list.length}. Mit + kommt ein Buch auf deine Wunschliste.`;
+  // Jahr der ersten deutschen Ausgabe. Bei sehr vielen Ausgaben ist es unsicher und bleibt weg.
+  const row=(b,inSeries)=>{const{year,series,band,...hit}=b;return addRow(hit,[inSeries?'Band '+band:band?`${series}, Band ${band}`:'',whole&&year?year:''].filter(Boolean).join(', '),()=>({status:'wish'}))};
+  const part=(title,rows)=>{if(title)box.append(el('h3','',title));const ul=el('ul','picks');ul.append(...rows);box.append(ul)};
+  const name1=list.find(x=>x.band&&sameBook(x,book))?.series,set=name1?list.filter(x=>x.band&&norm(x.series)===norm(name1)).sort((a,b)=>a.band-b.band):[];
+  if(set.length>1){part('Reihe „'+name1+'“',set.map(b=>row(b,true)));const rest=list.filter(x=>!set.includes(x));if(rest.length)part('Weitere Bücher',rest.map(b=>row(b)))}
+  else if(list.length)part('',list.map(b=>row(b)));
+}
+$('vAuthRow').onclick=()=>showAuthor($('vAuthRow').dataset.name);
+$('auClose').onclick=()=>$('auDlg').close();
+$('auDlg').onclose=()=>auRun++;
 $('ebOn').onclick=()=>ebMode(true);
 $('ebQ').oninput=()=>{clearTimeout(ebTimer);const t=$('ebQ').value.trim();ebRun++;$('ebList').inert=true;if(t.length<3){$('ebList').replaceChildren();$('ebMsg').textContent='';return}ebTimer=setTimeout(ebFind,700,t)};
 $('ebQ').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(ebTimer);$('ebQ').blur();const t=$('ebQ').value.trim();if(t)ebFind(t)}};
