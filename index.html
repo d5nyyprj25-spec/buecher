@@ -118,6 +118,12 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 .best i{display:block;height:5px;border-radius:1px 3px 3px 1px;background:var(--green);margin-top:5px;min-width:3px}
 @media(max-width:350px){.facts dd{font-size:17px}.facts dt{font-size:12px}.sum .pickUnit b{font-size:21px}.sum .pickUnit{padding:8px 6px}.ring{width:68px;height:68px}}
 
+/* E-Books: feste Höhe, damit das Fenster beim Tippen nicht springt. */
+#add:has(#eb:not([hidden])){height:94dvh;padding-bottom:0}#ebList[inert]{opacity:.4}#eb{margin-top:-6px;display:flex;flex-direction:column;min-height:calc(94dvh - 120px)}#eb[hidden]{display:none}#ebQ{margin-top:14px;flex:none}#ebWarn{color:var(--red)}#ebWarn:empty{display:none}#eb .foot{margin-top:auto}
+#ebList{list-style:none;margin:8px 0 12px;padding:0}#ebList li{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--fill)}#ebList .stand{flex:none;width:46px;padding-top:69px;margin:0}#ebList .stand::before,#ebList .stand::after{display:none}
+#ebList .txt{flex:1;min-width:0}#ebList b,#ebList small{display:block;overflow:hidden;text-overflow:ellipsis}#ebList b{font:600 16px/1.25 var(--serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#ebList small{white-space:nowrap;font-size:14px;color:var(--mute);margin-top:2px}#ebList .in{color:var(--green);font-weight:600}
+#ebList .round{width:44px;height:44px;min-height:44px;color:var(--green)}#ebList .round[aria-pressed=true]{background:var(--green);color:var(--on)}
+
 /* Speichern bleibt beim Bearbeiten immer sichtbar. */
 #edit{padding-bottom:0;scroll-padding-bottom:110px}.foot{position:sticky;bottom:0;z-index:5;margin:8px -20px 0;padding:10px 20px calc(env(safe-area-inset-bottom) + 14px);background:var(--card);box-shadow:0 -1px 0 var(--fill)}.foot .main{width:100%}
 
@@ -125,7 +131,7 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 #genres{display:flex;gap:8px;overflow-x:auto;margin:8px -20px 0;padding:0 20px 2px;scrollbar-width:none;flex:0 0 calc(100% + 40px)}#genres::-webkit-scrollbar{display:none}#genres button{flex:none;min-height:40px;padding:6px 14px;border-radius:20px;font-size:15px}
 #genres [aria-pressed=true]{background:var(--green);color:var(--on);font-weight:600}
 .ebook{position:absolute;right:4px;top:4px;z-index:1;font:600 11px/1 -apple-system,system-ui,sans-serif;padding:4px 6px;border-radius:5px;background:#101418d9;color:#fff}
-.stand.e>.cover{position:relative;inset:auto}.stand.e>.wrap{position:absolute;left:0;bottom:0;width:100%;max-height:100%}
+.stand.e>.cover{position:relative;inset:auto}.stand.e{container-type:inline-size}.stand.e>.wrap>.cover{max-height:150cqw}.stand.e>.wrap{position:absolute;left:0;bottom:0;width:100%;max-height:100%}
 .switch{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;color:var(--ink);font-size:16px;cursor:pointer}
 .switch input{flex:none;width:52px;height:32px;min-height:0;margin:0;padding:0;border-radius:16px;background:var(--fill);box-shadow:inset 0 0 0 1.5px var(--mute);position:relative;cursor:pointer;transition:background .15s}
 .switch input::after{content:"";position:absolute;top:5px;left:5px;width:22px;height:22px;border-radius:50%;background:var(--mute);transition:transform .15s}
@@ -249,7 +255,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.15</footer>
+<footer id="version">Version 3.16</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -262,7 +268,12 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="msg" role="status"></p>
 <div id="hits"></div>
 <div class="row"><button id="manual" class="quiet" hidden>Nicht dabei? Selbst eintragen</button></div>
+<div class="row" id="ebRow"><button id="ebOn">E-Books hinzufügen</button></div>
 <div class="row" id="batchRow"><button id="batchOn" class="quiet">Mehrere nacheinander scannen</button></div>
+<div id="eb" hidden><label id="ebL">Wohin mit den E-Books?</label><div id="ebStatus" class="seg" role="group" aria-labelledby="ebL"></div><p id="ebWarn" class="hint" role="alert"></p>
+<input id="ebQ" type="search" placeholder="Titel oder Autor" aria-label="Titel oder Autor" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false">
+<p id="ebMsg" class="hint" role="status"></p><ul id="ebList"></ul>
+<div class="foot"><button id="ebDone" class="main">Fertig</button></div></div>
 <div id="batch" hidden><label id="bL">Wohin mit den Büchern?</label><div id="bStatus" class="seg" role="group" aria-labelledby="bL"></div>
 <div id="bCam"></div><p id="bMsg" class="hint" role="status"></p><ul id="bList"></ul>
 <div class="row"><button id="bDone" class="main">Fertig</button></div></div>
@@ -959,7 +970,7 @@ function bStop(){bRun++;bStream?.getTracks().forEach(t=>t.stop());bStream=null;$
 function bMode(on){
   bStop();bTo='';bSeen=new Set();$('batch').hidden=!on;$('bList').replaceChildren();
   $('bMsg').textContent=on?'Wähle zuerst einen Bereich, dann startet die Kamera.':'';
-  for(const k of['scan','search','batchRow'])$(k).hidden=on;
+  for(const k of['scan','search','batchRow','ebRow'])$(k).hidden=on;
   if(on){stop();search++;msg('');$('hits').replaceChildren();$('manual').hidden=true;bDraw()}
 }
 function bDraw(){
@@ -984,6 +995,14 @@ async function bScan(){
     }
   }catch(e){if(mine===bRun){bStop();$('bMsg').textContent=camWhy(e)}}
 }
+// Speichert einen Treffer sofort. Klappentext, Cover und Seiten kommen nach, ohne aufzuhalten.
+function quickAdd(hit,more){
+  const{gid,work,lang,audio,cats,...b}={...hit,...more,date:'',added:Date.now(),updated:Date.now()};
+  books=books.concat(b);render();store().then(sync);
+  bFill=bFill.then(async()=>{if(await complete({...hit,...b})){await store();render();sync()}}).catch(()=>{});
+  return b;
+}
+function quickDrop(id){books=books.map(x=>x.id===id?{id,deleted:true,updated:Date.now()}:x);render();store().then(sync)}
 function bAdd(isbn,to){
   bSeen.add(isbn);
   const li=el('li'),box=el('div'),name=el('b','',isbn),info=el('small','','Suche …'),act=el('button','quiet');act.hidden=true;
@@ -1002,19 +1021,90 @@ function bAdd(isbn,to){
       info.textContent=down>1?'Buchdatenbanken nicht erreichbar':'Nicht gefunden';
       return offer(down>1?'Nochmal':'Selbst eintragen',down>1?run:()=>{bStop();open(blank({isbn}))});
     }
-    const{gid,work,lang,audio,cats,...b}={...hit,isbn,status:to,date:'',added:Date.now(),updated:Date.now()};
-    books=books.concat(b);name.textContent=b.title;info.textContent='Gespeichert unter '+STATUS[to];
-    offer('Entfernen',async()=>{
-      books=books.map(x=>x.id===b.id?{id:x.id,deleted:true,updated:Date.now()}:x);
-      li.remove();bSeen.delete(isbn);render();await store();sync();
+    const b=quickAdd(hit,{isbn,status:to});name.textContent=b.title;info.textContent='Gespeichert unter '+STATUS[to];
+    offer('Entfernen',()=>{
+      li.remove();bSeen.delete(isbn);quickDrop(b.id);
     });
-    render();await store();sync();
-    // Klappentext, Cover und Seiten kommen nach, ohne das Scannen aufzuhalten.
-    bFill=bFill.then(async()=>{if(await complete(b)){await store();render();sync()}}).catch(()=>{});
   };
   run();
 }
 $('batchOn').onclick=()=>bMode(true);
+
+/* ---------- E-Books ----------
+   Sie haben keinen Barcode zum Scannen. Deshalb Suche beim Tippen, und jeder Treffer lässt sich mit einem Tipp speichern. */
+let ebTo='',ebRun=0,ebTimer;
+function ebMode(on){
+  ebRun++;clearTimeout(ebTimer);ebTo='';$('eb').hidden=!on;$('ebList').inert=false;$('ebList').replaceChildren();$('ebQ').value=$('ebWarn').textContent='';
+  $('ebMsg').textContent='Schreib einen Titel oder Autor. Mit + kommt ein Buch sofort in dein Regal.';
+  $('addH').textContent=on?'E-Books hinzufügen':'Buch hinzufügen';
+  for(const k of['scan','search','batchRow','ebRow'])$(k).hidden=on;
+  if(on){stop();search++;msg('');$('hits').replaceChildren();$('manual').hidden=true;ebDraw();$('ebQ').focus()}
+}
+function ebDraw(){
+  $('ebStatus').replaceChildren(...Object.entries(STATUS).map(([k,name])=>{
+    const t=el('button','',name);t.type='button';t.setAttribute('aria-pressed',k===ebTo);t.onclick=()=>{ebTo=k;$('ebWarn').textContent='';ebDraw()};return t;
+  }));
+}
+// Ordnet Treffer: gemeinte Bücher und deutsche Ausgaben zuerst, Lektürehilfen und Hörbücher zuletzt.
+const SIDE=/interpretation|lekt[uü]re|analyse|erl[aä]uterung|unterricht|zusammenfassung|biogra(f|ph)ie|h[oö]rbuch|\bcd\b|\bliest\b|bildungsroman|adventskalender/;
+// Strenger als sameWork: Bände einer Reihe fangen oft gleich an. Nur Zusätze nach Doppelpunkt, Punkt oder Klammer zählen nicht.
+const mainTitle=t=>{const m=norm(t.split(/: |\. | \(| : | - /)[0]);return m.length>5?m:norm(t)};
+const sameBook=(a,b)=>mainTitle(a.title)===mainTitle(b.title)&&!!a.author&&!!b.author&&(norm(b.author).split(' ').includes(surname(a.author))||norm(a.author).split(' ').includes(surname(b.author)));
+function ebSort(res,text){
+  const q=norm(text),words=q.split(' '),inAll=s=>{const w=s.split(' ');return words.every(x=>w.some(y=>y.startsWith(x)))};
+  const seen=new Set(),rows=res.filter(b=>b.title&&b.author&&!seen.has(b.gid||b.id)&&seen.add(b.gid||b.id)).map(b=>({b,t:norm(b.title),a:norm(b.author)})).filter(x=>inAll(x.t+' '+x.a));
+  // Wurde ein Name gesucht oder ein Titel?
+  const by=rows.filter(x=>inAll(x.a)&&!x.t.includes(q)&&x.b.cover),de3=by.filter(x=>x.b.lang==='de').length>2,titled=rows.filter(x=>x.b.lang==='de'&&x.t.startsWith(q)).length;
+  const person=de3||by.length>2&&titled<3;
+  for(const x of rows)x.n=(person?inAll(x.a)?60:0:x.t===q?100:x.t.startsWith(q+' ')?50:!inAll(x.t)&&!inAll(x.a)?80:0)+(x.b.lang==='de'?40:0)+(x.b.cover?10:0)-(!SIDE.test(q)&&SIDE.test(x.t)||x.t.includes(norm(x.b.author.split(',')[0]))||person&&x.t.includes(q)?80:0);
+  rows.sort((x,y)=>y.n-x.n);
+  // Jede Geschichte nur einmal, auch wenn es viele Ausgaben gibt. Am liebsten die mit Cover.
+  const list=[];
+  for(const{b}of rows){
+    const i=list.findIndex(x=>sameBook(x,b));
+    if(i<0)list.push(b);else if(!list[i].cover&&b.cover&&b.lang===list[i].lang)list[i]=b;
+  }
+  const de=list.filter(b=>b.lang==='de'),out=(de.length>4?de:list).slice(0,25);
+  out.good=rows.filter(x=>x.n>89).length;return out;
+}
+const ebSeen=new Map();
+async function ebFind(text){
+  const mine=++ebRun;$('ebMsg').textContent='Suche …';$('ebList').inert=true;
+  let list=ebSeen.get(text)||[],down=0;
+  if(!list.length){
+    const ask=async q=>{try{return((await gbooks('',{maxResults:20,langRestrict:'de',q})).items||[]).map(volume)}catch{down++;return[]}},t=text.replace(/"/g,'');
+    let res=(await Promise.all([ask(`intitle:"${t}"`),ask(`inauthor:"${t}"`)])).flat();list=ebSort(res,text);
+    if((list.good<3||list.length<3)&&mine===ebRun){res=res.concat(await ask(t));list=ebSort(res,text)}
+    if(!list.length&&mine===ebRun)try{list=(await openLib(text)).filter(b=>b.title&&b.author)}catch{down++}
+    if(list.length)ebSeen.set(text,list);
+  }
+  if(mine!==ebRun)return;
+  $('ebMsg').textContent=list.length?'':down>3?'Die Buchdatenbanken sind nicht erreichbar. Prüfe die Internetverbindung.':'Kein Treffer. Prüfe die Schreibweise oder such nach dem Autor.';
+  $('ebList').inert=false;$('ebList').replaceChildren(...list.map(ebRow));$('add').scrollTop=0;
+}
+function ebRow(hit){
+  const li=el('li'),pic=el('div','stand'),txt=el('div','txt'),info=el('small'),act=el('button','round');
+  pic.append(picture(hit));txt.append(el('b','',hit.title),el('small','',hit.author),info);li.append(pic,txt,act);act.type='button';
+  const have=alive().find(b=>hit.isbn&&b.isbn===hit.isbn||sameBook(b,hit));let id='';
+  const draw=()=>{
+    const on=!!id;info.className=on?'in':'';info.textContent=on?'Gespeichert unter '+STATUS[ebTo]:'';info.hidden=!on;
+    act.setAttribute('aria-pressed',on);act.setAttribute('aria-label',`„${hit.title}“ ${on?'wieder entfernen':'hinzufügen'}`);
+    act.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${on?'M5 12.5l5 5L19 7':'M12 5v14M5 12h14'}"/></svg>`;
+  };
+  draw();
+  if(have){act.remove();info.hidden=false;info.textContent=`Hast du schon (${STATUS[st(have)]})`}
+  act.onclick=()=>{
+    if(id){quickDrop(id);id='';return draw()}
+    if(!ebTo){$('ebWarn').textContent='Wähle zuerst, wohin das Buch soll.';return $('add').scrollTop=0}
+    id=quickAdd({...hit,id:uid()},{status:ebTo,ebook:true}).id;draw();
+  };
+  return li;
+}
+$('ebOn').onclick=()=>ebMode(true);
+$('ebQ').oninput=()=>{clearTimeout(ebTimer);const t=$('ebQ').value.trim();ebRun++;$('ebList').inert=true;if(t.length<3){$('ebList').replaceChildren();$('ebMsg').textContent='';return}ebTimer=setTimeout(ebFind,700,t)};
+$('ebQ').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(ebTimer);$('ebQ').blur();const t=$('ebQ').value.trim();if(t)ebFind(t)}};
+$('ebQ').onfocus=()=>$('ebQ').select(); // nächster Titel ersetzt den alten
+$('ebDone').onclick=()=>{if(ebTo){tab=ebTo;localStorage.setItem('tab',JSON.stringify(tab));render()}$('add').close()};
 $('bDone').onclick=()=>{if(bTo){tab=bTo;localStorage.setItem('tab',JSON.stringify(tab));render()}$('add').close()};
 
 /* ---------- Online-Sicherung, Backup, Einstellungen ---------- */
@@ -1429,7 +1519,7 @@ $('sort').value=load('sort','date');
 $('sort').onchange=()=>{if(!guest)localStorage.setItem('sort',JSON.stringify($('sort').value));render()};
 $('fab').onclick=()=>{$('q').value='';$('msg').textContent='';$('hits').replaceChildren();$('manual').hidden=true;$('add').showModal()};
 $('addClose').onclick=()=>$('add').close();
-$('add').onclose=()=>{search++;stop();bMode(false)};
+$('add').onclose=()=>{search++;stop();bMode(false);ebMode(false)};
 for(const d of document.querySelectorAll('dialog:not(#edit)'))d.addEventListener('click',e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()});
 // Beim Öffnen bekommt das Fenster selbst den Fokus. Sonst umrandet das iPhone den ersten Knopf, also den Griff.
 for(const d of document.querySelectorAll('dialog')){d.tabIndex=-1;d.showModal=()=>{HTMLDialogElement.prototype.showModal.call(d);d.focus({preventScroll:true})}}
