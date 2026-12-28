@@ -10,18 +10,34 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
 <title>Bücherregal</title>
-<script>try{document.documentElement.dataset.look=JSON.parse(localStorage.getItem('look'))||'klassisch'}catch{}</script>
+<script>
+// Läuft vor dem ersten Zeichnen, damit nichts in der falschen Farbe aufblitzt.
+const pref=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+// Leselampe ist auch bei „Automatisch“ dunkel, das macht dieses Design aus.
+const modeOf=look=>{const m=pref('mode');return m==='light'||m==='dark'?m:look==='leselampe'||matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'};
+function paint(e,look,tint=pref('tint')){
+  const own=typeof tint==='number'||tint==='grau';
+  e.dataset.look=look;e.dataset.mode=modeOf(look);e.toggleAttribute('data-tint',own);
+  e.style.setProperty('--h',typeof tint==='number'?tint:0);e.style.setProperty('--c',tint==='grau'?0:1);
+}
+paint(document.documentElement,pref('look')||'klassisch');
+</script>
 <style>
 @font-face{font-family:Literata;src:url(literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
-:root,[data-look=klassisch]{color-scheme:light dark;--panel:var(--bg);--under:color-mix(in srgb,var(--panel),#000 16%);--bg:#edf1ed;--card:#fbfcfa;--fill:#e1e8e2;--ink:#13201a;--mute:#5b6a62;--green:#1f5c46;--on:#fff;--gold:#a8700c;--board:#2a6b53;--edge:#174636;--shade:#13201a40;--red:#a5372b;--serif:Literata,Georgia,serif}
-@media(prefers-color-scheme:dark){:root,[data-look=klassisch]{--bg:#0e1612;--card:#17211c;--fill:#233029;--ink:#e9efeb;--mute:#9aaaa1;--green:#7cc9a6;--on:#0c1a13;--gold:#e8bb63;--board:#35614f;--edge:#1d3a2e;--shade:#000a;--red:#f0968a}}
+:root,[data-look=klassisch]{color-scheme:light;--panel:var(--bg);--under:color-mix(in srgb,var(--panel),#000 16%);--bg:#edf1ed;--card:#fbfcfa;--fill:#e1e8e2;--ink:#13201a;--mute:#5b6a62;--green:#1f5c46;--on:#fff;--gold:#a8700c;--board:#2a6b53;--edge:#174636;--shade:#13201a40;--red:#a5372b;--serif:Literata,Georgia,serif}
+[data-mode=dark][data-look=klassisch]{color-scheme:dark;--bg:#0e1612;--card:#17211c;--fill:#233029;--ink:#e9efeb;--mute:#9aaaa1;--green:#7cc9a6;--on:#0c1a13;--gold:#e8bb63;--board:#35614f;--edge:#1d3a2e;--shade:#000a;--red:#f0968a}
 /* Weitere Regal-Designs. Die Vorschau in den Einstellungen nutzt dieselben Farben. */
-[data-look=nussholz]{--bg:#dfe6ea;--card:#fafbfc;--fill:#ced8de;--ink:#1c2226;--mute:#4a5861;--green:#6b3f26;--on:#fff;--gold:#8f5c08;--board:#93623f;--edge:#6a4228;--panel:#4b2d1d;--under:#25140b;--shade:#1c222640;--red:#a0301f;--serif:Literata,Georgia,serif}
-[data-look=studio]{--bg:#f4f5f8;--card:#fff;--fill:#e3e6ee;--ink:#14161f;--mute:#565c6e;--green:#2540c9;--on:#fff;--gold:#9a6200;--board:#2540c9;--edge:#17298a;--panel:var(--bg);--under:#dcdfe8;--shade:#14161f38;--red:#b3261e;--serif:ui-rounded,"SF Pro Rounded",system-ui,sans-serif}
-@media(prefers-color-scheme:dark){
-[data-look=nussholz]{--bg:#14191d;--card:#1d242a;--fill:#2a333a;--ink:#e8edf0;--mute:#9fadb6;--green:#dba57a;--on:#22120a;--gold:#e8bb63;--board:#7a4e31;--edge:#523320;--panel:#2f1c12;--under:#170c06;--shade:#000a;--red:#f0968a}
-[data-look=studio]{--bg:#101218;--card:#191c25;--fill:#282c39;--ink:#eceef5;--mute:#a0a6b8;--green:#9db0ff;--on:#0d1433;--gold:#f0c05a;--board:#4a63e6;--edge:#2b3fae;--under:#07080b;--shade:#000a;--red:#f0968a}}
+[data-look=nussholz]{color-scheme:light;--bg:#dfe6ea;--card:#fafbfc;--fill:#ced8de;--ink:#1c2226;--mute:#4a5861;--green:#6b3f26;--on:#fff;--gold:#8f5c08;--board:#93623f;--edge:#6a4228;--panel:#4b2d1d;--under:#25140b;--shade:#1c222640;--red:#a0301f;--serif:Literata,Georgia,serif}
+[data-look=studio]{color-scheme:light;--bg:#f4f5f8;--card:#fff;--fill:#e3e6ee;--ink:#14161f;--mute:#565c6e;--green:#2540c9;--on:#fff;--gold:#9a6200;--board:#2540c9;--edge:#17298a;--panel:var(--bg);--under:#dcdfe8;--shade:#14161f38;--red:#b3261e;--serif:ui-rounded,"SF Pro Rounded",system-ui,sans-serif}
+[data-mode=dark][data-look=nussholz]{color-scheme:dark;--bg:#14191d;--card:#1d242a;--fill:#2a333a;--ink:#e8edf0;--mute:#9fadb6;--green:#dba57a;--on:#22120a;--gold:#e8bb63;--board:#7a4e31;--edge:#523320;--panel:#2f1c12;--under:#170c06;--shade:#000a;--red:#f0968a}
+[data-mode=dark][data-look=studio]{color-scheme:dark;--bg:#101218;--card:#191c25;--fill:#282c39;--ink:#eceef5;--mute:#a0a6b8;--green:#9db0ff;--on:#0d1433;--gold:#f0c05a;--board:#4a63e6;--edge:#2b3fae;--under:#07080b;--shade:#000a;--red:#f0968a}
 [data-look=leselampe]{color-scheme:dark;--bg:#191730;--card:#232041;--fill:#332f58;--ink:#f3eee8;--mute:#b3aecb;--green:#f5c083;--on:#2b1a06;--gold:#f5c55f;--board:#c99a5b;--edge:#7d5a2c;--panel:var(--bg);--under:#574545;--shade:#000a;--red:#ff9d94;--serif:Literata,Georgia,serif}
+[data-mode=light][data-look=leselampe]{color-scheme:light;--bg:#f6eddd;--card:#fffaf0;--fill:#ebdec6;--ink:#2a2118;--mute:#665846;--green:#7a4a12;--on:#fff;--gold:#a06a08;--under:#ecd2a0;--shade:#2a211838;--red:#a0301f}
+/* Eigene Farbe: Helligkeit ist fest, nur der Farbton ändert sich. So bleibt bei jeder Farbe alles lesbar. */
+[data-tint][data-mode][data-look]{--k:var(--c,1);--bg:oklch(.945 calc(.014*var(--k)) var(--h));--card:oklch(.988 calc(.004*var(--k)) var(--h));--fill:oklch(.905 calc(.022*var(--k)) var(--h));--ink:oklch(.22 calc(.02*var(--k)) var(--h));--mute:oklch(.46 calc(.03*var(--k)) var(--h));--green:oklch(.42 calc(.11*var(--k)) var(--h));--on:#fff}
+[data-tint][data-mode=dark][data-look]{--bg:oklch(.19 calc(.02*var(--k)) var(--h));--card:oklch(.235 calc(.022*var(--k)) var(--h));--fill:oklch(.305 calc(.03*var(--k)) var(--h));--ink:oklch(.945 calc(.01*var(--k)) var(--h));--mute:oklch(.75 calc(.03*var(--k)) var(--h));--green:oklch(.8 calc(.1*var(--k)) var(--h));--on:oklch(.2 calc(.04*var(--k)) var(--h))}
+[data-tint][data-mode=light]:is([data-look=klassisch],[data-look=studio]){--board:oklch(.48 calc(.11*var(--k)) var(--h));--edge:oklch(.36 calc(.09*var(--k)) var(--h))}
+[data-tint][data-mode=dark]:is([data-look=klassisch],[data-look=studio]){--board:oklch(.47 calc(.08*var(--k)) var(--h));--edge:oklch(.33 calc(.06*var(--k)) var(--h))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 body{margin:0 auto;max-width:900px;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif;padding:0 20px calc(env(safe-area-inset-bottom) + 120px)}
@@ -105,6 +121,8 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 @media(prefers-reduced-motion:reduce){.switch input,.switch input::after{transition:none}}
 
 /* Auswahl der Regal-Designs */
+#modes{margin-top:10px}#colors{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 0;margin:8px 0 0}#colors button{background:none;padding:0;min-height:0;display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--mute);padding:6px 0;border-radius:10px}#colors i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}#colors [aria-pressed=true]{color:var(--ink);font-weight:600}#colors [aria-pressed=true] i{outline:3px solid var(--green);outline-offset:3px}
+#hue{-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:44px;height:44px;padding:0;margin:0;background:none;touch-action:pan-y}#hue::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg in oklch longer hue,oklch(.62 .13 0),oklch(.62 .13 360))}#hue::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-8px;border-radius:50%;background:oklch(.62 .13 var(--at));border:4px solid #fff;box-shadow:0 1px 5px #0007}
 #looks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}#looks button{padding:0 0 8px;background:none;font-size:15px;border-radius:12px}
 #looks [aria-pressed=true]{font-weight:600}#looks [aria-pressed=true] .mini{outline:3px solid var(--pick);outline-offset:2px}
 .mini{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:84px;padding-bottom:22px;border-radius:12px;margin-bottom:8px;overflow:hidden;position:relative;background:linear-gradient(var(--board),var(--board)) 0 62px/100% 6px no-repeat,linear-gradient(var(--under),var(--panel)) 0 68px/100% 16px no-repeat,var(--panel);box-shadow:inset 0 0 0 1px #8885}
@@ -216,7 +234,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div><button id="lentAll" hidden></button></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.12</footer>
+<footer id="version">Version 3.13</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -308,6 +326,9 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <div class="head"><h2 id="cfgH">Einstellungen</h2><button id="cfgClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <a class="btn" id="help" href="anleitung/">Anleitung öffnen</a>
 <section><h3 id="looksH">Regal-Design</h3><div id="looks" role="group" aria-labelledby="looksH"></div></section>
+<section><h3>Farben</h3><div id="modes" class="seg" role="group" aria-label="Hell oder dunkel"></div>
+<div id="colors" role="group" aria-label="Farbe"></div>
+<label>Eigener Farbton<input id="hue" type="range" min="0" max="359" step="1"></label></section>
 <section><h3>Fehlendes ergänzen</h3>
 <p class="hint" id="fillMsg"></p>
 <div class="row"><button id="fill">Fehlendes jetzt suchen</button></div></section>
@@ -391,17 +412,29 @@ async function store(){
 /* ---------- Regal-Design (gilt nur für dieses Gerät) ---------- */
 const LOOKS={klassisch:'Klassisch',nussholz:'Nussholz',studio:'Studio',leselampe:'Leselampe'};
 const root=document.documentElement;
+const MODES={auto:'Automatisch',light:'Hell',dark:'Dunkel'};
+const COLORS=[['Standard',null],['Rot',25],['Orange',55],['Gold',90],['Grün',150],['Petrol',200],['Blau',255],['Violett',300],['Beere',350],['Grau','grau']];
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 function setLook(k){
-  root.dataset.look=LOOKS[k]?k:'klassisch';
+  const look=LOOKS[k]?k:'klassisch',tint=pref('tint'),mode=MODES[pref('mode')]?pref('mode'):'auto';paint(root,look);
   const bg=getComputedStyle(document.body).backgroundColor;for(const m of document.querySelectorAll('meta[name=theme-color]'))m.content=bg;
   $('looks').style.setProperty('--pick',getComputedStyle(root).getPropertyValue('--green'));
-  $('looks').replaceChildren(...Object.entries(LOOKS).map(([v,name])=>{
-    const t=el('button'),m=el('span','mini');m.dataset.look=v;
+  // Baut eine Auswahl neu auf und lässt den Fokus auf dem angetippten Knopf.
+  const pick=(box,list)=>{const had=box.contains(document.activeElement);box.replaceChildren(...list);if(had)box.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
+  const option=(on,set,...inner)=>{const t=el('button');t.type='button';t.append(...inner);t.setAttribute('aria-pressed',on);t.onclick=()=>{set();setLook(root.dataset.look)};return t};
+  pick($('looks'),Object.entries(LOOKS).map(([v,name])=>{
+    const m=el('span','mini');paint(m,v);
     for(const[c,h]of[[0,46],[1,54],[4,42],[6,50]]){const i=el('i');i.style.cssText=`background:${CLOTH[c]};height:${h}px`;m.append(i)}
-    t.type='button';t.append(m,name);t.setAttribute('aria-pressed',v===root.dataset.look);
-    t.onclick=()=>{localStorage.setItem('look',JSON.stringify(v));setLook(v);$('looks').querySelector('[aria-pressed=true]').focus({preventScroll:true})};return t;
+    return option(v===look,()=>{save('look',v);root.dataset.look=v},m,name);
   }));
+  pick($('modes'),Object.entries(MODES).map(([v,name])=>option(v===mode,()=>save('mode',v),name)));
+  pick($('colors'),COLORS.map(([name,v])=>{
+    const i=el('i');if(v===null){paint(i,look,null);i.style.background='var(--green)'}else i.style.background=v==='grau'?'oklch(.6 0 0)':`oklch(.6 .13 ${v})`;
+    return option(v===tint,()=>save('tint',v),i,name);
+  }));
+  const at=typeof tint==='number'?tint:255;$('hue').value=at;$('hue').style.setProperty('--at',at);
 }
+$('hue').oninput=()=>{save('tint',+$('hue').value);setLook(root.dataset.look)};
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>setLook(root.dataset.look));
 
 /* ---------- Regal ---------- */
