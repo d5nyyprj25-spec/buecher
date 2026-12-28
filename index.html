@@ -64,7 +64,7 @@ header{padding:calc(env(safe-area-inset-top) + 10px) 0 2px}
 #count{color:var(--mute);margin:0 0 6px}#count:empty{display:none}
 header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;margin-right:-11px}
 #tools{position:sticky;top:0;z-index:2;margin:0 -20px;padding:calc(env(safe-area-inset-top) + 6px) 20px 8px;background:var(--bg)}
-.bar1,#findBox{display:flex;gap:10px}#findBox{margin-top:8px}#finder{background:none;width:44px;min-height:44px;margin-right:-11px}#finder[aria-expanded=true]{background:var(--fill)}
+.bar1,#findBox{display:flex;gap:10px}#findBox{margin-top:16px}#finder{background:none;width:44px;min-height:44px;margin-right:-11px}#finder[aria-expanded=true]{color:var(--green)}
 #filter{flex:1;min-width:0}#sort{flex:0 0 auto;max-width:44%}
 
 #tabs{flex:1;min-width:0}#tabs button{min-height:40px}
@@ -72,25 +72,25 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 .seg,#tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--fill)}
 .seg button,#tabs button{flex:1 1 auto;min-width:0;min-height:44px;padding:6px;border-radius:10px;background:none;color:var(--mute);font-size:15px;text-align:center;white-space:nowrap}
 .seg [aria-pressed=true],#tabs [aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px var(--shade)}
+[data-mode=dark] :is(.seg,#tabs,.sum) [aria-pressed=true]{background:color-mix(in srgb,var(--fill),var(--ink) 17%)}
 #status{margin-top:6px}#statusMsg{color:var(--red)}#statusMsg:empty{display:none}
 .note{background:var(--fill);border-radius:14px;padding:16px;margin-top:16px}.note p{margin:4px 0 0;font-size:15px}.note button:not(.main){background:var(--card)}
-#vFetch{display:block;width:100%;margin-top:16px;text-align:center}
 #vNext{display:block;width:100%;margin-top:22px;text-align:center}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{min-height:44px;padding:8px 16px;border-radius:22px;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chips [aria-pressed=true]{background:var(--green);color:var(--on);font-weight:600}.chips .quiet{padding-inline:10px}
 .shareBar{display:flex;align-items:center;gap:8px;margin:0 0 16px}.shareBar p{flex:1;min-width:0;margin:0 6px 0 0;font-size:15px;line-height:1.35;color:var(--mute)}.shareBar button{flex:none;min-height:44px}
-#shelf>.shareBar{margin:6px 0 0}.shelf .none{color:var(--mute);margin:0 0 8px}.shelfTop{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:15px}#newShelf{margin-right:-16px}.shelfTop+.shelf .shareTop{padding-top:4px}.shareTop{display:flex;align-items:center;gap:12px;padding:18px 0 12px}.shelf:first-child .shareTop{padding-top:4px}#sForm .main,#lForm .main{flex:1}.shareTop>div:first-child{flex:1;min-width:0}.shelf .shareTop h3{display:block;margin:0;padding:0}.shareTop small{display:block;color:var(--mute);font-size:14px;margin-top:2px}.shareTop .tools{display:flex;gap:4px;margin-right:-8px}.shareTop .round{width:44px;height:44px;min-height:44px;background:none;color:var(--green)}
+#shelf>.shareBar{margin:6px 0 0}.shelf .vh{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}.shelf .just{margin:0;padding:12px 0;font-size:15px;color:var(--mute)}.shareTop .vh+small{font-size:15px;margin:0}.shelf .none{color:var(--mute);margin:0 0 8px}.shelfTop{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:15px}#newShelf{margin-right:-16px}.shelfTop+.shelf .shareTop{padding-top:4px}.shareTop{display:flex;align-items:center;gap:12px;padding:18px 0 12px}.shelf:first-child .shareTop{padding-top:4px}#sForm .main,#lForm .main{flex:1}.shareTop>div:first-child{flex:1;min-width:0}.shelf .shareTop h3:not(.vh){display:block;margin:0;padding:0}.shareTop small{display:block;color:var(--mute);font-size:14px;margin-top:2px}.shareTop .tools{display:flex;gap:4px;margin-right:-8px}.shareTop .round{width:44px;height:44px;min-height:44px;background:none;color:var(--green)}
 #finder{margin-left:auto}#tabs button{font-size:14px;padding:6px 4px}
 
 @media(max-width:374px){#tabs button{font-size:13px;padding:6px 3px}}
 @media(max-width:350px){#tabs button{font-size:12px;padding:6px 1px;letter-spacing:-.02em}}
 
-#findBox{flex-wrap:wrap}#lentAll{flex:1 0 100%}
+#findBox{flex-wrap:wrap}
 .out{color:var(--green)!important;font-weight:600}
 #vGift{display:block;width:100%;margin-top:22px;font-weight:600}#vGift+#vGiftMsg:empty{display:none}#vGoogle{display:block;width:100%;margin-top:22px;font-weight:600}#vGift:not([hidden])~#vGoogle{margin-top:10px}
 #batch{margin-top:8px}#bCam{margin-top:12px;border-radius:16px;overflow:hidden;outline:4px solid transparent;transition:outline-color .5s}#bCam.hit{outline-color:var(--green);transition:none}#bCam video{display:block;max-height:38dvh;object-fit:cover}
-#devBox h4{margin:18px 0 0;font-size:16px}#devBox:has(#devs:empty) h4{display:none}#devs{margin-top:6px!important}#bList,#devs{list-style:none;margin:12px 0 0;padding:0}#devs li:first-child{border-top:0}#bList li,#devs li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--fill)}#bList div,#devs div{flex:1;min-width:0}#bList b,#bList small,#devs b,#devs small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bList small,#devs small{color:var(--mute);font-size:14px}#bList button,#devs button{flex:none;min-height:44px;font-size:15px}
+#devBox h4{margin:18px 0 0;font-size:16px}#devBox:has(#devs:empty) h4{display:none}#devs{margin-top:6px!important}#bList,#devs{list-style:none;margin:12px 0 0;padding:0}#devs li:first-child{border-top:0}#bList li,#devs li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--fill)}#bList div,#devs div{flex:1;min-width:0}#bList b,#bList small,#devs b,#devs small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bList small,#devs small{color:var(--mute);font-size:14px}#devs button{margin-right:-16px}#bList button,#devs button{flex:none;min-height:44px;font-size:15px}
 
 /* Statistik: jeder Monat ist ein Bücherstapel, alles in Abstufungen einer Farbe */
 #stat h3{font-size:18px;margin:0 0 6px}
@@ -118,6 +118,9 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 .best i{display:block;height:5px;border-radius:1px 3px 3px 1px;background:var(--green);margin-top:5px;min-width:3px}
 @media(max-width:350px){.facts dd{font-size:17px}.facts dt{font-size:12px}.sum .pickUnit b{font-size:21px}.sum .pickUnit{padding:8px 6px}.ring{width:68px;height:68px}}
 
+/* Speichern bleibt beim Bearbeiten immer sichtbar. */
+#edit{padding-bottom:0;scroll-padding-bottom:110px}.foot{position:sticky;bottom:0;z-index:5;margin:8px -20px 0;padding:10px 20px calc(env(safe-area-inset-bottom) + 14px);background:var(--card);box-shadow:0 -1px 0 var(--fill)}.foot .main{width:100%}
+
 /* Genres und E-Books */
 #genres{display:flex;gap:8px;overflow-x:auto;margin:8px -20px 0;padding:0 20px 2px;scrollbar-width:none;flex:0 0 calc(100% + 40px)}#genres::-webkit-scrollbar{display:none}#genres button{flex:none;min-height:40px;padding:6px 14px;border-radius:20px;font-size:15px}
 #genres [aria-pressed=true]{background:var(--green);color:var(--on);font-weight:600}
@@ -132,7 +135,7 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 /* Auswahl der Regal-Designs */
 #modes{margin-top:10px}#colors{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 0;margin:8px 0 0}#colors button{background:none;padding:0;min-height:0;display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--mute);padding:6px 0;border-radius:10px}#colors i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}#colors [aria-pressed=true]{color:var(--ink);font-weight:600}#colors [aria-pressed=true] i{outline:3px solid var(--green);outline-offset:3px}
 #hue{-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:44px;height:44px;padding:0;margin:0;background:none;touch-action:pan-y}#hue::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg in oklch longer hue,oklch(.62 .13 0),oklch(.62 .13 360))}#hue::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-8px;border-radius:50%;background:oklch(.62 .13 var(--at));border:4px solid #fff;box-shadow:0 1px 5px #0007}
-#looks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}#looks button{padding:0 0 8px;background:none;font-size:15px;border-radius:12px}
+#looks{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;margin:4px -20px 0;padding:6px 20px 2px;scrollbar-width:none}#looks::-webkit-scrollbar{display:none}#looks button{flex:0 0 136px;scroll-snap-align:start;padding:0 0 4px;background:none;font-size:15px;border-radius:12px}
 #looks [aria-pressed=true]{font-weight:600}#looks [aria-pressed=true] .mini{outline:3px solid var(--pick);outline-offset:2px}
 .mini{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:84px;padding-bottom:22px;border-radius:12px;margin-bottom:8px;overflow:hidden;position:relative;background:linear-gradient(var(--board),var(--board)) 0 62px/100% 6px no-repeat,linear-gradient(var(--under),var(--panel)) 0 68px/100% 16px no-repeat,var(--panel);box-shadow:inset 0 0 0 1px #8885}
 .mini i{width:22px;border-radius:1px 3px 3px 1px}
@@ -178,6 +181,8 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 [data-look=leselampe] .stand::before{height:5px;background:linear-gradient(var(--board) 0 60%,#ffe2b0 60%)}
 [data-look=leselampe] .stand::after{top:calc(100% + 5px);height:46px}
 
+.empty.first{padding-top:28px}.empty.first .main,.empty.first .btn{display:block;width:100%;max-width:300px;margin:22px auto 0;text-align:center}.empty.first .btn{margin-top:6px;background:none;color:var(--green);font-weight:600;text-decoration:none}.fresh #fab{display:none}
+.bare{display:flex;justify-content:center;align-items:flex-end;gap:16px;margin:0 -44px 40px;padding-bottom:12px;background:linear-gradient(var(--board) 0 70%,var(--edge) 70%) bottom/100% 12px no-repeat}.bare i{width:74px;height:108px;border:2px dashed color-mix(in srgb,var(--mute) 60%,#0000);border-bottom:0;border-radius:3px 6px 0 0}.bare i:nth-child(2){height:122px}.bare i:nth-child(3){height:98px}
 .empty{text-align:center;color:var(--mute);padding:64px 24px}.empty h2{color:var(--ink);margin-bottom:8px}
 #fab{position:fixed;z-index:3;right:max(20px,calc(50vw - 430px));bottom:calc(env(safe-area-inset-bottom) + 20px);min-height:58px;padding:0 24px 0 18px;border-radius:29px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 22px var(--shade)}
 #toast{position:fixed;inset:auto 16px calc(env(safe-area-inset-bottom) + 92px);margin:0 auto;width:fit-content;max-width:calc(100% - 32px);z-index:3;background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:12px 18px}#toast:empty{display:none}
@@ -212,7 +217,7 @@ label{display:block;margin-top:16px;font-size:15px;color:var(--mute)}label>input
 #vClose{position:absolute;top:16px;right:16px;z-index:5}
 #vTools{position:sticky;top:6px;z-index:4;display:flex;justify-content:flex-end;gap:8px;height:44px;pointer-events:none}#vTools button{pointer-events:auto}#vTools .round{width:44px;height:44px;min-height:44px;background:var(--fill);color:var(--ink)}
 @media(pointer:fine){#view{padding-top:16px}#vTools{top:0;margin:2px 52px 12px 0}}
-@media(pointer:coarse){#view .grab{height:58px;place-items:start center;padding-top:13px}#vTools{margin:-51px -6px 11px 0}#view:has(#vTools[hidden]) .grab{height:36px}}
+@media(pointer:coarse){#view .grab{height:58px;place-items:start center;padding-top:13px}#vTools{margin:-51px 0 11px 0}#view:has(#vTools[hidden]) .grab{height:36px}}
 #vDesc.short{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}#vFrame.short{height:190px}#vMore{padding:8px 0;min-height:44px;text-align:left}
 #vRows{margin-top:24px;background:var(--fill);border-radius:14px}#vRows:not(:has(>:not([hidden]))){display:none}#vShelf:not([hidden])+#vLendBox{border-top:1px solid color-mix(in srgb,var(--mute) 28%,transparent)}
 .line{display:flex;align-items:center}.line button{background:none;min-height:56px;padding:9px 16px}.line button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left}.line span{flex:1;min-width:0}.line b,.line small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.line b{font-weight:600}.line small{color:var(--mute);font-size:14px}.line small:empty{display:none}.chev{flex:none;color:var(--mute);transition:transform .2s}[aria-expanded=true]>.chev{transform:rotate(90deg)}#vLend:has(+#vBack:not([hidden]))>.chev{display:none}#vBack{flex:none;color:var(--green);font-weight:600}#vRows .chips{padding:2px 16px 14px;margin:0}#vRows .chips [aria-pressed=false]{background:var(--card)}
@@ -230,6 +235,7 @@ label{display:block;margin-top:16px;font-size:15px;color:var(--mute)}label>input
 #covers>*{flex:none;width:92px;padding:0;min-height:0;background:none;border-radius:4px}
 #covers [aria-pressed=true]{outline:3px solid var(--green);outline-offset:3px}
 #covers .btn{aspect-ratio:2/3;background:var(--fill);display:grid;place-items:center;align-content:center;gap:6px;text-align:center;font-size:14px;line-height:1.25;border-radius:4px}
+#wipeBox{margin-top:22px;border-top:1px solid var(--fill)}#wipeBox summary{color:var(--mute);font-weight:400;font-size:15px;margin-top:4px}#wipe{box-shadow:inset 0 0 0 1.5px var(--red)}
 summary{padding:14px 0;margin-top:10px;color:var(--green);font-weight:600;cursor:pointer}details label:first-of-type{margin-top:0}
 section+section{margin-top:28px}
 #qr{display:block;width:min(70%,240px);margin:18px auto 0;border-radius:12px;background:#fff}#code{font:600 18px/1.5 ui-monospace,Menlo,monospace;text-align:center;margin:12px auto 0;max-width:16ch;user-select:all;-webkit-user-select:all}
@@ -241,9 +247,9 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <body>
 <header><div class="top"><h1 id="head">Bücherregal</h1><div class="acts"><button id="stats" class="round" aria-label="Lesestatistik"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg></button><button id="settings" class="round" aria-label="Einstellungen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button></div></div>
 <p id="count"></p></header>
-<div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div><button id="lentAll" hidden></button></div></div>
+<div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.14</footer>
+<footer id="version">Version 3.15</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -272,7 +278,6 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <div id="vNoteBox"><h3>Meine Notiz</h3><p id="vNote" class="prose"></p></div>
 <div id="vRows"><div id="vShelf"><div class="line"><button id="vShelfRow" aria-expanded="false" aria-controls="vLists"><span><b>Geteilte Regale</b><small id="vIn"></small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="vLists" class="chips" hidden></div></div>
 <div id="vLendBox" class="line"><button id="vLend"><span><b id="vLendT"></b><small id="vLent"></small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button id="vBack">Wieder da</button></div></div>
-<button id="vFetch">Klappentext und Cover suchen</button>
 </dialog>
 
 <dialog id="edit" aria-labelledby="eHead">
@@ -286,6 +291,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <label class="switch"><span>E-Book</span><input id="ebook" type="checkbox" role="switch"></label>
 <label>Meine Notiz<textarea id="note" rows="3"></textarea></label>
 <label>Klappentext<textarea id="desc" rows="7"></textarea></label>
+<div class="row"><button id="again">Klappentext und Cover suchen</button></div>
 <p class="hint">Tipp fürs iPhone: Lange ins Textfeld tippen, „Text scannen“ wählen und die Buchrückseite vor die Kamera halten.</p>
 <label id="listsL">In geteilten Regalen</label><div id="eLists" class="chips" role="group" aria-labelledby="listsL"></div>
 <details id="meta"><summary>Titel, Autor, Seiten und ISBN</summary>
@@ -293,10 +299,9 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <label>Autor<input id="author"></label>
 <label>Seiten<input id="pages" inputmode="numeric" maxlength="5"></label>
 <label>ISBN<input id="isbn" inputmode="numeric"></label>
-<div class="row"><button id="again">Klappentext und Cover neu suchen</button></div>
 </details>
-<div class="row"><button class="main" id="save">Speichern</button></div>
-<div class="row"><button id="del" class="danger">Löschen</button></div>
+<div class="row"><button id="del" class="danger">Buch löschen</button></div>
+<div class="foot"><button class="main" id="save">Speichern</button></div>
 </dialog>
 
 <dialog id="stat" aria-labelledby="statH">
@@ -337,7 +342,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <section><h3 id="looksH">Regal-Design</h3><div id="looks" role="group" aria-labelledby="looksH"></div></section>
 <section><h3>Farben</h3><div id="modes" class="seg" role="group" aria-label="Hell oder dunkel"></div>
 <div id="colors" role="group" aria-label="Farbe"></div>
-<label>Eigener Farbton<input id="hue" type="range" min="0" max="359" step="1"></label></section>
+<label id="hueBox">Eigener Farbton<input id="hue" type="range" min="0" max="359" step="1"></label></section>
 <section><h3>Fehlendes ergänzen</h3>
 <p class="hint" id="fillMsg"></p>
 <div class="row"><button id="fill">Fehlendes jetzt suchen</button></div></section>
@@ -355,8 +360,9 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <div class="row"><button id="codeCopy">Code kopieren</button></div></div>
 <div id="remind" class="note" hidden><strong>Sichere deinen Sync-Code</strong><p>Ohne ihn kommst du nicht mehr an dein Online-Regal, wenn dieses Gerät verloren geht. Leg ihn zum Beispiel in deiner Passwort-App oder deinen Notizen ab.</p>
 <div class="row"><button id="codeSave" class="main">Code sichern</button><button id="codeDone">Ist gesichert</button></div></div>
-<div class="row"><button id="linkEnd" class="danger">Dieses Gerät trennen</button></div>
-<div class="row" style="margin-top:0"><button id="wipe" class="danger">Online-Regal löschen</button></div></div>
+<div class="row"><button id="linkEnd">Dieses Gerät trennen</button></div>
+<details id="wipeBox"><summary>Online-Regal löschen</summary><p class="hint">Trennt alle Geräte und löscht deine Online-Kopie samt geteilten Regalen und Links. Die Bücher auf deinen Geräten bleiben. Das lässt sich nicht rückgängig machen.</p>
+<div class="row"><button id="wipe" class="danger">Endgültig löschen</button></div></details></div>
 <p class="hint" id="linkMsg" role="status"></p></section>
 <section><h3>Export und Import</h3>
 <p class="hint">Speichert alle Bücher in einer Datei, mit Notizen, Covern, Bewertungen, Genres und Jahresziel. Die Datei kannst du auf jedem Gerät importieren, auch ohne Sync-Code.</p>
@@ -422,14 +428,14 @@ async function store(){
 const LOOKS={klassisch:'Klassisch',nussholz:'Nussholz',studio:'Studio',leselampe:'Leselampe'};
 const root=document.documentElement;
 const MODES={auto:'Automatisch',light:'Hell',dark:'Dunkel'};
-const COLORS=[['Standard',null],['Rot',25],['Orange',55],['Gold',90],['Grün',150],['Petrol',200],['Blau',255],['Violett',300],['Beere',350],['Grau','grau']];
+const COLORS=[['Standard',null],['Rot',25],['Orange',55],['Grün',150],['Petrol',200],['Blau',255],['Violett',300],['Beere',350],['Grau','grau'],['Eigene','own']];
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 function setLook(k){
   const look=LOOKS[k]?k:'klassisch',tint=pref('tint'),mode=MODES[pref('mode')]?pref('mode'):'auto';paint(root,look);
   const bg=getComputedStyle(document.body).backgroundColor;for(const m of document.querySelectorAll('meta[name=theme-color]'))m.content=bg;
   $('looks').style.setProperty('--pick',getComputedStyle(root).getPropertyValue('--green'));
   // Baut eine Auswahl neu auf und lässt den Fokus auf dem angetippten Knopf.
-  const pick=(box,list)=>{const had=box.contains(document.activeElement);box.replaceChildren(...list);if(had)box.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
+  const pick=(box,list)=>{const had=box.contains(document.activeElement);const x=box.scrollLeft;box.replaceChildren(...list);box.scrollLeft=x;if(had)box.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
   const option=(on,set,...inner)=>{const t=el('button');t.type='button';t.append(...inner);t.setAttribute('aria-pressed',on);t.onclick=()=>{set();setLook(root.dataset.look)};return t};
   pick($('looks'),Object.entries(LOOKS).map(([v,name])=>{
     const m=el('span','mini');paint(m,v);
@@ -437,13 +443,14 @@ function setLook(k){
     return option(v===look,()=>{save('look',v);root.dataset.look=v},m,name);
   }));
   pick($('modes'),Object.entries(MODES).map(([v,name])=>option(v===mode,()=>save('mode',v),name)));
+  const own=typeof tint==='number'&&(pref('own')===true||!COLORS.some(c=>c[1]===tint));
   pick($('colors'),COLORS.map(([name,v])=>{
-    const i=el('i');if(v===null){paint(i,look,null);i.style.background='var(--green)'}else i.style.background=v==='grau'?'oklch(.6 0 0)':`oklch(.6 .13 ${v})`;
-    return option(v===tint,()=>save('tint',v),i,name);
+    const i=el('i');if(v==='own')i.style.background='conic-gradient(oklch(.6 .13 0),oklch(.6 .13 60),oklch(.6 .13 120),oklch(.6 .13 180),oklch(.6 .13 240),oklch(.6 .13 300),oklch(.6 .13 360))';else if(v===null){paint(i,look,null);i.style.background='var(--green)'}else i.style.background=v==='grau'?'oklch(.6 0 0)':`oklch(.6 .13 ${v})`;
+    return option(v==='own'?own:!own&&v===tint,()=>{save('own',v==='own');if(v!=='own')save('tint',v);else if(typeof tint!=='number')save('tint',+$('hue').value)},i,name);
   }));
-  const at=typeof tint==='number'?tint:255;$('hue').value=at;$('hue').style.setProperty('--at',at);
+  $('hueBox').hidden=!own;const at=typeof tint==='number'?tint:255;$('hue').value=at;$('hue').style.setProperty('--at',at);
 }
-$('hue').oninput=()=>{save('tint',+$('hue').value);setLook(root.dataset.look)};
+$('hue').oninput=()=>{save('own',true);save('tint',+$('hue').value);setLook(root.dataset.look)};
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>setLook(root.dataset.look));
 
 /* ---------- Regal ---------- */
@@ -498,12 +505,13 @@ function render(){
   const order=Object.keys(STATUS),mixed=f||guest;if(mixed)list.sort((a,b)=>order.indexOf(st(a))-order.indexOf(st(b)));
   const groups=groupBy(list,b=>mixed||tab!=='read'?STATUS[st(b)]:by==='date'?((b.date||'').slice(0,4)||'Ohne Datum'):by==='rating'?(b.rating?'★'.repeat(Math.floor(b.rating))+(b.rating%1?'½':''):'Ohne Bewertung'):'Gelesen');
   const section=(name,bs,l)=>{
-    const s=el('section','shelf'),g=el('div','grid'),h=el('h3','',name);
+    const s=el('section','shelf'),g=el('div','grid'),h=el('h3',!f&&!guest&&tab!=='shared'&&(tab!=='read'||name==='Gelesen')?'vh':'',name);
     g.append(...bs.map(b=>card(b,()=>show(b))));
     if(l){
       const top=el('div','shareTop'),t=el('div');t.append(h,el('small',l.token?'on':'',count(bs.length)+(l.token?', wird geteilt':', nicht geteilt')));
       top.append(t,shareTools(l));s.append(top);
-    }else{h.append(el('span','',count(bs.length)));s.append(h)}
+    }else if(h.className)s.append(h,el('p','just',count(bs.length)));
+    else{h.append(el('span','',count(bs.length)));s.append(h)}
     s.append(bs.length?g:el('p','none','Noch leer. Öffne ein Buch und wähle dort dieses Regal aus.'));return s;
   };
   const sharing=tab==='shared'&&!f&&!guest,shelves=sharing?sharedShelves():[];
@@ -515,24 +523,31 @@ function render(){
   $('count').textContent=guest&&all.length?count(all.length)+', nur zum Ansehen':'';
   $('tools').hidden=!all.length;$('stats').hidden=!!guest||!all.some(b=>st(b)==='read');
   $('tabs').hidden=!!guest;
-  const has=GENRE_LIST.filter(g=>all.some(b=>b.genres?.includes(g))),at=$('genres').scrollLeft;$('genres').hidden=!has.length;
-  $('genres').replaceChildren(...has.map(g=>{const c=el('button','',g);c.setAttribute('aria-pressed',g===genre);c.onclick=()=>{genre=genre===g?'':g;render()};return c}));$('genres').scrollLeft=at;
-  const out=all.filter(isLent).length;$('lentAll').hidden=!out;$('lentAll').textContent=`Verliehene Bücher zeigen (${out})`;
+  const has=GENRE_LIST.filter(g=>all.some(b=>b.genres?.includes(g))),at=$('genres').scrollLeft;out=all.filter(isLent).length;$('genres').hidden=!has.length&&!out;
+  const lentOnly=$('filter').value==='verliehen',lent=el('button','',`Verliehen (${out})`);lent.id='lentAll';lent.setAttribute('aria-pressed',lentOnly);
+  lent.onclick=()=>{genre='';$('filter').value=lentOnly?'':'verliehen';render()};
+  $('genres').replaceChildren(...(out?[lent]:[]),...has.map(g=>{const c=el('button','',g);c.setAttribute('aria-pressed',g===genre);c.onclick=()=>{genre=genre===g?'':g;render()};return c}));$('genres').scrollLeft=at;
   if(guest&&!f&&all.some(b=>st(b)==='wish'))$('shelf').prepend(giftBar());
   $('tabs').replaceChildren(...Object.keys(TABS).map(k=>{
     const t=el('button','',TABS[k]);t.setAttribute('aria-pressed',!f&&k===tab);
     t.onclick=()=>{tab=k;localStorage.setItem('tab',JSON.stringify(k));$('filter').value=genre='';render();scrollTo(0,0);if(k==='shared'||k==='wish')askShare()};return t;
   }));
+  document.body.classList.remove('fresh');
   if(sharing?all.length&&!shelves.length:!list.length){
     const e=el('div','empty'),t=f?['Nichts gefunden','Kein Buch passt zu dieser Suche.']:
       guest?['Hier steht noch nichts','In dieses Regal wurde noch kein Buch gestellt.']:
-      !all.length?['Dein Regal ist noch leer','Tippe auf „Buch“ und scanne den Barcode auf der Rückseite.']:
+      !all.length?['Dein Regal ist noch leer','Scanne den Barcode auf der Rückseite eines Buches. Cover und Klappentext kommen meist von selbst dazu.']:
       tab==='shared'?['Noch nichts geteilt','Lege ein Regal für bestimmte Bücher an und schick anderen den Link. Der Rest deiner Bücher bleibt privat.']:
       tab==='wish'?['Noch keine Wünsche','Füge Bücher hinzu, die du lesen möchtest.']:
       tab==='reading'?['Gerade kein Buch offen','Füge das Buch hinzu, das du gerade liest.']:['Noch nichts gelesen','Fertige Bücher landen hier.'];
     e.append(el('h2','',t[0]),el('p','',t[1]));
     if(sharing){const n=el('button','main','Geteiltes Regal anlegen');n.onclick=()=>shelfDialog();e.append(n)}
-    $('shelf').append(e);
+    if(!all.length&&!guest){
+      const art=el('div','bare'),go=el('button','main','Erstes Buch hinzufügen'),help=el('a','btn quiet','Anleitung ansehen');
+      art.setAttribute('aria-hidden','true');art.append(el('i'),el('i'),el('i'));go.onclick=()=>$('fab').click();help.href='anleitung/';
+      e.classList.add('first');e.prepend(art);e.append(go,help);
+    }
+    if(!all.length&&!guest)document.body.classList.add('fresh');$('shelf').append(e);
   }
 }
 
@@ -559,7 +574,6 @@ $('lForm').onsubmit=e=>{
   $('lendDlg').close();lend(n,$('lDate').value);
 };
 $('lClose').onclick=()=>$('lendDlg').close();
-$('lentAll').onclick=()=>{genre='';$('filter').value='verliehen';render()};
 
 /* ---------- Geschenke reservieren (nur in geteilten Regalen) ----------
    Reservierungen erscheinen erst nach „Nachsehen“. Wer den eigenen Link irgendwo zur Probe öffnet, verdirbt sich so nicht die Überraschung. */
@@ -607,10 +621,9 @@ function show(b){
   drawLent();drawGift();
   $('vNoteBox').hidden=!b.note;$('vNote').textContent=b.note||'';
   const framed=!b.desc&&!!b.blurb;
-  $('vDesc').hidden=framed;$('vDesc').textContent=b.desc||'Noch kein Klappentext gespeichert.';
+  $('vDesc').hidden=framed;$('vDesc').textContent=b.desc||'Noch kein Klappentext gespeichert.'+(guest?'':' Unter „Bearbeiten“ kannst du danach suchen.');
   const same=$('view').open&&shown===b.id;shown=b.id;if(!same){long=false;$('vLists').hidden=true;$('vShelfRow').setAttribute('aria-expanded',false)}
   $('vFrame').hidden=!framed;if(framed)$('vFrame').src=blurbUrl(b.blurb);else $('vFrame').removeAttribute('src');
-  $('vFetch').hidden=!!guest||!!((b.desc||b.blurb)&&b.cover);$('vFetch').disabled=false;$('vFetch').textContent='Klappentext und Cover suchen';
   if(!$('view').open){$('view').showModal();$('view').scrollTop=0}
   drawText();
 }
@@ -647,15 +660,6 @@ $('vShare').onclick=$('vGoogle').onclick=()=>{
   send({title:cur.title,text:`„${cur.title}“${a?' von '+a:''}`,url},'Link kopiert');
 };
 $('vEdit').onclick=()=>{$('view').close();open(cur)};
-$('vFetch').onclick=async()=>{
-  const id=cur.id;$('vFetch').disabled=true;$('vFetch').textContent='Suche …';
-  const got=await complete(cur);
-  if(got){await store();render();sync()}
-  if($('view').open&&cur.id===id){
-    show(books.find(b=>b.id===id)||cur);
-    if(!got)$('vFetch').textContent='Nichts gefunden. Nochmal suchen';
-  }
-};
 
 /* ---------- Buch bearbeiten ---------- */
 const STAR='<path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/>';
