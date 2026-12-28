@@ -255,7 +255,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.16</footer>
+<footer id="version">Version 3.16.1</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -475,8 +475,13 @@ function picture(b){
   if(!b.cover)return cloth(b);
   const img=el('img','cover');img.alt='';img.decoding='async';
   img.onerror=()=>img.replaceWith(cloth(b));
-  img.onload=()=>{if(img.naturalWidth<20||img.naturalWidth>img.naturalHeight*1.6)img.replaceWith(cloth(b));else keepCover(b)};
+  img.onload=()=>{if(img.naturalWidth<20||img.naturalWidth>img.naturalHeight*1.6)img.replaceWith(cloth(b));else{fit(img);keepCover(b)}};
   img.src=b.cover;return img;
+}
+// Das Fach im Regal ist 2:3. Höhere Cover werden schmaler gezeigt, damit oben und unten nichts fehlt.
+function fit(img){
+  const r=img.naturalHeight/img.naturalWidth;
+  if(r>1.5&&img.closest('.stand'))(img.closest('.wrap')||img).style.maxWidth=150/r+'%';
 }
 // Merkt sich geladene Cover für offline. Erst nach dem Laden, damit keine Fehlerseite gespeichert wird.
 async function keepCover(b){
