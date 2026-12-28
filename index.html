@@ -80,7 +80,7 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{min-height:44px;padding:8px 16px;border-radius:22px;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chips [aria-pressed=true]{background:var(--green);color:var(--on);font-weight:600}.chips .quiet{padding-inline:10px}
 .shareBar{display:flex;align-items:center;gap:8px;margin:0 0 16px}.shareBar p{flex:1;min-width:0;margin:0 6px 0 0;font-size:15px;line-height:1.35;color:var(--mute)}.shareBar button{flex:none;min-height:44px}
-#shelf>.shareBar{margin:6px 0 0}.shelf .none{color:var(--mute);margin:0 0 8px}#newShelf{display:block;margin:20px 0 0 -16px}.shareTop{display:flex;align-items:center;gap:12px;padding:18px 0 12px}.shelf:first-child .shareTop{padding-top:4px}#sForm .main,#lForm .main{flex:1}.shareTop>div:first-child{flex:1;min-width:0}.shelf .shareTop h3{display:block;margin:0;padding:0}.shareTop small{display:block;color:var(--mute);font-size:14px;margin-top:2px}.shareTop .tools{display:flex;gap:4px;margin-right:-8px}.shareTop .round{width:44px;height:44px;min-height:44px;background:none;color:var(--green)}
+#shelf>.shareBar{margin:6px 0 0}.shelf .none{color:var(--mute);margin:0 0 8px}.shelfTop{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:15px}#newShelf{margin-right:-16px}.shelfTop+.shelf .shareTop{padding-top:4px}.shareTop{display:flex;align-items:center;gap:12px;padding:18px 0 12px}.shelf:first-child .shareTop{padding-top:4px}#sForm .main,#lForm .main{flex:1}.shareTop>div:first-child{flex:1;min-width:0}.shelf .shareTop h3{display:block;margin:0;padding:0}.shareTop small{display:block;color:var(--mute);font-size:14px;margin-top:2px}.shareTop .tools{display:flex;gap:4px;margin-right:-8px}.shareTop .round{width:44px;height:44px;min-height:44px;background:none;color:var(--green)}
 #finder{margin-left:auto}#tabs button{font-size:14px;padding:6px 4px}
 
 @media(max-width:374px){#tabs button{font-size:13px;padding:6px 3px}}
@@ -91,23 +91,32 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 #vGift{display:block;width:100%;margin-top:22px;font-weight:600}#vGift+#vGiftMsg:empty{display:none}#vGoogle{display:block;width:100%;margin-top:22px;font-weight:600}#vGift:not([hidden])~#vGoogle{margin-top:10px}
 #batch{margin-top:8px}#bCam{margin-top:12px;border-radius:16px;overflow:hidden;outline:4px solid transparent;transition:outline-color .5s}#bCam.hit{outline-color:var(--green);transition:none}#bCam video{display:block;max-height:38dvh;object-fit:cover}
 #devBox h4{margin:18px 0 0;font-size:16px}#devBox:has(#devs:empty) h4{display:none}#devs{margin-top:6px!important}#bList,#devs{list-style:none;margin:12px 0 0;padding:0}#devs li:first-child{border-top:0}#bList li,#devs li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--fill)}#bList div,#devs div{flex:1;min-width:0}#bList b,#bList small,#devs b,#devs small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bList small,#devs small{color:var(--mute);font-size:14px}#bList button,#devs button{flex:none;min-height:44px;font-size:15px}
-.goal{background:var(--fill);border-radius:16px;padding:14px 16px;margin-top:20px}#statBody .goal h3{margin:0;padding:0;display:flex;justify-content:space-between;align-items:center;font-size:18px}.goal h3 button{min-height:44px;margin:-8px -16px -8px 0;font-family:-apple-system,system-ui,sans-serif;font-size:15px}.goal p{margin:6px 0 0}
-.goal .track{height:10px;border-radius:5px;background:var(--card);margin-top:12px;overflow:hidden}.goal .track i{display:block;height:100%;border-radius:5px;background:var(--green)}
-.goal form{display:flex;gap:10px;margin-top:10px}.goal input{flex:1;min-width:0;background:var(--card)}
 
-/* Statistik */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}.tiles b{display:block;font:700 34px/1.1 var(--serif)}.tiles span{font-size:14px;color:var(--mute);display:block;line-height:1.3;margin-top:4px}
-#stat h3{font-size:18px;margin:30px 0 10px}
-.months{display:grid;grid-template-columns:repeat(12,1fr);margin:0;padding:0;list-style:none;text-align:center;font-size:13px;color:var(--mute)}
-.months li{display:flex;flex-direction:column;justify-content:flex-end}.months .col{height:120px;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:1px solid var(--mute)}
-.months b{color:var(--ink);font-weight:600;font-size:14px}.months i{display:block;background:var(--green);border-radius:4px 4px 0 0;width:min(100% - 6px,22px);margin:2px auto 0}
-.months.small b{font-size:11px;letter-spacing:-.02em}
-.months u{text-decoration:none;margin-top:6px}
-.bars{display:grid;gap:4px;margin:0;padding:0;list-style:none}
-.bars .bar{display:grid;grid-template-columns:var(--w,56px) 1fr;gap:12px;align-items:center;width:100%;min-height:44px;padding:4px 10px;margin:0 -10px;width:calc(100% + 20px);background:none;text-align:left;font-size:15px}
-.bars .bar[aria-pressed=true]{background:var(--fill);font-weight:600}
-.bars .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bars .tr{display:flex;align-items:center;gap:8px;min-width:0}.bars i{display:block;height:16px;background:var(--green);border-radius:0 4px 4px 0;min-width:3px}
+/* Statistik: jeder Monat ist ein Bücherstapel, alles in Abstufungen einer Farbe */
+#stat h3{font-size:18px;margin:0 0 6px}
+#years{display:flex;gap:4px;overflow-x:auto;margin:-6px -20px 8px;padding:0 10px;scrollbar-width:none}#years::-webkit-scrollbar{display:none}
+#years button{flex:none;min-height:44px;padding:4px 14px;background:none;color:var(--mute);font:600 19px/1 var(--serif);border-radius:12px}#years [aria-pressed=true]{color:var(--ink);font-size:26px;font-weight:700}
+.desk{background:color-mix(in srgb,var(--green) 11%,var(--card));border-radius:20px;padding:14px 14px 12px}
+.sum{display:flex;align-items:center;gap:4px}.sum .pickUnit{flex:1 1 0;min-width:0;text-align:left;background:none;padding:8px 10px;border-radius:14px;color:var(--ink);line-height:1.2;font-size:14px}
+.sum .pickUnit b{display:block;font:700 30px/1.1 var(--serif);letter-spacing:-.02em}.sum .pickUnit[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px var(--shade)}
+.ring{flex:none;position:relative;width:78px;height:78px;margin-left:8px;padding:0;background:none;border-radius:50%;color:var(--ink);font-size:12px;line-height:1.15}.ring:disabled{opacity:1}.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.ring b{display:block;font:700 20px/1.1 var(--serif)}
+.ring circle{fill:none;stroke-width:8;stroke:color-mix(in srgb,var(--green) 22%,var(--card))}.ring .on{stroke:var(--green);stroke-linecap:round}.ring.none circle{stroke:var(--mute);stroke-width:2;stroke-dasharray:4 5}
+.desk p{margin:10px 10px 0;font-size:15px;line-height:1.4;color:var(--ink)}.desk form{display:flex;gap:10px;margin:12px 0 0}.desk input{flex:1;min-width:0;background:var(--card)}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin:14px 0 0;padding:0;list-style:none}
+.months button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:100%;min-width:0;padding:0;background:none;border-radius:8px 8px 0 0;font-size:13px;color:var(--ink);opacity:1}
+.months b{font-weight:600;font-size:13px;margin-bottom:3px;font-variant-numeric:tabular-nums}.months.small b{font-size:10.5px;letter-spacing:-.03em}
+.months .pile{height:var(--ph);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:100%}
+.months i{--c:var(--green);display:block;flex:none;border-radius:3px 1px 1px 3px;background:linear-gradient(90deg,#0000 0 18%,color-mix(in srgb,var(--card) 60%,#0000) 18% calc(18% + 1.5px),#0000 0 calc(82% - 1.5px),color-mix(in srgb,var(--card) 60%,#0000) 0 82%,#0000 0) var(--c)}
+.months i.t1{--c:color-mix(in srgb,var(--green) 72%,var(--card))}.months i.t2{--c:color-mix(in srgb,var(--green) 48%,var(--card))}
+.months u{text-decoration:none;width:100%;padding-top:14px;margin-top:0;color:var(--ink);background:linear-gradient(var(--board) 0 5px,var(--edge) 5px 8px,#0000 8px) no-repeat}
+.months li:first-child u{border-radius:3px 0 0 3px}.months li:last-child u{border-radius:0 3px 3px 0}
+.months [aria-pressed=true]{background:color-mix(in srgb,var(--green) 14%,#0000)}.months [aria-pressed=true] u{font-weight:700}
+.desk .say{margin:8px 10px 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.facts{display:flex;justify-content:space-between;gap:10px;margin:0 0 20px;padding:0}.facts div{min-width:0}.facts dd{margin:0;font:700 22px/1.1 var(--serif);letter-spacing:-.01em}.facts dt{font-size:13px;line-height:1.25;color:var(--mute);margin-top:3px}.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.all{margin-top:24px}.tops{display:grid;grid-template-columns:1fr 1fr;gap:24px}.tops section{min-width:0;padding:0;margin:0;border:0}
+.best{list-style:none;margin:0;padding:0}.best li{padding:6px 0 7px;font-size:14px;line-height:1.25}.best div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.best span{min-width:0;overflow-wrap:anywhere;hyphens:auto}.best b{font-weight:600;font-variant-numeric:tabular-nums}
+.best i{display:block;height:5px;border-radius:1px 3px 3px 1px;background:var(--green);margin-top:5px;min-width:3px}
+@media(max-width:350px){.facts dd{font-size:17px}.facts dt{font-size:12px}.sum .pickUnit b{font-size:21px}.sum .pickUnit{padding:8px 6px}.ring{width:68px;height:68px}}
 
 /* Genres und E-Books */
 #genres{display:flex;gap:8px;overflow-x:auto;margin:8px -20px 0;padding:0 20px 2px;scrollbar-width:none;flex:0 0 calc(100% + 40px)}#genres::-webkit-scrollbar{display:none}#genres button{flex:none;min-height:40px;padding:6px 14px;border-radius:20px;font-size:15px}
@@ -234,7 +243,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div><button id="lentAll" hidden></button></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.13</footer>
+<footer id="version">Version 3.14</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -500,7 +509,8 @@ function render(){
   const sharing=tab==='shared'&&!f&&!guest,shelves=sharing?sharedShelves():[];
   if(sharing){
     const add=el('button','quiet','+ Neues Regal');add.id='newShelf';add.onclick=()=>shelfDialog();
-    $('shelf').replaceChildren(...shelves.map(l=>section(l.name,all.filter(b=>inShelf(b,l.id)).sort(sort),l)),...(shelves.length?[add]:[]));
+    const top=el('div','shelfTop');top.append(el('span','',count(shelves.length,'Regal','Regale')),add);
+    $('shelf').replaceChildren(...(shelves.length?[top]:[]),...shelves.map(l=>section(l.name,all.filter(b=>inShelf(b,l.id)).sort(sort),l)));
   }else $('shelf').replaceChildren(...groups.map(([k,bs])=>section(k,bs,tab==='wish'&&!f&&!guest&&server()?wishShelf():null)));
   $('count').textContent=guest&&all.length?count(all.length)+', nur zum Ansehen':'';
   $('tools').hidden=!all.length;$('stats').hidden=!!guest||!all.some(b=>st(b)==='read');
@@ -1270,74 +1280,78 @@ async function setGoal(y,n){
   books=books.filter(b=>b.id!=='goal').concat({id:'goal',deleted:true,goal:{...goals(),[y]:n},updated:Date.now()});
   drawStats();await store();sync();
 }
-function goalBox(y,done){
-  const box=el('div','goal'),goal=goals()[y]||0,h=el('h3','','Jahresziel '+y),now=new Date(),edit=el('button','quiet',goal?'Ändern':'Festlegen');
-  box.append(h);h.append(edit);
-  const p=el('p');box.append(p);
+// Ring und Satz zum Jahresziel. Vergangene Jahre zeigen nur, was damals festgelegt war.
+function goalRing(y,done,box){
+  const goal=goals()[y]||0,now=new Date(),this_=now.getFullYear(),ring=el('button','ring'+(goal?'':' none')),p=el('p');
+  if(!goal&&+y<this_)return[];
+  const len=2*Math.PI*35,part=goal?Math.min(1,done/goal):0;
+  ring.innerHTML=`<svg viewBox="0 0 78 78" aria-hidden="true"><circle cx="39" cy="39" r="35"/>${part?`<circle class="on" cx="39" cy="39" r="35" stroke-dasharray="${part*len} ${len}"/>`:''}</svg>`;
+  ring.append(...(goal?[el('b','',done),`von ${goal}`]:['Ziel',el('br'),'festlegen']));ring.setAttribute('aria-label',`Jahresziel ${y} ${goal?'ändern':'festlegen'}`);
   if(!goal)p.textContent=`Wie viele Bücher möchtest du ${y} lesen?`;
-  else if(+y>now.getFullYear())p.textContent=count(goal)+' hast du dir vorgenommen.';
+  else if(+y>this_)p.textContent=count(goal)+' hast du dir vorgenommen.';
+  else if(+y<this_)p.textContent=done>=goal?'Jahresziel geschafft!':`Jahresziel: ${done} von ${count(goal,'Buch','Büchern')}.`;
   else{
-    const a=new Date(+y,0,1),part=(now-a)/(new Date(+y+1,0,1)-a),diff=done-Math.round(goal*part);
-    p.textContent=`${done} von ${count(goal,'Buch','Büchern')}. `+(done>=goal?'Geschafft!':diff>0?`Du bist ${count(diff)} voraus.`:diff<0?`Noch ${count(goal-done)} bis zum Ziel.`:'Du liegst im Plan.');
-    const t=el('div','track'),i=el('i');i.style.width=Math.min(100,done/goal*100)+'%';t.append(i);t.setAttribute('aria-hidden','true');box.append(t);
+    const a=new Date(+y,0,1),diff=done-Math.round(goal*(now-a)/(new Date(+y+1,0,1)-a));
+    p.textContent=done>=goal?'Jahresziel geschafft!':diff>0?`Du bist ${count(diff)} voraus.`:diff<0?`Noch ${count(goal-done)} bis zum Jahresziel.`:'Beim Jahresziel liegst du im Plan.';
   }
-  edit.onclick=()=>{
-    const f=el('form'),n=el('input'),ok=el('button','main','Speichern');n.inputMode='numeric';n.maxLength=3;n.value=goal||'';n.placeholder='Anzahl';n.setAttribute('aria-label','Bücher im Jahr '+y);
-    f.append(n,ok);f.onsubmit=e=>{e.preventDefault();n.blur();setGoal(y,parseInt(n.value)||0)};edit.hidden=true;box.append(f);n.focus();
+  ring.disabled=+y<this_;
+  ring.onclick=()=>{
+    const old=box.querySelector('form');if(old)return old.remove();
+    const f=el('form'),n=el('input'),ok=el('button','main','Speichern');n.inputMode='numeric';n.maxLength=3;n.value=goal||'';n.placeholder='Anzahl Bücher';n.setAttribute('aria-label','Bücher im Jahr '+y);
+    f.append(n,ok);f.onsubmit=e=>{e.preventDefault();n.blur();setGoal(y,parseInt(n.value)||0)};p.after(f);n.focus();
   };
-  return box;
+  return[ring,p];
 }
 let statYear='',unit='books';
 function drawStats(){
-  const read=alive().filter(b=>st(b)==='read'),rated=read.filter(b=>b.rating),dated=read.filter(b=>/^\d{4}-\d\d/.test(b.date||''));
-  const now=String(new Date().getFullYear()),years=groupBy([...dated].sort((a,b)=>b.date.localeCompare(a.date)),b=>b.date.slice(0,4));
-  if(!years.some(([y])=>y===statYear))statYear=years[0]?.[0]||now;
-  const inPages=unit==='pages',total=bs=>inPages?bs.reduce((n,b)=>n+(b.pages||0),0):bs.length,sum=bs=>bs.reduce((n,b)=>n+(b.pages||0),0);
-  const tile=(v,t)=>{const d=el('div');d.append(el('b','',v),el('span','',t));return d};
-  const tiles=el('div','tiles'),year=dated.filter(b=>b.date.startsWith(now)),paged=read.filter(b=>b.pages);
-  tiles.append(tile(num(read.length),read.length===1?'Buch gelesen':'Bücher gelesen'),tile(num(sum(read)),'Seiten gelesen'),
-    tile(num(year.length),`${year.length===1?'Buch':'Bücher'} dieses Jahr`),tile(num(sum(year)),'Seiten dieses Jahr'),
-    tile(paged.length?num(Math.round(sum(paged)/paged.length)):'–','Seiten pro Buch'),
-    tile(rated.length?(rated.reduce((s,b)=>s+b.rating,0)/rated.length).toLocaleString('de-DE',{maximumFractionDigits:1}):'–',rated.length?'Sterne im Schnitt':'noch nichts bewertet'));
-  const out=[tiles,goalBox(now,year.length)],gap=read.length-paged.length;
-  if(new Date().getMonth()===11)out.push(goalBox(String(+now+1),0)); // im Dezember schon fürs neue Jahr
-  if(gap)out.push(el('p','hint',`Bei ${count(gap,'Buch','Büchern')} fehlt die Seitenzahl. Du kannst sie in den Einstellungen suchen lassen.`));
-  const seg=el('div','seg');seg.style.marginTop='24px';seg.setAttribute('role','group');seg.setAttribute('aria-label','Diagramme zeigen');
-  for(const[k,name]of[['books','Bücher'],['pages','Seiten']]){const t=el('button','',name);t.setAttribute('aria-pressed',k===unit);t.onclick=()=>{unit=k;const y=$('stat').scrollTop;drawStats();$('stat').scrollTop=y;$('statBody').querySelector('.seg [aria-pressed=true]').focus({preventScroll:true})};seg.append(t)}
-  if(paged.length)out.push(seg);
-  const bars=(rows,w,pick)=>{
-    const max=Math.max(...rows.map(r=>r[1])),l=el('ul','bars');l.style.setProperty('--w',w);
-    for(const[name,n]of rows){
-      const li=el('li'),r=el(pick?'button':'div','bar'),t=el('span','tr'),i=el('i');i.style.width=`calc((100% - 56px) * ${n/max||0})`;
-      t.append(i,el('span','',num(n)));r.append(el('span','nm',name),t);
-      if(pick){r.setAttribute('aria-pressed',name===statYear);r.onclick=()=>{statYear=name;const y=$('stat').scrollTop;drawStats();$('stat').scrollTop=y;$('statBody').querySelector('.bar[aria-pressed=true]').focus({preventScroll:true})}}
-      li.append(r);l.append(li);
+  const read=alive().filter(b=>st(b)==='read'),rated=read.filter(b=>b.rating),dated=read.filter(b=>/^\d{4}-\d\d/.test(b.date||'')),paged=read.filter(b=>b.pages);
+  const now=new Date().getFullYear(),years=[...new Set([...dated.map(b=>b.date.slice(0,4)),String(now),...(new Date().getMonth()===11?[String(now+1)]:[])])].sort().reverse(); // im Dezember schon fürs neue Jahr
+  if(!years.includes(statYear))statYear=String(now);
+  const inPages=unit==='pages',sum=bs=>bs.reduce((n,b)=>n+(b.pages||0),0),total=bs=>inPages?sum(bs):bs.length;
+  // Nach einem Tipp neu zeichnen, ohne dass Scrollstand und Fokus verloren gehen.
+  const again=(set,sel)=>()=>{set();const y=$('stat').scrollTop;drawStats();$('stat').scrollTop=y;$('statBody').querySelector(sel)?.focus({preventScroll:true})};
+  const ys=el('div');ys.id='years';ys.setAttribute('role','group');ys.setAttribute('aria-label','Jahr');
+  for(const y of years){const t=el('button','',y);t.setAttribute('aria-pressed',y===statYear);t.onclick=again(()=>statYear=y,'#years [aria-pressed=true]');ys.append(t)}
+
+  const year=dated.filter(b=>b.date.startsWith(statYear)),desk=el('div','desk'),row=el('div','sum');
+  for(const[k,n,one,many]of[['books',year.length,'Buch','Bücher'],['pages',sum(year),'Seite','Seiten']]){
+    const t=el('button','pickUnit');t.append(el('b','',num(n)),n===1?one:many);t.setAttribute('aria-pressed',k===unit);t.onclick=again(()=>unit=k,'.pickUnit[aria-pressed=true]');row.append(t);
+  }
+  desk.append(row);const[ring,line]=goalRing(statYear,year.length,desk);if(ring){row.append(ring);desk.append(line)}
+
+  const per=Array.from({length:12},(_,i)=>year.filter(b=>+b.date.slice(5,7)===i+1).sort((a,b)=>a.date.localeCompare(b.date))),max=Math.max(...per.map(total));
+  const m=el('ol','months'+(inPages?' small':'')),say=el('p','say',year.length?'Tippe auf einen Monat für die Titel.':'Für dieses Jahr ist noch kein Buch eingetragen.');say.setAttribute('aria-live','polite');
+  per.forEach((bs,i)=>{
+    const li=el('li'),t=el('button'),pile=el('span','pile'),name=new Date(2000,i,1).toLocaleDateString('de-DE',{month:'long'}),n=total(bs),label=inPages?count(n,'Seite','Seiten'):count(n);
+    if(n)pile.append(el('b','',n));
+    // Neueste liegen oben. Breite und Farbton hängen am Buch, damit der Stapel bei jedem Öffnen gleich aussieht.
+    for(const b of [...bs].reverse()){
+      if(inPages&&!b.pages)continue;
+      const h=[...String(b.id)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),s=el('i','t'+h%3),full=inPages?b.pages/max*108:Math.min(13,108/max);
+      s.style.cssText=`height:${Math.max(1.5,full-(full>5?1.5:.5))}px;margin-top:${full>5?1.5:.5}px;width:${82+h%4*5}%;transform:translateX(${h%3-1}px)`;pile.append(s);
     }
-    return l;
-  };
-  if(years.length){
-    const per=Array(12).fill(0);for(const b of dated)if(b.date.startsWith(statYear))per[+b.date.slice(5,7)-1]+=inPages?b.pages||0:1;
-    const max=Math.max(...per),m=el('ol','months'+(inPages?' small':'')),what=inPages?'Seiten':'Bücher';
-    per.forEach((n,i)=>{
-      const li=el('li'),c=el('div','col'),name=new Date(2000,i,1).toLocaleDateString('de-DE',{month:'long'}),u=el('u','',name[0]);
-      li.setAttribute('aria-label',`${name}: ${inPages?num(n)+' Seiten':count(n)}`);
-      if(n){const bar=el('i');bar.style.height=Math.max(3,Math.round(n/max*96))+'px';c.append(el('b','',n),bar)}
-      li.append(c,u);m.append(li);
-    });
-    out.push(el('h3','',`${what} pro Monat ${statYear}`),m,el('h3','',what+' pro Jahr'));
-    if(years.length>1)out.push(el('p','hint','Tippe auf ein Jahr, um seine Monate zu sehen.'));
-    out.push(bars(years.map(([y,bs])=>[y,total(bs)]),'48px',true));
+    t.append(pile,el('u','',name[0]));t.setAttribute('aria-label',`${name}: ${label}`);t.setAttribute('aria-pressed',false);t.disabled=!bs.length;
+    t.onclick=()=>{for(const x of m.querySelectorAll('button'))x.setAttribute('aria-pressed',x===t);say.textContent=`${name}: ${bs.map(b=>b.title).join(', ')}`};
+    li.append(t);m.append(li);
+  });
+  m.style.setProperty('--ph',(inPages?128:Math.max(62,Math.min(108,max*13)+20))+'px');desk.append(m,say);
+
+  const all=el('section','all'),facts=el('dl','facts');
+  for(const[v,t]of[[num(read.length),read.length===1?'Buch':'Bücher'],[num(sum(read)),'Seiten'],[paged.length?num(Math.round(sum(paged)/paged.length)):'–','Seiten pro Buch'],[rated.length?(rated.reduce((s,b)=>s+b.rating,0)/rated.length).toLocaleString('de-DE',{maximumFractionDigits:1}):'–','Sterne im Schnitt']]){const d=el('div');d.append(el('dt','',t),el('dd','',v));facts.append(d)}
+  all.append(el('h3','','Insgesamt gelesen'),facts);
+  const authors=groupBy(read.filter(b=>b.author),b=>b.author.split(',')[0].trim()).map(([a,bs])=>[a,total(bs)]),byGenre=GENRE_LIST.map(g=>[g,total(read.filter(b=>b.genres?.includes(g)))]),tops=el('div','tops');
+  for(const[name,rows]of[['Autoren',authors],['Genres',byGenre]]){
+    const best=rows.filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'de')).slice(0,5);if(!best.length)continue;
+    const s=el('section'),l=el('ol','best');
+    for(const[a,n]of best){const li=el('li'),d=el('div'),i=el('i');d.append(el('span','',a),el('b','',num(n)));i.style.width=n/best[0][1]*100+'%';li.append(d,i);l.append(li)}
+    s.append(el('h3','',name),l);tops.append(s);
   }
-  if(read.length>dated.length)out.push(el('p','hint',`${count(read.length-dated.length)} ohne Lesedatum ${read.length-dated.length===1?'fehlt':'fehlen'} in den Diagrammen nach Monat und Jahr.`));
-  const authors=groupBy(read.filter(b=>b.author),b=>b.author.split(',')[0].trim()).map(([a,bs])=>[a,total(bs)]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'de')).slice(0,5);
-  if(authors.length)out.push(el('h3','','Meistgelesene Autoren'),bars(authors,'45%'));
-  const byGenre=GENRE_LIST.map(g=>[g,total(read.filter(b=>b.genres?.includes(g)))]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]).slice(0,8);
-  if(byGenre.length){
-    out.push(el('h3','','Meistgelesene Genres'));
-    if(read.some(b=>b.genres?.length>1))out.push(el('p','hint','Ein Buch mit mehreren Genres zählt bei jedem.'));
-    out.push(bars(byGenre,'45%'));
-  }
-  $('statBody').replaceChildren(...out);
+  all.append(tops);
+  const notes=[];
+  if(read.length>paged.length)notes.push(`Bei ${count(read.length-paged.length,'Buch','Büchern')} fehlt die Seitenzahl. Du kannst sie in den Einstellungen suchen lassen.`);
+  if(read.length>dated.length)notes.push(`${count(read.length-dated.length)} ohne Lesedatum ${read.length-dated.length===1?'zählt':'zählen'} nur insgesamt.`);
+  if(notes.length)all.append(el('p','hint',notes.join(' ')));
+  $('statBody').replaceChildren(ys,desk,all);
 }
 $('stats').onclick=()=>{drawStats();$('stat').showModal();$('stat').scrollTop=0};
 $('statClose').onclick=()=>$('stat').close();
