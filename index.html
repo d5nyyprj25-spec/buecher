@@ -59,7 +59,7 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 #status{margin-top:6px}#statusMsg{color:var(--red)}#statusMsg:empty{display:none}
 .note{background:var(--fill);border-radius:14px;padding:16px;margin-top:16px}.note p{margin:4px 0 0;font-size:15px}.note button:not(.main){background:var(--card)}
 #vFetch{display:block;width:100%;margin-top:16px;text-align:center}
-#vNext{display:block;width:100%;margin-top:22px;text-align:center}#vNext:not([hidden])+#vActs{margin-top:10px}
+#vNext{display:block;width:100%;margin-top:22px;text-align:center}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{min-height:44px;padding:8px 16px;border-radius:22px;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chips [aria-pressed=true]{background:var(--green);color:var(--on);font-weight:600}.chips .quiet{padding-inline:10px}
@@ -72,7 +72,7 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 
 #findBox{flex-wrap:wrap}#lentAll{flex:1 0 100%}
 .out{color:var(--green)!important;font-weight:600}
-#vGift{display:block;width:100%;margin-top:22px;font-weight:600}#vGift+#vGiftMsg:empty{display:none}#vGift:not([hidden])~#vActs{margin-top:10px}#vLent{margin:0 0 10px}#vLent:empty{display:none}
+#vGift{display:block;width:100%;margin-top:22px;font-weight:600}#vGift+#vGiftMsg:empty{display:none}#vGoogle{display:block;width:100%;margin-top:22px;font-weight:600}#vGift:not([hidden])~#vGoogle{margin-top:10px}
 #batch{margin-top:8px}#bCam{margin-top:12px;border-radius:16px;overflow:hidden;outline:4px solid transparent;transition:outline-color .5s}#bCam.hit{outline-color:var(--green);transition:none}#bCam video{display:block;max-height:38dvh;object-fit:cover}
 #devBox h4{margin:18px 0 0;font-size:16px}#devBox:has(#devs:empty) h4{display:none}#devs{margin-top:6px!important}#bList,#devs{list-style:none;margin:12px 0 0;padding:0}#devs li:first-child{border-top:0}#bList li,#devs li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--fill)}#bList div,#devs div{flex:1;min-width:0}#bList b,#bList small,#devs b,#devs small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bList small,#devs small{color:var(--mute);font-size:14px}#bList button,#devs button{flex:none;min-height:44px;font-size:15px}
 .goal{background:var(--fill);border-radius:16px;padding:14px 16px;margin-top:20px}#statBody .goal h3{margin:0;padding:0;display:flex;justify-content:space-between;align-items:center;font-size:18px}.goal h3 button{min-height:44px;margin:-8px -16px -8px 0;font-family:-apple-system,system-ui,sans-serif;font-size:15px}.goal p{margin:6px 0 0}
@@ -181,14 +181,20 @@ label{display:block;margin-top:16px;font-size:15px;color:var(--mute)}label>input
 #hits .stand{width:56px;padding-top:84px;margin:0}#hits .stand::before,#hits .stand::after{display:none}
 #hits .label{min-width:0}#hits strong{font-size:17px}#hits small{font-size:15px}
 
-.hero{display:flex;gap:20px;align-items:flex-end}
-#vClose{position:absolute;top:16px;right:16px}@media(pointer:fine){#view{padding-top:28px}#view .hero h2{padding-top:44px}}@media(pointer:coarse){#view .hero{margin-top:12px}}
-#vActs{margin-top:22px}#vActs button{font-weight:600}
-.hero .pic{width:min(38%,170px);flex:none}
-.hero h2{margin-bottom:6px}.hero p{margin:0 0 6px;color:var(--mute)}.hero .stars{font-size:20px}
-#view h3{font-size:18px;margin:26px 0 8px}
+.hero{display:flex;gap:18px;align-items:center}
+#vClose{position:absolute;top:16px;right:16px;z-index:5}
+#vTools{position:sticky;top:6px;z-index:4;display:flex;justify-content:flex-end;gap:8px;height:44px;pointer-events:none}#vTools button{pointer-events:auto}#vTools .round{width:44px;height:44px;min-height:44px;background:var(--fill);color:var(--ink)}
+@media(pointer:fine){#view{padding-top:16px}#vTools{top:0;margin:2px 52px 12px 0}}
+@media(pointer:coarse){#view .grab{height:58px;place-items:start center;padding-top:13px}#vTools{margin:-51px -6px 11px 0}#view:has(#vTools[hidden]) .grab{height:36px}}
+#vDesc.short{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}#vFrame.short{height:190px}#vMore{padding:8px 0;min-height:44px;text-align:left}
+#vRows{margin-top:24px;background:var(--fill);border-radius:14px}#vRows:not(:has(>:not([hidden]))){display:none}#vShelf:not([hidden])+#vLendBox{border-top:1px solid color-mix(in srgb,var(--mute) 28%,transparent)}
+.line{display:flex;align-items:center}.line button{background:none;min-height:56px;padding:9px 16px}.line button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left}.line span{flex:1;min-width:0}.line b,.line small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.line b{font-weight:600}.line small{color:var(--mute);font-size:14px}.line small:empty{display:none}.chev{flex:none;color:var(--mute);transition:transform .2s}[aria-expanded=true]>.chev{transform:rotate(90deg)}#vLend:has(+#vBack:not([hidden]))>.chev{display:none}#vBack{flex:none;color:var(--green);font-weight:600}#vRows .chips{padding:2px 16px 14px;margin:0}#vRows .chips [aria-pressed=false]{background:var(--card)}
+@media(prefers-reduced-motion:reduce){.chev{transition:none}}
+.hero .pic{width:min(34%,150px);flex:none}
+.hero h2{margin-bottom:6px}.hero p{margin:0 0 3px;color:var(--mute);font-size:15px}.hero p:empty{display:none}#vAuthor{font-size:16px}#vStars{margin:2px 0 4px}.hero .stars{font-size:20px}
+#view h3{font-size:18px;margin:22px 0 6px}
 .prose{font:17px/1.6 var(--serif);white-space:pre-line;margin:0;overflow-wrap:anywhere}
-#vNote{background:var(--fill);border-radius:12px;padding:14px 16px;font-family:inherit;font-size:16px;line-height:1.5}
+#vNote{font-family:inherit;font-size:16px;line-height:1.5}
 
 #vFrame{display:block;width:100%;height:340px;border:0;border-radius:12px;background:#fff;color-scheme:light}
 
@@ -210,7 +216,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div><button id="lentAll" hidden></button></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.10</footer>
+<footer id="version">Version 3.11</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -231,13 +237,14 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 
 <dialog id="view" aria-labelledby="vTitle">
 <button id="vClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div id="vTools"><button id="vShare" class="round" aria-label="Buch teilen"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 10.5H5V21h14V10.5h-2"/></svg></button><button id="vEdit" class="round" aria-label="Bearbeiten"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19zM14.5 6l3.5 3.5"/></svg></button></div>
 <div class="hero"><div class="pic" id="vPic"></div><div><h2 id="vTitle"></h2><p id="vAuthor"></p><div id="vStars" class="stars"></div><p id="vDate"></p><p id="vPages"></p><p id="vGenres"></p></div></div>
-<button id="vNext" class="main" hidden></button><button id="vGift" hidden></button><p id="vGiftMsg" class="hint" role="status"></p>
-<div class="row" id="vActs"><button id="vEdit">Bearbeiten</button><button id="vShare">Buch teilen</button></div>
-<div id="vShelf"><h3>In geteilten Regalen</h3><div id="vLists" class="chips"></div></div>
-<div id="vLendBox"><h3>Verliehen</h3><p id="vLent"></p><div class="chips"><button id="vLend"></button><button id="vBack">Zurückbekommen</button></div></div>
-<div id="vNoteBox"><h3>Meine Notiz</h3><p id="vNote" class="prose"></p></div>
+<button id="vNext" class="main" hidden></button><button id="vGift" hidden></button><p id="vGiftMsg" class="hint" role="status"></p><button id="vGoogle" hidden>Bei Google suchen</button>
 <h3>Klappentext</h3><p id="vDesc" class="prose"></p><iframe id="vFrame" title="Klappentext der Deutschen Nationalbibliothek" sandbox="allow-popups" referrerpolicy="no-referrer" hidden></iframe>
+<button id="vMore" class="quiet" aria-expanded="false" hidden></button>
+<div id="vNoteBox"><h3>Meine Notiz</h3><p id="vNote" class="prose"></p></div>
+<div id="vRows"><div id="vShelf"><div class="line"><button id="vShelfRow" aria-expanded="false" aria-controls="vLists"><span><b>Geteilte Regale</b><small id="vIn"></small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="vLists" class="chips" hidden></div></div>
+<div id="vLendBox" class="line"><button id="vLend"><span><b id="vLendT"></b><small id="vLent"></small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button id="vBack">Wieder da</button></div></div>
 <button id="vFetch">Klappentext und Cover suchen</button>
 </dialog>
 
@@ -489,7 +496,7 @@ const day=d=>{const x=new Date(d+'T12:00');return d&&!isNaN(x)?x.toLocaleDateStr
 function drawLent(){
   const on=isLent(cur);$('vLendBox').hidden=!!guest||!!cur.ebook||st(cur)==='wish';
   $('vLent').textContent=on?`An ${cur.lent}${day(cur.lentOn)?' seit '+day(cur.lentOn):''}`:'';
-  $('vLend').textContent=on?'Ändern':'Buch verleihen';$('vBack').hidden=!on;
+  $('vLendT').textContent=on?'Verliehen':'Buch verleihen';$('vBack').hidden=!on;
 }
 async function lend(name,date){
   const id=cur.id;books=books.map(b=>b.id===id?cur={...b,lent:name,lentOn:date,updated:Date.now()}:b);
@@ -546,19 +553,31 @@ function show(b){
   cur=b;$('vPic').replaceChildren(picture(b));
   $('vTitle').textContent=b.title;$('vAuthor').textContent=b.author||'';
   const read=st(b)==='read',next={wish:'Ich lese es jetzt',reading:'Fertig gelesen'}[st(b)];
-  $('vNext').hidden=!!guest||!next;$('vNext').textContent=next||'';$('vEdit').hidden=$('vShelf').hidden=!!guest;if(!guest)drawViewLists();$('vShare').textContent=guest?'Bei Google suchen':'Buch teilen';
+  $('vNext').hidden=!!guest||!next;$('vNext').textContent=next||'';$('vEdit').hidden=$('vShelf').hidden=!!guest;if(!guest)drawViewLists();$('vGoogle').hidden=!guest;$('vTools').hidden=!!guest;
   $('vStars').replaceChildren(...(b.rating&&read?[starLine(b.rating)]:[]));
   const d=read&&b.date&&new Date(b.date+'T12:00');
-  $('vDate').textContent=d&&!isNaN(d)?'Gelesen am '+d.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}):read?'':STATUS[st(b)];
+  $('vDate').textContent=d&&!isNaN(d)?'Gelesen am '+d.toLocaleDateString('de-DE',{day:'numeric',month:'short',year:'numeric'}):read?'':STATUS[st(b)];
   $('vPages').textContent=[b.pages?num(b.pages)+' Seiten':'',b.ebook?'E-Book':''].filter(Boolean).join(', ');$('vGenres').textContent=(b.genres||[]).join(', ');
   drawLent();drawGift();
   $('vNoteBox').hidden=!b.note;$('vNote').textContent=b.note||'';
   const framed=!b.desc&&!!b.blurb;
   $('vDesc').hidden=framed;$('vDesc').textContent=b.desc||'Noch kein Klappentext gespeichert.';
+  const same=$('view').open&&shown===b.id;shown=b.id;if(!same){long=false;$('vLists').hidden=true;$('vShelfRow').setAttribute('aria-expanded',false)}
   $('vFrame').hidden=!framed;if(framed)$('vFrame').src=blurbUrl(b.blurb);else $('vFrame').removeAttribute('src');
   $('vFetch').hidden=!!guest||!!((b.desc||b.blurb)&&b.cover);$('vFetch').disabled=false;$('vFetch').textContent='Klappentext und Cover suchen';
   if(!$('view').open){$('view').showModal();$('view').scrollTop=0}
+  drawText();
 }
+// Lange Klappentexte sind zuerst gekürzt, damit alles Wichtige auf eine Seite passt.
+let shown='',long=false;
+function drawText(){
+  const d=$('vDesc'),f=!$('vFrame').hidden;d.classList.add('short');
+  const cut=f||d.scrollHeight>d.clientHeight+4;
+  d.classList.toggle('short',!long);$('vFrame').classList.toggle('short',!long);
+  $('vMore').hidden=!cut;$('vMore').textContent=long?'Weniger anzeigen':'Ganz lesen';$('vMore').setAttribute('aria-expanded',long);
+}
+$('vMore').onclick=()=>{long=!long;drawText()};
+$('vShelfRow').onclick=()=>{const open=$('vLists').hidden;$('vLists').hidden=!open;$('vShelfRow').setAttribute('aria-expanded',open)};
 $('vClose').onclick=()=>$('view').close();
 $('vNext').onclick=async()=>{
   $('view').close();
@@ -567,7 +586,7 @@ $('vNext').onclick=async()=>{
   tab='reading';render();toast('Viel Spaß beim Lesen');await store();sync();
 };
 function drawViewLists(){
-  const id=cur.id;
+  const id=cur.id;$('vIn').textContent=sharedShelves().filter(l=>inShelf(cur,l.id)).map(l=>l.name).join(', ');
   chips($('vLists'),l=>inShelf(cur,l),async(l,on)=>{
     books=books.map(b=>b.id===id?{...putShelf(b,l,on),updated:Date.now()}:b);
     if(cur.id===id){cur=books.find(b=>b.id===id);drawViewLists()}
@@ -575,7 +594,7 @@ function drawViewLists(){
   });
 }
 // Einzelnes Buch: führt zur Google-Suche und verrät nichts über das eigene Regal.
-$('vShare').onclick=()=>{
+$('vShare').onclick=$('vGoogle').onclick=()=>{
   const a=(cur.author||'').split(',')[0].trim();
   const url='https://www.google.com/search?'+new URLSearchParams({q:[cur.title,a,'Buch'].filter(Boolean).join(' ')});
   if(guest){const l=el('a');l.href=url;l.target='_blank';l.rel='noopener';return l.click()}
