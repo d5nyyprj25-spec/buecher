@@ -40,7 +40,7 @@ button:active,.btn:active{opacity:.75}button:disabled{opacity:.5}
 .quiet{background:none;color:var(--green);font-weight:600}
 .danger{background:none;color:var(--red)}
 .row{display:flex;gap:10px;margin-top:12px}.row>*{flex:1;min-width:0;text-align:center}.row>[type=submit]{flex:0 0 auto}.row>input{text-align:left}
-.stars{color:var(--gold);letter-spacing:.06em}
+.stars{color:var(--gold);letter-spacing:.06em}.half{background:linear-gradient(90deg,var(--gold) 47%,color-mix(in srgb,var(--gold) 30%,transparent) 47%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 header{padding:calc(env(safe-area-inset-top) + 10px) 0 2px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -192,7 +192,7 @@ label{display:block;margin-top:16px;font-size:15px;color:var(--mute)}label>input
 
 #vFrame{display:block;width:100%;height:340px;border:0;border-radius:12px;background:#fff;color-scheme:light}
 
-#rate{display:flex;margin:2px 0 0 -8px}#rate button{background:none;padding:0 8px;font-size:36px;line-height:1;color:var(--gold)}
+#rateRow{display:flex;align-items:center;gap:14px;margin-top:2px}#rate{display:flex;margin-left:-5px;touch-action:pan-y;cursor:pointer;color:var(--gold);border-radius:10px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#rate span{position:relative;padding:7px 5px}#rate svg{display:block;width:38px;height:38px;pointer-events:none}#rate i{position:absolute;left:5px;top:7px;overflow:hidden}#rateVal{color:var(--mute);font-size:15px}
 #covers{display:flex;gap:12px;overflow-x:auto;margin:16px -20px 0;padding:4px 20px 10px;align-items:flex-end}
 #covers>*{flex:none;width:92px;padding:0;min-height:0;background:none;border-radius:4px}
 #covers [aria-pressed=true]{outline:3px solid var(--green);outline-offset:3px}
@@ -210,7 +210,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div><button id="lentAll" hidden></button></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.9.3</footer>
+<footer id="version">Version 3.10</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -247,7 +247,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="eMsg" class="hint" role="status"></p>
 <label id="statusL">Status</label><div id="status" class="seg" role="group" aria-labelledby="statusL"></div><p id="statusMsg" class="hint" role="alert"></p>
 <div id="readBox"><label>Gelesen am<input id="date" type="date"></label>
-<label id="rateL">Bewertung</label><div id="rate" role="group" aria-labelledby="rateL"></div></div>
+<label id="rateL">Bewertung</label><div id="rateRow"><div id="rate" role="slider" tabindex="0" aria-labelledby="rateL" aria-valuemin="0" aria-valuemax="5"></div><span id="rateVal" aria-hidden="true"></span></div></div>
 <label id="genreL">Genre</label><div id="eGenres" class="chips" role="group" aria-labelledby="genreL"></div>
 <label class="switch"><span>E-Book</span><input id="ebook" type="checkbox" role="switch"></label>
 <label>Meine Notiz<textarea id="note" rows="3"></textarea></label>
@@ -428,7 +428,11 @@ function card(b,fn){
   if(giftShown(b))t.append(el('small','out',myGifts().includes(b.id)?'Schenkst du':'Schon vergeben'));
   t.style.maxWidth='100%';c.append(s,t);c.onclick=fn;return c;
 }
-function starLine(n){const e=el('div','stars','★'.repeat(n));e.setAttribute('role','img');e.setAttribute('aria-label',n+' von 5 Sternen');return e}
+const starText=n=>n?n.toLocaleString('de-DE')+(n===1?' Stern':' Sterne'):'Keine Bewertung';
+function starLine(n){
+  const e=el('div','stars','★'.repeat(Math.floor(n)));if(n%1)e.append(el('span','half','★'));
+  e.setAttribute('role','img');e.setAttribute('aria-label',n.toLocaleString('de-DE')+' von 5 Sternen');return e;
+}
 const TABS={...STATUS,shared:'Geteilt'}; // „Geteilt“ ist kein Status, sondern eine zusätzliche Markierung am Buch
 let tab=load('tab','read');if(!TABS[tab])tab='read';
 // Gruppiert Bücher unter einer Überschrift, in der Reihenfolge ihres Auftretens.
@@ -443,7 +447,7 @@ function render(){
   // Beim Suchen zählt das ganze Regal, sonst nur der offene Reiter.
   const list=all.filter(b=>f?(!genre||b.genres?.includes(genre))&&[b.title,b.author,b.note,b.isbn,isLent(b)?'verliehen '+b.lent:''].join(' ').toLowerCase().includes(text):guest||st(b)===tab).sort(sort);
   const order=Object.keys(STATUS),mixed=f||guest;if(mixed)list.sort((a,b)=>order.indexOf(st(a))-order.indexOf(st(b)));
-  const groups=groupBy(list,b=>mixed||tab!=='read'?STATUS[st(b)]:by==='date'?((b.date||'').slice(0,4)||'Ohne Datum'):by==='rating'?(b.rating?'★'.repeat(b.rating):'Ohne Bewertung'):'Gelesen');
+  const groups=groupBy(list,b=>mixed||tab!=='read'?STATUS[st(b)]:by==='date'?((b.date||'').slice(0,4)||'Ohne Datum'):by==='rating'?(b.rating?'★'.repeat(Math.floor(b.rating))+(b.rating%1?'½':''):'Ohne Bewertung'):'Gelesen');
   const section=(name,bs,bar)=>{
     const s=el('section','shelf'),g=el('div','grid'),h=el('h3','',name);
     h.append(el('span','',count(bs.length)));g.append(...bs.map(b=>card(b,()=>show(b))));
@@ -589,8 +593,24 @@ $('vFetch').onclick=async()=>{
 };
 
 /* ---------- Buch bearbeiten ---------- */
+const STAR='<path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/>';
 function drawStars(){
-  $('rate').replaceChildren(...[1,2,3,4,5].map(n=>{const s=el('button','',n<=stars?'★':'☆');s.type='button';s.setAttribute('aria-label',n+(n===1?' Stern':' Sterne'));s.setAttribute('aria-pressed',n===stars);s.onclick=()=>{stars=n===stars?0:n;drawStars();$('rate').children[n-1].focus()};return s}));
+  $('rate').innerHTML=[1,2,3,4,5].map(n=>`<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">${STAR}</svg><i style="width:${Math.max(0,Math.min(1,stars-n+1))*38}px"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">${STAR}</svg></i></span>`).join('');
+  $('rate').setAttribute('aria-valuenow',stars);$('rate').setAttribute('aria-valuetext',starText(stars));$('rateVal').textContent=stars?starText(stars):'';
+}
+// Linke Hälfte eines Sterns zählt halb, die rechte ganz. Ziehen geht auch, noch einmal auf denselben Wert tippen löscht ihn.
+{
+  let from=null,moved=false;const box=$('rate');
+  const at=e=>{const q=box.getBoundingClientRect();return Math.max(0,Math.min(5,Math.ceil((e.clientX-q.left)/q.width*10)/2))};
+  const set=n=>{if(n!==stars){stars=n;drawStars()}};
+  box.onpointerdown=e=>{if(e.button)return;from={n:stars,x:e.clientX};moved=false;box.setPointerCapture(e.pointerId);set(Math.max(.5,at(e)))};
+  box.onpointermove=e=>{if(!from)return;if(Math.abs(e.clientX-from.x)>6)moved=true;if(moved)set(at(e))};
+  box.onpointerup=()=>{if(from&&!moved&&stars===from.n)set(0);from=null};
+  box.onpointercancel=()=>{if(from)set(from.n);from=null}; // die Seite wird gescrollt
+  box.onkeydown=e=>{
+    const n={ArrowRight:stars+.5,ArrowUp:stars+.5,ArrowLeft:stars-.5,ArrowDown:stars-.5,Home:0,End:5}[e.key];
+    if(n===undefined)return;e.preventDefault();set(Math.max(0,Math.min(5,n)));
+  };
 }
 function drawCovers(){
   const draft={title:$('title').value,author:$('author').value};
