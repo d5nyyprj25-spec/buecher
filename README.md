@@ -37,4 +37,4 @@ Sonst von Hand: Cover fotografieren, Rückseite mit „Text scannen“ einlesen
 
 ## Deko im Regal
 
-In der Ansicht „Buchrücken“ stellt `decorate()` höchstens ein Stück pro Brett dazu. Welche Stücke zu sehen sind, bestimmt `season()` nach dem Datum, vom 1. Dezember bis 6. Januar gibt es zusätzlich Girlanden und Schnee. Die Bilder in `deko/` sind selbst modelliert und in dreifacher Größe gespeichert, `DEKO` enthält die Breite im Regal und die Bildhöhe in Pixeln.
+In der Ansicht „Buchrücken“ stellt `decorate()` höchstens ein Stück pro Brett dazu. Verschobene oder getauschte Stücke stehen pro Gerät in `place` (localStorage). Welche Stücke zu sehen sind, bestimmt `season()` nach dem Datum, vom 1. Dezember bis 6. Januar gibt es zusätzlich Girlanden und Schnee. Die Bilder in `deko/` sind selbst modelliert und in dreifacher Größe gespeichert, `DEKO` enthält die Breite im Regal und die Bildhöhe in Pixeln.

@@ -153,7 +153,7 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 @media(prefers-reduced-motion:reduce){.switch input,.switch input::after{transition:none}}
 
 /* Auswahl der Regal-Designs */
-#modes{margin-top:10px}#views{margin-top:14px}#dekos{margin-top:10px}#colors{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 0;margin:8px 0 0}#colors button{background:none;padding:0;min-height:0;display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--mute);padding:6px 0;border-radius:10px}#colors i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}#colors [aria-pressed=true]{color:var(--ink);font-weight:600}#colors [aria-pressed=true] i{outline:3px solid var(--green);outline-offset:3px}
+#modes{margin-top:10px}#views{margin-top:14px}#dekos{margin-top:10px}#dekoTip{font-size:15px;color:var(--mute);margin:10px 0 0}#dekoAuto{display:block;min-height:44px;padding:0;background:none;color:var(--green);font-weight:600}#colors{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 0;margin:8px 0 0}#colors button{background:none;padding:0;min-height:0;display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--mute);padding:6px 0;border-radius:10px}#colors i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}#colors [aria-pressed=true]{color:var(--ink);font-weight:600}#colors [aria-pressed=true] i{outline:3px solid var(--green);outline-offset:3px}
 #hue{-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:44px;height:44px;padding:0;margin:0;background:none;touch-action:pan-y}#hue::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg in oklch longer hue,oklch(.62 .13 0),oklch(.62 .13 360))}#hue::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-8px;border-radius:50%;background:oklch(.62 .13 var(--at));border:4px solid #fff;box-shadow:0 1px 5px #0007}
 #looks{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;margin:4px -20px 0;padding:6px 20px 2px;scrollbar-width:none}#looks::-webkit-scrollbar{display:none}#looks button{flex:0 0 136px;scroll-snap-align:start;padding:0 0 4px;background:none;font-size:15px;border-radius:12px}
 #looks [aria-pressed=true]{font-weight:600}#looks [aria-pressed=true] .mini{outline:3px solid var(--pick);outline-offset:2px}
@@ -200,6 +200,11 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 .spines{--lift:20px}[data-look=nussholz] .spines{--lift:28px}[data-look=studio] .spines{--lift:16px}
 .deko{flex:none;position:relative;z-index:1;pointer-events:none;width:var(--dw);height:var(--dh);margin-bottom:calc(var(--lift) - 10px)}
 .deko img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
+.deko[data-deko]{pointer-events:auto;cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.deko img{pointer-events:none}
+.deko.ghost{position:fixed;z-index:30;margin:0;pointer-events:none;filter:drop-shadow(0 10px 10px #0005)}.deko.ghost::before{display:none}
+.dropline{position:fixed;z-index:29;width:4px;height:190px;border-radius:2px;background:var(--green);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.deko.hop img{animation:hop .45s ease-out}}
+@keyframes hop{0%{transform:translateX(-50%) scale(.86,.8)}45%{transform:translate(-50%,-9px) scale(1.03,1.05)}75%{transform:translateX(-50%) scale(1.03,.96)}100%{transform:translateX(-50%)}}
 .deko.drift{margin-bottom:var(--lift)}.deko.drift img{height:20px;width:88px}
 .deko.hang{margin-bottom:calc(var(--lift) + 52px)}
 .deko.hang::before{content:"";position:absolute;left:50%;top:-60px;height:74px;width:1px;background:var(--mute);opacity:.6}
@@ -410,7 +415,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <dialog id="cfg" aria-labelledby="cfgH">
 <div class="head"><h2 id="cfgH">Einstellungen</h2><button id="cfgClose" class="round" aria-label="Schließen"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button></div>
 <div class="row" id="helpRow"><a class="btn" id="help" href="anleitung/">Anleitung öffnen</a><button id="newsOpen">Was ist neu?</button></div>
-<section><h3 id="looksH">Regal-Design</h3><div id="looks" role="group" aria-labelledby="looksH"></div><div id="views" class="seg" role="group" aria-label="Ansicht der Bücher"></div><div id="dekos" class="seg" role="group" aria-label="Deko im Regal"></div></section>
+<section><h3 id="looksH">Regal-Design</h3><div id="looks" role="group" aria-labelledby="looksH"></div><div id="views" class="seg" role="group" aria-label="Ansicht der Bücher"></div><div id="dekos" class="seg" role="group" aria-label="Deko im Regal"></div><p id="dekoTip">Tippe im Regal auf ein Stück, um es zu tauschen. Halte es gedrückt, um es zu verschieben. <button type="button" id="dekoAuto">Wieder automatisch verteilen</button></p></section>
 <section><h3>Farben</h3><div id="modes" class="seg" role="group" aria-label="Hell oder dunkel"></div>
 <div id="colors" role="group" aria-label="Farbe"></div>
 <label id="hueBox">Eigener Farbton<input id="hue" type="range" min="0" max="359" step="1"></label></section>
@@ -541,8 +546,10 @@ function setLook(k){
 function drawViews(){
   const on=pref('spines')===true;
   redraw($('views'),[['Cover',false],['Buchrücken',true]].map(([name,v])=>option(name,v===on,()=>setView(v))));
-  $('dekos').hidden=!on;redraw($('dekos'),[['Mit Deko',true],['Ohne Deko',false]].map(([name,v])=>option(name,v===(pref('deko')!==false),()=>{save('deko',v);drawViews();render()})));
+  $('dekos').hidden=!on;$('dekoTip').hidden=!on||pref('deko')===false;$('dekoAuto').hidden=!Object.values(pref('place')||{}).some(l=>l.length);
+  redraw($('dekos'),[['Mit Deko',true],['Ohne Deko',false]].map(([name,v])=>option(name,v===(pref('deko')!==false),()=>{save('deko',v);drawViews();render()})));
 }
+$('dekoAuto').onclick=()=>{save('place',{});drawViews();render()};
 const setView=v=>{save('spines',v);drawViews();render()};
 addEventListener('resize',()=>{if($('shelf').querySelector('.spines')&&$('shelf').clientWidth!==dekoWidth)render()});
 $('hue').oninput=()=>{save('own',true);save('tint',+$('hue').value);setLook(root.dataset.look)};
@@ -618,46 +625,104 @@ function spine(b,fn){
 /* ---------- Deko im Regal, passend zur Jahreszeit ---------- */
 // Breite im Regal, dann Höhe des Bilds in Pixeln. Die Bilder sind dreimal so groß und haben am Rand Platz für den Schatten.
 const DEKO={bogenhanf:[96,214],monstera:[186,222],kerze:[80,213],sanduhr:[82,160],tulpen:[128,207],kuerbisse:[182,118],muscheln:[172,96],
-  tanne:[118,227],lebkuchenhaus:[148,109],stern:[116,118],schneekugel:[90,115],geschenke:[136,103],wehe:[62,20]};
+  tanne:[118,227],
+  schneemann:[106,133],wichtel:[83,137],pinguin:[88,123],rentier:[83,133],katze:[110,92],kakao:[82,110],lebkuchenmann:[82,113],lebkuchenhaus:[148,109],stern:[116,118],schneekugel:[90,115],geschenke:[136,103],wehe:[62,20]};
 function season(d=new Date()){
   const m=d.getMonth()+1,t=d.getDate();
-  if(m===12||m===1&&t<7)return{xmas:true,list:['tanne','schneekugel','stern','lebkuchenhaus','geschenke','kerze']};
+  if(m===12||m===1&&t<7)return{xmas:true,list:['tanne','schneemann','lebkuchenhaus','rentier','stern','katze','geschenke','pinguin','schneekugel','wichtel','kakao','lebkuchenmann','kerze']};
   return{list:m<3?['kerze','bogenhanf','sanduhr','monstera']:m<6?['tulpen','sanduhr','bogenhanf','monstera']:m<9?['muscheln','bogenhanf','sanduhr','monstera']:['kuerbisse','kerze','sanduhr','bogenhanf']};
 }
 function dekoItem(name){
   const[w,h]=DEKO[name],e=el('div','deko'+({stern:' hang',wehe:' drift'}[name]||'')),i=el('img');
-  e.style.cssText=`--dw:${w}px;--dh:${h}px`;i.alt='';i.decoding='async';i.src=`deko/${name}.webp`;e.append(i);return e;
+  e.style.cssText=`--dw:${w}px;--dh:${h}px`;i.alt='';i.decoding='async';i.src=`deko/${name}.webp`;i.draggable=false;e.append(i);
+  if(name!=='wehe'){e.dataset.deko=name;grabbable(e)}
+  return e;
 }
-// Rechnet nach, welche Bücher auf welches Brett passen, und stellt höchstens ein Stück pro Brett dazu:
-// auf dem letzten Brett ans freie Ende, sonst auf jedes zweite Brett zwischen die Bücher.
+// Automatisch steht höchstens ein Stück pro Brett: auf dem letzten ans freie Ende, sonst auf jedem zweiten zwischen den Büchern.
+// Sobald jemand etwas verschiebt oder tauscht, merkt sich place die Plätze dieses Reiters: [Regal, Buch, davor?, Stück].
 let dekoWidth=0;
+const places=()=>pref('place')?.[tab]||[];
+const setPlaces=l=>{save('place',{...pref('place'),[tab]:l});drawViews();render()};
 function decorate(){
   dekoWidth=$('shelf').clientWidth;
-  const{list,xmas}=season();let turn=0,board=0;
+  const{list,xmas}=season(),mine=places();let turn=0,board=0;
   const next=room=>{for(let i=0;i<list.length;i++){const n=list[(turn+i)%list.length];if(DEKO[n][0]+1<=room){turn+=i+1;return n}}return null};
+  const now=n=>list.includes(n)?n:list[hash(n)%list.length]; // nach einem Wechsel der Jahreszeit
+  const width=e=>(e.classList.contains('spine')?parseFloat(e.style.getPropertyValue('--w')):parseFloat(e.style.getPropertyValue('--dw')))+1;
   for(const g of $('shelf').querySelectorAll('.spines')){
-    const c=getComputedStyle(g),pad=parseFloat(c.paddingLeft),room=g.clientWidth-pad-parseFloat(c.paddingRight)-1,books=[...g.children],wide=books.map(b=>parseFloat(b.style.getPropertyValue('--w'))+1);
+    const c=getComputedStyle(g),room=g.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-1,books=[...g.children];
     if(room<200)continue;
-    for(let i=0;i<books.length;board++){
-      const fill=max=>{let n=i,sum=0;while(n<books.length&&sum+wide[n]<=max+1){sum+=wide[n];n++}return[n,sum]};
-      let[end,sum]=fill(room),name=null,after;
-      if(end===books.length){name=next(room-sum)||(xmas&&room-sum>DEKO.wehe[0]?'wehe':null);after=books[end-1]}
-      else if(board%2===0){
-        name=next(150);
-        if(name){[end]=fill(room-DEKO[name][0]-1);after=books[i+Math.ceil((end-i)*.55)-1]}
+    const fill=(l,i,max)=>{let n=i,sum=0;while(n<l.length&&sum+width(l[n])<=max+1)sum+=width(l[n++]);return[n,sum]};
+    const rows=[];
+    if(mine.length){
+      const at=(b,before)=>mine.filter(m=>m[0]===g.dataset.k&&m[1]===b.dataset.id&&m[2]===before).map(m=>dekoItem(now(m[3])));
+      let all=books.flatMap(b=>[...at(b,1),b,...at(b,0)]);
+      const split=()=>{rows.length=0;for(let i=0;i<all.length;){const[n]=fill(all,i,room);rows.push(all.slice(i,n));i=n}};
+      split();
+      // Ein Brett gehört zu den Büchern. Stünde nur Deko darauf, rutscht ein Buch dazu.
+      for(let k=0,bare;k<30&&(bare=rows.findIndex(r=>!r.some(e=>e.dataset.id)))>=0;k++){
+        const next=rows[bare+1]?.find(e=>e.dataset.id),e=next?rows[bare].at(-1):books.at(-1);
+        all=all.filter(x=>x!==e);next?all.splice(all.indexOf(next)+1,0,e):all.push(e);split();
       }
-      let last=books[end-1];
-      if(name){const d=dekoItem(name);after.after(d);if(after===last)last=d}
-      if(xmas){
-        last.after(el('i','girlande'));
-        for(const b of books.slice(i,end))if(hash(b.getAttribute('aria-label'))%5<3){const i=el('i','haube');i.style.setProperty('--p',-8-hash(b.getAttribute('aria-label'))%43+'px');b.firstChild.append(i)}
-      }
-      i=end;
+    }else for(let i=0;i<books.length;board++){
+      let[end,sum]=fill(books,i,room),name,at;
+      if(end===books.length){name=next(room-sum);at=end}
+      else if(board%2===0&&(name=next(150))){[end]=fill(books,i,room-DEKO[name][0]-1);at=i+Math.ceil((end-i)*.55)}
+      rows.push(name?[...books.slice(i,at),dekoItem(name),...books.slice(at,end)]:books.slice(i,end));i=end;
     }
+    if(xmas)for(const row of rows){
+      for(const b of row)if(b.dataset.id&&hash(b.dataset.id)%5<3){const i=el('i','haube');i.style.setProperty('--p',-8-hash(b.dataset.id)%43+'px');b.firstChild.append(i)}
+      if(row===rows.at(-1)&&!row.some(e=>e.dataset.deko)&&room-fill(row,0,room)[1]>DEKO.wehe[0])row.push(dekoItem('wehe'));
+      row.push(el('i','girlande'));
+    }
+    g.replaceChildren(...rows.flat());
   }
   if(xmas)for(const e of $('shelf').querySelectorAll('.girlande')){ // über die ganze Breite, auch wenn das Brett nicht voll ist
     const x=e.getBoundingClientRect().left;e.style.cssText=`--gx:${-x}px;--gw:${document.documentElement.clientWidth}px`;
   }
+}
+// Alle sichtbaren Stücke mit ihrem Platz. Neben einem Stück ohne Buch davor zählt das nächste Buch.
+const placed=()=>[...$('shelf').querySelectorAll('[data-deko]')].map(e=>{
+  let b=e.previousElementSibling,before=0;while(b&&!b.dataset.id)b=b.previousElementSibling;
+  const top=x=>x.firstChild.getBoundingClientRect().bottom,row=e.parentNode;
+  let n=e.nextElementSibling;while(n&&!n.dataset.id)n=n.nextElementSibling;
+  if(n&&(!b||Math.abs(top(n)-e.getBoundingClientRect().bottom)<Math.abs(top(b)-e.getBoundingClientRect().bottom)-20)){b=n;before=1}
+  return{e,place:[row.dataset.k,b.dataset.id,before,e.dataset.deko]};
+});
+function swapDeko(e){
+  const all=placed(),me=all.find(x=>x.e===e),{list}=season(),used=all.map(x=>x.place[3]),i=list.indexOf(me.place[3]);
+  const rest=[...list.slice(i+1),...list.slice(0,i)];me.place[3]=rest.find(n=>!used.includes(n))||rest[0];
+  const k=all.indexOf(me);setPlaces(all.map(x=>x.place));$('shelf').querySelectorAll('[data-deko]')[k]?.classList.add('hop');
+}
+// Antippen tauscht, gedrückt halten und ziehen verschiebt. Wischen scrollt weiter wie gewohnt.
+function grabbable(e){
+  let from=null,timer,ghost,line,goal,last,raf;
+  const aim=()=>{
+    const books=[...$('shelf').querySelectorAll('.spine')].map(b=>({b,r:b.firstChild.getBoundingClientRect()}));
+    const far=({r})=>Math.max(r.top-last.y,last.y-r.bottom,0),near=Math.min(...books.map(far));
+    const row=books.filter(x=>far(x)<=near+30),{b,r}=row.sort((p,q)=>Math.abs(p.r.left+p.r.width/2-last.x)-Math.abs(q.r.left+q.r.width/2-last.x))[0],before=last.x<r.left+r.width/2?1:0;
+    goal=[b.parentNode.dataset.k,b.dataset.id,before];line.style.cssText=`left:${(before?r.left:r.right)-2}px;top:${r.bottom-190}px`;
+  };
+  const step=()=>{
+    const v=last.y<110?-9:last.y>innerHeight-90?9:0;if(v)scrollBy(0,v);
+    ghost.style.transform=`translate(${last.x-from.x}px,${last.y-from.y}px) scale(1.06)`;aim();raf=requestAnimationFrame(step);
+  };
+  const lift=()=>{
+    const r=e.getBoundingClientRect();ghost=e.cloneNode(true);ghost.classList.add('ghost');ghost.style.left=r.left+'px';ghost.style.top=r.top+'px';
+    line=el('i','dropline');document.body.append(ghost,line);e.style.opacity=.25;step();
+  };
+  const end=ok=>{
+    clearTimeout(timer);if(!from)return;const tap=ok&&!ghost;from=null;
+    if(ghost){
+      cancelAnimationFrame(raf);ghost.remove();line.remove();ghost=null;e.style.opacity='';
+      if(ok){const all=placed(),me=all.find(x=>x.e===e);if(me){const rest=all.filter(x=>x!==me).map(x=>x.place);setPlaces([...rest,[...goal,me.place[3]]])}}
+    }else if(tap)swapDeko(e);
+  };
+  e.onpointerdown=v=>{if(v.button||!v.isPrimary)return;from=last={x:v.clientX,y:v.clientY};e.setPointerCapture(v.pointerId);timer=setTimeout(lift,v.pointerType==='mouse'?150:320)};
+  e.onpointermove=v=>{if(!from)return;last={x:v.clientX,y:v.clientY};if(!ghost&&Math.hypot(last.x-from.x,last.y-from.y)>9){clearTimeout(timer);from=null}};
+  e.onpointerup=()=>end(true);e.onpointercancel=()=>end(false);
+  e.addEventListener('touchmove',v=>{if(ghost)v.preventDefault()},{passive:false});
+  e.oncontextmenu=v=>v.preventDefault();
 }
 const starText=n=>n?n.toLocaleString('de-DE')+(n===1?' Stern':' Sterne'):'Keine Bewertung';
 function starLine(n){
@@ -684,7 +749,7 @@ function render(){
   const narrow=pref('spines')===true&&!guest&&text!=='verliehen';
   const section=(name,bs,l)=>{
     const s=el('section','shelf'),g=el('div',narrow?'grid spines':'grid'),h=el('h3',!f&&!guest&&tab!=='shared'&&(tab!=='read'||name==='Gelesen')?'vh':'',name);
-    g.append(...bs.map(b=>(narrow?spine:card)(b,()=>show(b))));
+    g.dataset.k=l?.id||'';g.append(...bs.map(b=>{const e=(narrow?spine:card)(b,()=>show(b));e.dataset.id=b.id;return e}));
     if(l){
       const top=el('div','shareTop'),t=el('div');t.append(h,el('small',l.token?'on':'',count(bs.length)+(l.token?', wird geteilt':', nicht geteilt')));
       top.append(t,shareTools(l));s.append(top);
@@ -1738,10 +1803,10 @@ $('fill').onclick=async()=>{
 let taps=0,tapTimer;
 // Neuigkeiten, neueste zuerst. Der erste Eintrag bestimmt auch die Versionsnummer der App. Vier Einträge reichen.
 const NEWS=[
-  {v:'3.23',neu:['Frohe Weihnachten im Regal: Zwischen den Buchrücken stehen jetzt Tannenbaum, Lebkuchenhaus, Schneekugel und mehr, dazu Girlanden und etwas Schnee. Nach dem 6. Januar wechselt die Deko mit der Jahreszeit.','Zu sehen ist sie, wenn du in den Einstellungen unter „Regal-Design“ die Buchrücken wählst. Dort kannst du sie auch abschalten.']},
+  {v:'3.24',neu:['Neue Mitbewohner im Regal: Schneemann, Wichtel, Pinguin, Rentier, schlafende Katze, Kakaobecher und Lebkuchenmann.','Deko selbst aufstellen: gedrückt halten und verschieben, oder antippen und tauschen.']},
+  {v:'3.23',neu:['Frohe Weihnachten im Regal: Zwischen den Buchrücken steht jetzt Deko, die mit der Jahreszeit wechselt.','Zu sehen ist sie, wenn du in den Einstellungen unter „Regal-Design“ die Buchrücken wählst. Dort kannst du sie auch abschalten.']},
   {v:'3.22',fix:['Auf neueren iPhones sollte der obere Rand der App jetzt scharf bleiben und nicht mehr verschwimmen.']},
   {v:'3.21',neu:['Nach jeder neuen Version zeigt dir dieses Fenster kurz, was sich geändert hat. Nachlesen kannst du es in den Einstellungen unter „Was ist neu?“.']},
-  {v:'3.20',neu:['Dein Regal kann jetzt Buchrücken statt Cover zeigen, dicke Bücher sind dabei dicker. Umschalten kannst du in den Einstellungen unter „Regal-Design“.']},
 ];
 $('version').textContent='Version '+NEWS[0].v;
 function showNews(list){
@@ -1758,7 +1823,7 @@ function checkNews(){
   showNews(NEWS.slice(0,i<0?2:i));
 }
 $('news').addEventListener('close',()=>save('seen',NEWS[0].v));
-$('newsOk').onclick=$('newsClose').onclick=()=>$('news').close();
+$('newsOk').onclick=$('newsClose').onclick=()=>{save('seen',NEWS[0].v);$('news').close()}; // sofort merken, „close“ käme bei schnellem Beenden zu spät
 $('newsOpen').onclick=()=>showNews(NEWS);
 $('version').onclick=()=>{
   clearTimeout(tapTimer);tapTimer=setTimeout(()=>taps=0,2000);
