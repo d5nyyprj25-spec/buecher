@@ -65,7 +65,7 @@ header{padding:calc(env(safe-area-inset-top) + 10px) 0 2px}
 header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;margin-right:-11px}
 #tools{position:sticky;top:0;z-index:2;margin:0 -20px;padding:calc(env(safe-area-inset-top) + 6px) 20px 8px;background:var(--bg)}
 .bar1,#findBox{display:flex;gap:10px}#findBox{margin-top:16px}#finder{background:none;width:44px;min-height:44px;margin-right:-11px}#finder[aria-expanded=true]{color:var(--green)}
-#flip svg{display:block}#filter{flex:1;min-width:0}#sort{flex:0 0 auto;max-width:44%}
+#filter{flex:1;min-width:0}#sort{flex:0 0 auto;max-width:44%}
 
 #tabs{flex:1;min-width:0}#tabs button{min-height:40px}
 .acts{display:flex;gap:10px}
@@ -276,15 +276,13 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M12 15V3M8 7l4-4 4 4M7 10.5H5V21h14V10.5h-2"/></symbol>
-<symbol id="i-spines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 4h4v16H4zM8 7h4v13H8zM14.5 7.2l3.6-1 3.6 13-3.6 1z"/></symbol>
-<symbol id="i-covers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"><path d="M4 4h6.5v7H4zM13.5 4H20v7h-6.5zM4 14h6.5v6.5H4zM13.5 14H20v6.5h-6.5z"/></symbol>
 <symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.6"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
 </svg>
 <header><div class="top"><h1 id="head">Bücherregal</h1><div class="acts"><button id="stats" class="round" aria-label="Lesestatistik"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg></button><button id="settings" class="round" aria-label="Einstellungen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button></div></div>
 <p id="count"></p></header>
-<div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><button id="flip" class="round"></button><div id="genres" role="group" aria-label="Nach Genre filtern"></div></div></div>
+<div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.20</footer>
+<footer id="version">Version 3.20.1</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -512,14 +510,12 @@ function setLook(k){
   }));
   $('hueBox').hidden=!own;const at=typeof tint==='number'?tint:255;$('hue').value=at;$('hue').style.setProperty('--at',at);
 }
-// Ansicht: Cover oder Buchrücken, umschaltbar hinter der Lupe und in den Einstellungen
+// Ansicht: Cover oder Buchrücken, umschaltbar in den Einstellungen
 function drawViews(){
-  const on=pref('spines')===true,b=$('flip');
-  b.setAttribute('aria-label',on?'Cover zeigen':'Buchrücken zeigen');b.innerHTML=`<svg width="22" height="22" aria-hidden="true"><use href="#i-${on?'covers':'spines'}"/></svg>`;
+  const on=pref('spines')===true;
   redraw($('views'),[['Cover',false],['Buchrücken',true]].map(([name,v])=>option(name,v===on,()=>setView(v))));
 }
 const setView=v=>{save('spines',v);drawViews();render()};
-$('flip').onclick=()=>setView(pref('spines')!==true);
 $('hue').oninput=()=>{save('own',true);save('tint',+$('hue').value);setLook(root.dataset.look)};
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>setLook(root.dataset.look));
 
@@ -1546,7 +1542,7 @@ $('sClose').onclick=()=>$('shelfDlg').close();
 // Zeigt ein fremdes Regal. Das eigene wird dabei weder gelesen noch verändert.
 async function visit(token){
   guest=token;books=[];document.title=$('head').textContent='Geteiltes Regal';
-  $('settings').hidden=$('fab').hidden=$('flip').hidden=true;$('sort').value='title';$('sort').options[0].hidden=true;
+  $('settings').hidden=$('fab').hidden=true;$('sort').value='title';$('sort').options[0].hidden=true;
   const home=el('a','btn','Mein eigenes Regal öffnen');home.href=location.pathname;home.id='home';$('version').before(home);
   $('shelf').replaceChildren(el('p','empty','Regal wird geladen …'));
   try{
