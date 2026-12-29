@@ -1,7 +1,7 @@
 // Lässt die App ohne Internet starten. Eigene Dateien kommen immer zuerst frisch aus dem Netz,
 // damit neue Versionen sofort ankommen. Der Speicher springt nur ein, wenn das Netz fehlt oder hängt.
-const APP = 'app-4';
-const LIB = 'lib';       // Barcode-Bibliothek, Adressen enthalten die Version
+const APP = 'app-5';
+const LIB = 'scanner-1'; // Barcode-Bibliothek, Dateinamen enthalten die Version
 const COVERS = 'covers'; // füllt die Seite selbst, siehe keepCover in index.html
 
 self.addEventListener('install', e => {
@@ -9,7 +9,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith('app-') && k !== APP).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k.startsWith('app-') && k !== APP || k === 'lib').map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -30,14 +30,13 @@ async function library(request) {
   const cache = await caches.open(LIB), old = await cache.match(request);
   if (old) return old;
   const r = await fetch(request);
-  if (r.ok || r.type === 'opaque') cache.put(request, r.clone());
+  if (r.ok) cache.put(request, r.clone());
   return r;
 }
 
 self.addEventListener('fetch', e => {
   const { request } = e, url = new URL(request.url);
   if (request.method !== 'GET') return;
-  if (url.origin === location.origin) return e.respondWith(fresh(request));
-  if (/(^|\.)jsdelivr\.net$/.test(url.hostname)) return e.respondWith(library(request));
+  if (url.origin === location.origin) return e.respondWith(url.pathname.includes('/scanner/') ? library(request) : fresh(request));
   if (request.destination === 'image') e.respondWith(caches.open(COVERS).then(c => c.match(request.url)).then(r => r || fetch(request)));
 });

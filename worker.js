@@ -10,6 +10,7 @@ const ORIGIN = 'https://d5nyyprj25-spec.github.io';
 const MAX_BODY = 1_900_000; // D1 erlaubt höchstens 2 MB pro Wert
 const MAX_BOOKS = 5000;     // pro Regal
 const MAX_LISTS = 30;       // geteilte Regale pro Nutzer
+const MAX_SHELF = 60_000_000; // Zeichen pro Regal, das reicht für über 1000 eigene Cover-Fotos
 const PAGE = 40;
 
 const CORS = {
@@ -18,23 +19,27 @@ const CORS = {
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Max-Age': '86400',
 };
-const json = (text, status = 200) => new Response(text, { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
+const json = (text, status = 200) => new Response(text, { status, headers: { ...CORS, 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 const fail = (status, error) => json(JSON.stringify({ error }), status);
 
 let ready;
 const setup = db => ready ??= db.batch([
   db.prepare('CREATE TABLE IF NOT EXISTS books (shelf TEXT, id TEXT, updated INTEGER, rev INTEGER, data TEXT, PRIMARY KEY (shelf, id))'),
   db.prepare('CREATE INDEX IF NOT EXISTS books_rev ON books (shelf, rev)'),
-  db.prepare('CREATE TABLE IF NOT EXISTS shares (shelf TEXT PRIMARY KEY, token TEXT UNIQUE)'),
   db.prepare('CREATE TABLE IF NOT EXISTS lists (shelf TEXT, id TEXT, name TEXT, token TEXT UNIQUE, PRIMARY KEY (shelf, id))'),
-  // Bis Version 3.2 gab es genau ein geteiltes Regal pro Nutzer. Sein Link gilt weiter.
-  db.prepare("INSERT OR IGNORE INTO lists (shelf, id, name, token) SELECT shelf, 'main', 'Geteiltes Regal', token FROM shares"),
-  db.prepare('DELETE FROM shares'),
   db.prepare('CREATE TABLE IF NOT EXISTS gifts (shelf TEXT, id TEXT, PRIMARY KEY (shelf, id))'),
   db.prepare('CREATE TABLE IF NOT EXISTS devices (shelf TEXT, id TEXT, name TEXT, seen INTEGER, removed INTEGER DEFAULT 0, PRIMARY KEY (shelf, id))'),
   // Gelöschte Regale: Andere verbundene Geräte sollen sie nicht versehentlich neu anlegen.
   db.prepare('CREATE TABLE IF NOT EXISTS gone (shelf TEXT PRIMARY KEY)'),
 ]).catch(e => { ready = null; throw e; });
+
+// Kleine Anfragen (alles außer /sync). Unlesbares oder viel zu Großes gilt als leer.
+async function small(request) {
+  if (Number(request.headers.get('Content-Length')) > 10_000) return {};
+  const text = await request.text();
+  if (text.length > 10_000) return {};
+  try { return JSON.parse(text) ?? {}; } catch { return {}; }
+}
 
 // Liefert das Regal zum Sync-Code oder null.
 async function shelfOf(request) {
@@ -61,7 +66,7 @@ async function checkIn(db, shelf, { id, name }) {
   return true;
 }
 async function devices(request, db, shelf) {
-  const { action, id, name } = await request.json().catch(() => ({})) ?? {};
+  const { action, id, name } = await small(request);
   if (action === 'rename' && isDevice(id) && label(name)) {
     await db.prepare('UPDATE devices SET name = ? WHERE shelf = ? AND id = ?').bind(label(name), shelf, id).run();
   } else if (action === 'remove' && isDevice(id)) {
@@ -83,8 +88,8 @@ async function sync(request, db, shelf) {
 
   if (device && !await checkIn(db, shelf, device)) return fail(403, 'Gerät wurde entfernt');
   if (books.length) {
-    const { n } = await db.prepare('SELECT count(*) AS n FROM books WHERE shelf = ?').bind(shelf).first();
-    if (n + books.length > MAX_BOOKS * 2) return fail(413, 'Regal ist voll');
+    const { n, size } = await db.prepare('SELECT count(*) AS n, coalesce(sum(length(data)), 0) AS size FROM books WHERE shelf = ?').bind(shelf).first();
+    if (n + books.length > MAX_BOOKS * 2 || size + text.length > MAX_SHELF) return fail(413, 'Regal ist voll');
     // Ein einziger Befehl, damit sich zwei Geräte nicht in die Quere kommen. Der neuere Stand gewinnt.
     await db.prepare(`
       INSERT INTO books (shelf, id, updated, rev, data)
@@ -100,7 +105,7 @@ async function sync(request, db, shelf) {
 
 // Geteilte Regale haben eine eigene Kennung (id). Fest vergeben sind „main“ (das erste geteilte Regal) und „wish“ (die Wunschliste).
 async function share(request, db, shelf) {
-  const { action, id = 'main', name } = await request.json().catch(() => ({})) ?? {};
+  const { action, id = 'main', name } = await small(request);
   if (typeof id !== 'string' || !/^[\w-]{1,40}$/.test(id)) return fail(400, 'Ungültige Daten');
   const title = typeof name === 'string' ? name.trim().slice(0, 60) : '';
   if (action === 'on') {
@@ -118,8 +123,7 @@ async function share(request, db, shelf) {
     await db.prepare('DELETE FROM lists WHERE shelf = ? AND id = ?').bind(shelf, id).run();
   } else if (action !== 'get') return fail(400, 'Ungültige Daten');
   const { results } = await db.prepare('SELECT id, name, token FROM lists WHERE shelf = ? ORDER BY rowid').bind(shelf).all();
-  // token auf oberster Ebene: für Geräte, auf denen noch Version 3.2 geöffnet ist
-  return json(JSON.stringify({ lists: results, token: results.find(l => l.id === 'main')?.token ?? null }));
+  return json(JSON.stringify({ lists: results }));
 }
 
 const inList = (b, id) => !b.deleted && (
@@ -141,7 +145,7 @@ async function shared(token, since, db) {
 
 // Reservierungen stehen nur in der Antwort von /shared, nie in /sync oder /share. So bleibt das Geschenk eine Überraschung.
 async function gift(token, request, db) {
-  const { id, on } = await request.json().catch(() => ({})) ?? {};
+  const { id, on } = await small(request);
   if (typeof id !== 'string' || id.length > 100 || typeof on !== 'boolean') return fail(400, 'Ungültige Daten');
   const row = await db.prepare('SELECT shelf, id FROM lists WHERE token = ?').bind(token).first();
   if (!row) return fail(404, 'Link nicht aktiv');
@@ -169,7 +173,8 @@ const remove = async (db, shelf) => {
 
 async function blurb(idn) {
   const r = await fetch(`https://services.dnb.de/plus/idn/${idn}/blurb/`, { cf: { cacheTtl: 86400, cacheEverything: true } });
-  return new Response(r.body, { status: r.status, headers: { ...CORS, 'Content-Type': 'text/html; charset=utf-8' } });
+  // Als reiner Text, damit unter dieser Adresse nie eine fremde Seite ausgeführt wird. Die App liest den Text selbst aus.
+  return new Response(r.body, { status: r.status, headers: { ...CORS, 'Content-Type': 'text/plain; charset=utf-8', 'X-Content-Type-Options': 'nosniff' } });
 }
 
 export default {
@@ -177,6 +182,9 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     const { pathname, searchParams } = new URL(request.url);
     try {
+      // Bremse gegen Massenanfragen, pro Internetanschluss. Greift nur, wenn die Bindung LIMIT eingerichtet ist.
+      const limit = await env.LIMIT?.limit({ key: request.headers.get('CF-Connecting-IP') || '' });
+      if (limit && !limit.success) return fail(429, 'Zu viele Anfragen');
       const action = { '/sync': sync, '/share': share, '/devices': devices, '/delete': (_, db, shelf) => remove(db, shelf) }[pathname];
       if (request.method === 'POST' && action) {
         const shelf = await shelfOf(request);

@@ -259,16 +259,22 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 </style>
 </head>
 <body>
+<svg hidden>
+<symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M12 15V3M8 7l4-4 4 4M7 10.5H5V21h14V10.5h-2"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.6"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
+</svg>
 <header><div class="top"><h1 id="head">Bücherregal</h1><div class="acts"><button id="stats" class="round" aria-label="Lesestatistik"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg></button><button id="settings" class="round" aria-label="Einstellungen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button></div></div>
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.17.1</footer>
+<footer id="version">Version 3.18</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
 <dialog id="add" aria-labelledby="addH">
-<div class="head"><h2 id="addH">Buch hinzufügen</h2><button id="addClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="head"><h2 id="addH">Buch hinzufügen</h2><button id="addClose" class="round" aria-label="Schließen"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button></div>
 <button class="main" id="scan" style="width:100%">Barcode scannen</button>
 <form class="row" id="search"><input id="q" placeholder="Titel, Autor oder ISBN" aria-label="Titel, Autor oder ISBN" enterkeyhint="search"><button type="submit">Suchen</button></form>
 <div id="reader"></div>
@@ -288,16 +294,16 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 </dialog>
 
 <dialog id="view" aria-labelledby="vTitle">
-<button id="vClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<div id="vTools"><button id="vShare" class="round" aria-label="Buch teilen"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 10.5H5V21h14V10.5h-2"/></svg></button><button id="vEdit" class="round" aria-label="Bearbeiten"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19zM14.5 6l3.5 3.5"/></svg></button></div>
+<button id="vClose" class="round" aria-label="Schließen"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button>
+<div id="vTools"><button id="vShare" class="round" aria-label="Buch teilen"><svg width="21" height="21" aria-hidden="true"><use href="#i-share"/></svg></button><button id="vEdit" class="round" aria-label="Bearbeiten"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19zM14.5 6l3.5 3.5"/></svg></button></div>
 <div class="hero"><div class="pic" id="vPic"></div><div><h2 id="vTitle"></h2><p id="vAuthor"></p><div id="vStars" class="stars"></div><p id="vDate"></p><p id="vPages"></p><p id="vGenres"></p></div></div>
 <button id="vNext" class="main" hidden></button><button id="vGift" hidden></button><p id="vGiftMsg" class="hint" role="status"></p><button id="vGoogle" hidden>Bei Google suchen</button>
 <h3>Klappentext</h3><p id="vDesc" class="prose"></p><iframe id="vFrame" title="Klappentext der Deutschen Nationalbibliothek" sandbox="allow-popups" referrerpolicy="no-referrer" hidden></iframe>
 <button id="vMore" class="quiet" aria-expanded="false" hidden></button>
 <div id="vNoteBox"><h3>Meine Notiz</h3><p id="vNote" class="prose"></p></div>
-<div id="vRows"><div id="vShelf"><div class="line"><button id="vShelfRow" aria-expanded="false" aria-controls="vLists"><span><b>Geteilte Regale</b><small id="vIn"></small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="vLists" class="chips" hidden></div></div>
-<div id="vLendBox" class="line"><button id="vLend"><span><b id="vLendT"></b><small id="vLent"></small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button id="vBack">Wieder da</button></div>
-<div id="vAuthBox" class="line"><button id="vAuthRow"><span><b id="vAuthT"></b></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<div id="vRows"><div id="vShelf"><div class="line"><button id="vShelfRow" aria-expanded="false" aria-controls="vLists"><span><b>Geteilte Regale</b><small id="vIn"></small></span><svg class="chev" width="18" height="18" aria-hidden="true"><use href="#i-next"/></svg></button></div><div id="vLists" class="chips" hidden></div></div>
+<div id="vLendBox" class="line"><button id="vLend"><span><b id="vLendT"></b><small id="vLent"></small></span><svg class="chev" width="18" height="18" aria-hidden="true"><use href="#i-next"/></svg></button><button id="vBack">Wieder da</button></div>
+<div id="vAuthBox" class="line"><button id="vAuthRow"><span><b id="vAuthT"></b></span><svg class="chev" width="18" height="18" aria-hidden="true"><use href="#i-next"/></svg></button></div></div>
 </dialog>
 
 <dialog id="edit" aria-labelledby="eHead">
@@ -325,17 +331,17 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 </dialog>
 
 <dialog id="stat" aria-labelledby="statH">
-<div class="head"><h2 id="statH">Lesestatistik</h2><button id="statClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="head"><h2 id="statH">Lesestatistik</h2><button id="statClose" class="round" aria-label="Schließen"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button></div>
 <div id="statBody"></div>
 </dialog>
 
 <dialog id="auDlg" aria-labelledby="auH">
-<div class="head"><h2 id="auH"></h2><button id="auClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="head"><h2 id="auH"></h2><button id="auClose" class="round" aria-label="Schließen"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button></div>
 <p class="hint" id="auMsg" role="status"></p>
 <div id="auList"></div>
 </dialog>
 <dialog id="lendDlg" aria-labelledby="lHead">
-<div class="head"><h2 id="lHead">Buch verleihen</h2><button id="lClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="head"><h2 id="lHead">Buch verleihen</h2><button id="lClose" class="round" aria-label="Schließen"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button></div>
 <form id="lForm"><label>An wen?<input id="lName" maxlength="60" enterkeyhint="done" autocomplete="off" list="lNames"></label><datalist id="lNames"></datalist>
 <label>Seit<input id="lDate" type="date"></label>
 <p class="hint">Das siehst nur du. In geteilten Regalen erscheint es nicht.</p>
@@ -344,7 +350,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 </dialog>
 
 <dialog id="needDlg" aria-labelledby="nHead">
-<div class="head"><h2 id="nHead">Teilen einschalten</h2><button id="nClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="head"><h2 id="nHead">Teilen einschalten</h2><button id="nClose" class="round" aria-label="Schließen"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button></div>
 <p style="margin:0">Damit andere deine Bücher über einen Link sehen können, wird dein Regal online gespeichert. Sichtbar ist nur, was du teilst.</p>
 <p class="hint">Alle deine Bücher und Notizen liegen dann bei Cloudflare in der EU. Wer diese App betreibt, könnte sie dort lesen.</p>
 <p class="hint" id="nMsg" role="status"></p>
@@ -353,7 +359,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 </dialog>
 
 <dialog id="shelfDlg" aria-labelledby="sHead">
-<div class="head"><h2 id="sHead"></h2><button id="sClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="head"><h2 id="sHead"></h2><button id="sClose" class="round" aria-label="Schließen"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button></div>
 <form id="sForm"><label>Name<input id="sName" maxlength="60" enterkeyhint="done" autocomplete="off"></label>
 <p class="hint" id="sInfo"></p>
 <p class="hint" id="sMsg" role="status"></p>
@@ -362,7 +368,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 </dialog>
 
 <dialog id="cfg" aria-labelledby="cfgH">
-<div class="head"><h2 id="cfgH">Einstellungen</h2><button id="cfgClose" class="round" aria-label="Schließen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="head"><h2 id="cfgH">Einstellungen</h2><button id="cfgClose" class="round" aria-label="Schließen"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button></div>
 <a class="btn" id="help" href="anleitung/">Anleitung öffnen</a>
 <section><h3 id="looksH">Regal-Design</h3><div id="looks" role="group" aria-labelledby="looksH"></div></section>
 <section><h3>Farben</h3><div id="modes" class="seg" role="group" aria-label="Hell oder dunkel"></div>
@@ -401,7 +407,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <div class="row"><button class="main" id="cfgSave">Speichern</button></div></section>
 </dialog>
 
-<script defer src="https://cdn.jsdelivr.net/npm/barcode-detector@3.0.8/dist/iife/ponyfill.min.js"></script>
+<script defer src="scanner/barcode-3.0.8.js"></script>
 <script>
 // Google-Books-API-Schlüssel zwischen die Anführungszeichen setzen:
 const GKEY='AIzaSyBhjOcg-t-cF0JYHYQ6Kl32fpsTHNFl3JM';
@@ -418,6 +424,18 @@ const st=b=>STATUS[b.status]?b.status:'read'; // Bücher aus Version 1 und 2 hab
 const count=(n,one='Buch',many='Bücher')=>n+' '+(n===1?one:many);
 const num=n=>n.toLocaleString('de-DE');
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const today=()=>new Date().toLocaleDateString('sv');
+const uid=()=>crypto.randomUUID();
+const within=ms=>AbortSignal.timeout?.(ms);
+// Knopf, der an oder aus sein kann.
+function option(name,on,fn){const b=el('button','',name);b.type='button';b.setAttribute('aria-pressed',on);b.onclick=fn;return b}
+// Baut eine Auswahl neu auf. Scrollstand und Fokus bleiben beim angetippten Knopf.
+function redraw(box,list){
+  const had=box.contains(document.activeElement),x=box.scrollLeft;box.replaceChildren(...list);box.scrollLeft=x;
+  if(had)box.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+}
+const statusPicker=(box,now,fn)=>redraw(box,Object.entries(STATUS).map(([k,name])=>option(name,k===now,()=>fn(k))));
 
 /* ---------- Speicher: IndexedDB, weil eigene Cover-Fotos nicht in localStorage passen ---------- */
 // Vereinigt zwei Listen; bei gleichem Buch gewinnt der neuere Stand (auch bei Löschungen).
@@ -432,8 +450,10 @@ function idb(mode,fn){
     o.onupgradeneeded=()=>o.result.createObjectStore('kv');
     o.onerror=()=>no(o.error);
     o.onsuccess=()=>{
-      const t=o.result.transaction('kv',mode),r=fn(t.objectStore('kv'));
-      t.oncomplete=()=>{o.result.close();ok(r.result)};t.onerror=t.onabort=()=>{o.result.close();no(t.error)};
+      try{
+        const t=o.result.transaction('kv',mode),r=fn(t.objectStore('kv'));
+        t.oncomplete=()=>{o.result.close();ok(r.result)};t.onerror=t.onabort=()=>{o.result.close();no(t.error)};
+      }catch(e){o.result.close();no(e)}
     };
   });
 }
@@ -442,11 +462,16 @@ function idb(mode,fn){
 let guest=''; // Kennung eines geteilten Regals, das gerade nur angesehen wird
 let link={code:'',since:0,seen:{}};
 const server=()=>(cfg.server||SERVER).replace(/\/+$/,'');
-const saveCfg=()=>localStorage.setItem('cfg',JSON.stringify(cfg));
+// Jede Änderung an einem Buch läuft hier durch, damit der neue Stand beim Abgleich gewinnt.
+const change=(id,fn)=>{books=books.map(b=>b.id===id?{...b,...fn(b),updated:Date.now()}:b);return books.find(b=>b.id===id)};
+const bury=id=>{books=books.map(b=>b.id===id?{id,deleted:true,updated:Date.now()}:b)};
+// Angaben aus der Suche, die nicht ins Regal gehören
+const slim=({gid,work,lang,audio,cats,...b})=>b;
+const saveCfg=()=>save('cfg',cfg);
 async function store(){
   if(guest)return;
   try{await idb('readwrite',s=>{s.put(link,'link');return s.put(books,'books')})}
-  catch{try{localStorage.setItem('books',JSON.stringify(books))}catch{toast('Speichern fehlgeschlagen. Bitte sichere die Bücher als Datei.')}}
+  catch{try{save('books',books)}catch{toast('Speichern fehlgeschlagen. Bitte sichere die Bücher als Datei.')}}
 }
 
 /* ---------- Regal-Design (gilt nur für dieses Gerät) ---------- */
@@ -454,24 +479,21 @@ const LOOKS={klassisch:'Klassisch',nussholz:'Nussholz',studio:'Studio',leselampe
 const root=document.documentElement;
 const MODES={auto:'Automatisch',light:'Hell',dark:'Dunkel'};
 const COLORS=[['Standard',null],['Rot',25],['Orange',55],['Grün',150],['Petrol',200],['Blau',255],['Violett',300],['Beere',350],['Grau','grau'],['Eigene','own']];
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 function setLook(k){
   const look=LOOKS[k]?k:'klassisch',tint=pref('tint'),mode=MODES[pref('mode')]?pref('mode'):'auto';paint(root,look);
   const bg=getComputedStyle(document.body).backgroundColor;for(const m of document.querySelectorAll('meta[name=theme-color]'))m.content=bg;
   $('looks').style.setProperty('--pick',getComputedStyle(root).getPropertyValue('--green'));
-  // Baut eine Auswahl neu auf und lässt den Fokus auf dem angetippten Knopf.
-  const pick=(box,list)=>{const had=box.contains(document.activeElement);const x=box.scrollLeft;box.replaceChildren(...list);box.scrollLeft=x;if(had)box.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
-  const option=(on,set,...inner)=>{const t=el('button');t.type='button';t.append(...inner);t.setAttribute('aria-pressed',on);t.onclick=()=>{set();setLook(root.dataset.look)};return t};
-  pick($('looks'),Object.entries(LOOKS).map(([v,name])=>{
+  const pick=(on,set,...inner)=>{const t=option(null,on,()=>{set();setLook(root.dataset.look)});t.append(...inner);return t};
+  redraw($('looks'),Object.entries(LOOKS).map(([v,name])=>{
     const m=el('span','mini');paint(m,v);
     for(const[c,h]of[[0,46],[1,54],[4,42],[6,50]]){const i=el('i');i.style.cssText=`background:${CLOTH[c]};height:${h}px`;m.append(i)}
-    return option(v===look,()=>{save('look',v);root.dataset.look=v},m,name);
+    return pick(v===look,()=>{save('look',v);root.dataset.look=v},m,name);
   }));
-  pick($('modes'),Object.entries(MODES).map(([v,name])=>option(v===mode,()=>save('mode',v),name)));
+  redraw($('modes'),Object.entries(MODES).map(([v,name])=>pick(v===mode,()=>save('mode',v),name)));
   const own=typeof tint==='number'&&(pref('own')===true||!COLORS.some(c=>c[1]===tint));
-  pick($('colors'),COLORS.map(([name,v])=>{
+  redraw($('colors'),COLORS.map(([name,v])=>{
     const i=el('i');if(v==='own')i.style.background='conic-gradient(oklch(.6 .13 0),oklch(.6 .13 60),oklch(.6 .13 120),oklch(.6 .13 180),oklch(.6 .13 240),oklch(.6 .13 300),oklch(.6 .13 360))';else if(v===null){paint(i,look,null);i.style.background='var(--green)'}else i.style.background=v==='grau'?'oklch(.6 0 0)':`oklch(.6 .13 ${v})`;
-    return option(v==='own'?own:!own&&v===tint,()=>{save('own',v==='own');if(v!=='own')save('tint',v);else if(typeof tint!=='number')save('tint',+$('hue').value)},i,name);
+    return pick(v==='own'?own:!own&&v===tint,()=>{save('own',v==='own');if(v!=='own')save('tint',v);else if(typeof tint!=='number')save('tint',+$('hue').value)},i,name);
   }));
   $('hueBox').hidden=!own;const at=typeof tint==='number'?tint:255;$('hue').value=at;$('hue').style.setProperty('--at',at);
 }
@@ -488,7 +510,7 @@ function cloth(b){
 // Google nennt in der Suche nur Miniaturen (128 Pixel breit). Mit „fife“ kommt dasselbe Bild größer.
 const sharp=u=>/^https:\/\/books\.google\.[a-z.]+\/books\//.test(u)&&!u.includes('fife=')?u+'&fife=w480':u;
 function picture(b,small){
-  if(!b.cover)return cloth(b);
+  if(!/^(https:|data:image\/)/.test(b.cover||''))return cloth(b);
   const img=el('img','cover');img.alt='';img.decoding='async';
   const src=small?b.cover:sharp(b.cover);
   img.onerror=()=>{if(img.src!==b.cover&&src!==b.cover)img.src=b.cover;else img.replaceWith(cloth(b))};
@@ -531,6 +553,7 @@ function starLine(n){
 }
 const TABS={...STATUS,shared:'Geteilt'}; // „Geteilt“ ist kein Status, sondern eine zusätzliche Markierung am Buch
 let tab=load('tab','read');if(!TABS[tab])tab='read';
+const setTab=k=>{tab=k;save('tab',k)};
 // Gruppiert Bücher unter einer Überschrift, in der Reihenfolge ihres Auftretens.
 function groupBy(list,key){const m=new Map();for(const b of list){const k=key(b);m.has(k)?m.get(k).push(b):m.set(k,[b])}return[...m]}
 let genre=''; // Filter hinter der Lupe
@@ -563,32 +586,40 @@ function render(){
   $('count').textContent=guest&&all.length?count(all.length)+', nur zum Ansehen':'';
   $('tools').hidden=!all.length;$('stats').hidden=!!guest||!all.some(b=>st(b)==='read');
   $('tabs').hidden=!!guest;
-  const has=GENRE_LIST.filter(g=>all.some(b=>b.genres?.includes(g))),at=$('genres').scrollLeft;out=all.filter(isLent).length;$('genres').hidden=!has.length&&!out;
-  const lentOnly=$('filter').value==='verliehen',lent=el('button','',`Verliehen (${out})`);lent.id='lentAll';lent.setAttribute('aria-pressed',lentOnly);
-  lent.onclick=()=>{genre='';$('filter').value=lentOnly?'':'verliehen';render()};
-  $('genres').replaceChildren(...(out?[lent]:[]),...has.map(g=>{const c=el('button','',g);c.setAttribute('aria-pressed',g===genre);c.onclick=()=>{genre=genre===g?'':g;render()};return c}));$('genres').scrollLeft=at;
+  drawFilters(all);
   if(guest&&!f&&all.some(b=>st(b)==='wish'))$('shelf').prepend(giftBar());
-  $('tabs').replaceChildren(...Object.keys(TABS).map(k=>{
-    const t=el('button','',TABS[k]);t.setAttribute('aria-pressed',!f&&k===tab);
-    t.onclick=()=>{tab=k;localStorage.setItem('tab',JSON.stringify(k));$('filter').value=genre='';render();scrollTo(0,0);if(k==='shared'||k==='wish')askShare()};return t;
-  }));
-  document.body.classList.remove('fresh');
-  if(sharing?all.length&&!shelves.length:!list.length){
-    const e=el('div','empty'),t=f?['Nichts gefunden','Kein Buch passt zu dieser Suche.']:
-      guest?['Hier steht noch nichts','In dieses Regal wurde noch kein Buch gestellt.']:
-      !all.length?['Dein Regal ist noch leer','Scanne den Barcode auf der Rückseite eines Buches. Cover und Klappentext kommen meist von selbst dazu.']:
-      tab==='shared'?['Noch nichts geteilt','Lege ein Regal für bestimmte Bücher an und schick anderen den Link. Der Rest deiner Bücher bleibt privat.']:
-      tab==='wish'?['Noch keine Wünsche','Füge Bücher hinzu, die du lesen möchtest.']:
-      tab==='reading'?['Gerade kein Buch offen','Füge das Buch hinzu, das du gerade liest.']:['Noch nichts gelesen','Fertige Bücher landen hier.'];
-    e.append(el('h2','',t[0]),el('p','',t[1]));
-    if(sharing){const n=el('button','main','Geteiltes Regal anlegen');n.onclick=()=>shelfDialog();e.append(n)}
-    if(!all.length&&!guest){
-      const art=el('div','bare'),go=el('button','main','Erstes Buch hinzufügen'),help=el('a','btn quiet','Anleitung ansehen');
-      art.setAttribute('aria-hidden','true');art.append(el('i'),el('i'),el('i'));go.onclick=()=>$('fab').click();help.href='anleitung/';
-      e.classList.add('first');e.prepend(art);e.append(go,help);
-    }
-    if(!all.length&&!guest)document.body.classList.add('fresh');$('shelf').append(e);
+  redraw($('tabs'),Object.keys(TABS).map(k=>option(TABS[k],!f&&k===tab,()=>{
+    setTab(k);$('filter').value=genre='';render();scrollTo(0,0);if(k==='shared'||k==='wish')askShare();
+  })));
+  const fresh=!all.length&&!guest;document.body.classList.toggle('fresh',fresh);
+  if(fresh||(sharing?!shelves.length:!list.length))$('shelf').append(emptyNote(f,sharing,fresh));
+}
+// Genres und „Verliehen“ hinter der Lupe
+function drawFilters(all){
+  const has=GENRE_LIST.filter(g=>all.some(b=>b.genres?.includes(g))),out=all.filter(isLent).length,lentOnly=$('filter').value==='verliehen';
+  const list=has.map(g=>option(g,g===genre,()=>{genre=genre===g?'':g;render()}));
+  if(out){
+    const lent=option(`Verliehen (${out})`,lentOnly,()=>{genre='';$('filter').value=lentOnly?'':'verliehen';render()});
+    lent.id='lentAll';list.unshift(lent);
   }
+  $('genres').hidden=!list.length;redraw($('genres'),list);
+}
+function emptyNote(searching,sharing,fresh){
+  const[title,text]=searching?['Nichts gefunden','Kein Buch passt zu dieser Suche.']:
+    guest?['Hier steht noch nichts','In dieses Regal wurde noch kein Buch gestellt.']:
+    fresh?['Dein Regal ist noch leer','Scanne den Barcode auf der Rückseite eines Buches. Cover und Klappentext kommen meist von selbst dazu.']:
+    {shared:['Noch nichts geteilt','Lege ein Regal für bestimmte Bücher an und schick anderen den Link. Der Rest deiner Bücher bleibt privat.'],
+     wish:['Noch keine Wünsche','Füge Bücher hinzu, die du lesen möchtest.'],
+     reading:['Gerade kein Buch offen','Füge das Buch hinzu, das du gerade liest.'],
+     read:['Noch nichts gelesen','Fertige Bücher landen hier.']}[tab];
+  const e=el('div','empty');e.append(el('h2','',title),el('p','',text));
+  if(sharing&&!fresh){const n=el('button','main','Geteiltes Regal anlegen');n.onclick=()=>shelfDialog();e.append(n)}
+  if(fresh){
+    const art=el('div','bare'),go=el('button','main','Erstes Buch hinzufügen'),help=el('a','btn quiet','Anleitung ansehen');
+    art.setAttribute('aria-hidden','true');art.append(el('i'),el('i'),el('i'));go.onclick=()=>$('fab').click();help.href='anleitung/';
+    e.classList.add('first');e.prepend(art);e.append(go,help);
+  }
+  return e;
 }
 
 /* ---------- Verleihen ---------- */
@@ -600,11 +631,11 @@ function drawLent(){
   $('vLendT').textContent=on?'Verliehen':'Buch verleihen';$('vBack').hidden=!on;
 }
 async function lend(name,date){
-  const id=cur.id;books=books.map(b=>b.id===id?cur={...b,lent:name,lentOn:date,updated:Date.now()}:b);
+  cur=change(cur.id,()=>({lent:name,lentOn:date}))||cur;
   drawLent();render();toast(name?'Gespeichert':'Wieder da');await store();sync();
 }
 $('vLend').onclick=()=>{
-  $('lName').value=cur.lent||'';$('lDate').value=cur.lent&&cur.lentOn||new Date().toLocaleDateString('sv');$('lMsg').textContent='';
+  $('lName').value=cur.lent||'';$('lDate').value=cur.lent&&cur.lentOn||today();$('lMsg').textContent='';
   $('lNames').replaceChildren(...[...new Set(alive().map(b=>b.lent).filter(Boolean))].map(n=>{const o=el('option');o.value=n;return o}));
   $('lendDlg').showModal();$('lName').focus();
 };
@@ -621,7 +652,7 @@ const ownLink=()=>(cfg.lists||[]).some(l=>l.token===guest);
 const myGifts=()=>load('gifts',[]);
 const looking=()=>load('looking',[]).includes(guest);
 const giftShown=b=>!!guest&&!ownLink()&&looking()&&!!b.gift&&st(b)==='wish';
-function look(){if(!looking())localStorage.setItem('looking',JSON.stringify([...load('looking',[]),guest]))}
+function look(){if(!looking())save('looking',[...load('looking',[]),guest])}
 function giftBar(){
   const bar=el('div','shareBar'),own=ownLink();
   bar.append(el('p','',own?'So sehen andere dein Regal. Ob jemand ein Geschenk reserviert hat, verrät dir die App nicht.':
@@ -640,9 +671,9 @@ $('vGift').onclick=async()=>{
   if(!on&&!mine&&!confirm('Jemand hat dieses Buch reserviert, vielleicht jemand anderes. Trotzdem aufheben?'))return;
   $('vGift').disabled=true;let text='';
   try{
-    const r=await fetch(server()+'/gift/'+guest,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.id,on}),signal:AbortSignal.timeout?.(15000)});
+    const r=await fetch(server()+'/gift/'+guest,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.id,on}),signal:within(15000)});
     if(!r.ok&&r.status!==409)throw r.status;
-    b.gift=on;if(r.ok)localStorage.setItem('gifts',JSON.stringify(myGifts().filter(x=>x!==b.id).concat(on?b.id:[])));
+    b.gift=on;if(r.ok)save('gifts',myGifts().filter(x=>x!==b.id).concat(on?b.id:[]));
     look();if(r.status===409&&!mine)text='Dieses Buch hat schon jemand anderes reserviert.';
   }catch(e){text=e===404?'Dieses Buch steht nicht mehr auf der Wunschliste.':OFFLINE}
   render();if(cur===b)drawGift(text);
@@ -682,14 +713,14 @@ $('vClose').onclick=()=>$('view').close();
 $('vNext').onclick=async()=>{
   $('view').close();
   if(st(cur)==='reading'){open(cur);return setStatus('read')}
-  const id=cur.id;books=books.map(b=>b.id===id?{...b,status:'reading',date:'',updated:Date.now()}:b);
+  change(cur.id,()=>({status:'reading',date:''}));
   tab='reading';render();toast('Viel Spaß beim Lesen');await store();sync();
 };
 function drawViewLists(){
   const id=cur.id;$('vIn').textContent=sharedShelves().filter(l=>inShelf(cur,l.id)).map(l=>l.name).join(', ');
   chips($('vLists'),l=>inShelf(cur,l),async(l,on)=>{
-    books=books.map(b=>b.id===id?{...putShelf(b,l,on),updated:Date.now()}:b);
-    if(cur.id===id){cur=books.find(b=>b.id===id);drawViewLists()}
+    const b=change(id,b=>putShelf(b,l,on));
+    if(b&&cur.id===id){cur=b;drawViewLists()}
     render();await store();sync();
   });
 }
@@ -752,18 +783,15 @@ function drawPicks(){chips($('eLists'),l=>inShelf(picks,l),(l,on)=>{picks=putShe
 let genrePick=null; // null: noch nichts ausgewählt, ein Vorschlag darf es füllen
 function drawGenres(){
   $('eGenres').replaceChildren(...GENRE_LIST.map(g=>{
-    const on=!!genrePick?.includes(g),c=el('button','',g);c.type='button';c.setAttribute('aria-pressed',on);
-    c.onclick=()=>{genrePick=on?genrePick.filter(x=>x!==g):[...genrePick||[],g];drawGenres();$('eGenres').children[GENRE_LIST.indexOf(g)].focus({preventScroll:true})};return c;
+    const on=!!genrePick?.includes(g);
+    return option(g,on,()=>{genrePick=on?genrePick.filter(x=>x!==g):[...genrePick||[],g];drawGenres();$('eGenres').children[GENRE_LIST.indexOf(g)].focus({preventScroll:true})});
   }));
 }
 function setStatus(k){
   // Wer ein Buch auf „Gelesen“ stellt, hat es meist heute beendet.
-  if(k==='read'&&status!=='read'&&!$('date').value)$('date').value=new Date().toLocaleDateString('sv');
+  if(k==='read'&&status!=='read'&&!$('date').value)$('date').value=today();
   status=k;$('readBox').hidden=k!=='read';if(k)$('statusMsg').textContent='';
-  $('status').replaceChildren(...Object.entries(STATUS).map(([v,name])=>{
-    const t=el('button','',name);t.type='button';t.setAttribute('aria-pressed',v===k);
-    t.onclick=()=>{setStatus(v);$('status').querySelector('[aria-pressed=true]').focus()};return t;
-  }));
+  statusPicker($('status'),k,setStatus);
 }
 function open(b){
   cur=b;const known=books.some(x=>x.id===b.id);
@@ -801,28 +829,28 @@ $('again').onclick=()=>{$('edit').scrollTop=0;lookup(true)};
 $('save').onclick=async()=>{
   if(!$('title').value.trim()){$('meta').open=true;return $('title').focus()}
   if(!status){$('statusMsg').textContent='Wähle zuerst einen Status.';return $('statusL').scrollIntoView({block:'center'})}
-  const{gid,work,lang,audio,cats,...b}={...cur,...picks,status,rating:stars,cover:picked,updated:Date.now()};
+  const b=slim({...cur,...picks,status,rating:stars,cover:picked,updated:Date.now()});
   b.added??=books.find(x=>x.id===b.id)?.updated??Date.now();
   for(const k of['title','author','isbn','note','desc','date'])b[k]=$(k).value.trim();
   b.pages=parseInt($('pages').value)||0;
   if(genrePick)b.genres=genrePick;b.ebook=$('ebook').checked;
   if(status!=='read')b.date='';
-  tab=status;localStorage.setItem('tab',JSON.stringify(tab));finder(false);
+  setTab(status);finder(false);
   books=books.filter(x=>x.id!==b.id).concat(b);
   $('edit').close();$('add').close();render();toast('Gespeichert');await store();sync();
 };
 $('del').onclick=async()=>{
   if($('del').textContent==='Löschen')return $('del').textContent='Wirklich löschen?';
-  books=books.map(x=>x.id===cur.id?{id:x.id,deleted:true,updated:Date.now()}:x);
+  bury(cur.id);
   $('edit').close();render();await store();sync();
 };
 $('close').onclick=()=>$('edit').close();
-const uid=()=>crypto.randomUUID();
 const blank=o=>({id:uid(),title:'',author:'',isbn:'',note:'',desc:'',cover:'',...o});
 $('manual').onclick=()=>{const q=$('q').value.trim();open(blank(/^[\d\s-]{9,}[\dXx]$/.test(q)?{isbn:q.replace(/[\s-]/g,'')}:{title:q}))};
 
 /* ---------- Buchdatenbanken ---------- */
-async function json(url){const r=await fetch(url,{signal:AbortSignal.timeout?.(10000)});if(!r.ok)throw Error(r.status);return r.json()}
+async function get(url,ms=10000){const r=await fetch(url,{signal:within(ms)});if(!r.ok)throw Error(r.status);return r}
+const json=async url=>(await get(url)).json();
 const gbooks=(path,params={})=>json('https://www.googleapis.com/books/v1/volumes'+path+'?'+new URLSearchParams({country:'DE',...params,...((cfg.gkey||GKEY)&&{key:cfg.gkey||GKEY})}));
 const plain=h=>new DOMParser().parseFromString((h||'').replace(/<br\s*\/?>|<\/?p(\s[^>]*)?\/?>/gi,'\n'),'text/html').body.textContent.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
 const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ß/g,'ss').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -865,17 +893,23 @@ function sameWork(a,b){
    Der Katalog ist aus dem Browser lesbar, die Seite mit dem Text nur einbettbar (kein CORS).
    Deshalb merken wir uns ihre Nummer (blurb) und zeigen sie an; mit Worker wird der Text gespeichert. */
 const blurbUrl=idn=>`https://services.dnb.de/plus/idn/${encodeURIComponent(idn)}/blurb/`;
+// Fragt den Katalog ab und liefert die Einträge, dazu die Zahl aller Treffer.
+async function catalog(query,max,ms){
+  const r=await get('https://services.dnb.de/sru/dnb?'+new URLSearchParams({version:'1.1',operation:'searchRetrieve',maximumRecords:max,recordSchema:'MARC21-xml',query}),ms);
+  const doc=new DOMParser().parseFromString(await r.text(),'text/xml'),all=t=>[...doc.getElementsByTagNameNS('*',t)];
+  return{records:all('record').filter(x=>[...x.children].some(c=>c.localName==='datafield')),total:+(all('numberOfRecords')[0]?.textContent||0)};
+}
+const tidy=t=>t.normalize('NFC').replace(/[\x80-\x9f]/g,'').trim();
+const sheets=t=>+(t.match(/(\d+)\s*(?:S\.|Seiten)/)?.[1]||0);
+const blurbId=links=>links.map(u=>u.match(/\/idn\/(\w+)\/blurb/)?.[1]).find(Boolean)||'';
 async function dnb(isbn){
-  const r=await fetch('https://services.dnb.de/sru/dnb?'+new URLSearchParams({version:'1.1',operation:'searchRetrieve',maximumRecords:5,recordSchema:'MARC21-xml',query:'isbn='+isbn}),{signal:AbortSignal.timeout?.(12000)});
-  if(!r.ok)throw Error(r.status);
-  const doc=new DOMParser().parseFromString(await r.text(),'text/xml');
-  const list=[...doc.getElementsByTagNameNS('*','record')].filter(x=>[...x.children].some(c=>c.localName==='datafield')).map(rec=>{
-    const get=(tag,code)=>[...rec.children].filter(f=>f.getAttribute('tag')===tag).flatMap(f=>[...f.children].filter(c=>c.getAttribute('code')===code).map(c=>c.textContent.normalize('NFC').replace(/[\x80-\x9f]/g,'').trim()));
-    const a=(get('100','a')[0]||get('700','a')[0]||'').split(', ');
+  const list=(await catalog('isbn='+isbn,5,12000)).records.map(rec=>{
+    const all=(tag,code)=>[...rec.children].filter(f=>f.getAttribute('tag')===tag).flatMap(f=>[...f.children].filter(c=>c.getAttribute('code')===code).map(c=>tidy(c.textContent)));
+    const a=(all('100','a')[0]||all('700','a')[0]||'').split(', ');
     // Aus den freien Schlagwörtern (653) zählen nur Warengruppen, BISAC-Codes und eindeutige Krimi-Begriffe.
-    const cats=[...get('655','a'),...get('653','a').filter(c=>/^\((VLB-WN|BISAC)/.test(c)||/krimi|thriller/i.test(c)),...get('082','a').concat(get('084','a').filter(c=>/^[BK]$/.test(c))).filter(c=>/^(\d{2,3}(\.\d+)?|[BK])$/.test(c)).map(c=>'ddc '+c)];
-    return blank({isbn,cats,pages:+(get('300','a').join(' ').match(/(\d+)\s*(?:S\.|Seiten)/)?.[1]||0),title:[get('245','a')[0],get('245','p')[0]].filter(Boolean).join('. '),author:a.reverse().join(' '),
-      blurb:get('856','u').map(u=>u.match(/\/idn\/(\w+)\/blurb/)?.[1]).find(Boolean)||'',audio:/gesprochen/i.test(get('336','a').join())});
+    const cats=[...all('655','a'),...all('653','a').filter(c=>/^\((VLB-WN|BISAC)/.test(c)||/krimi|thriller/i.test(c)),...all('082','a').concat(all('084','a').filter(c=>/^[BK]$/.test(c))).filter(c=>/^(\d{2,3}(\.\d+)?|[BK])$/.test(c)).map(c=>'ddc '+c)];
+    return blank({isbn,cats,pages:sheets(all('300','a').join(' ')),title:[all('245','a')[0],all('245','p')[0]].filter(Boolean).join('. '),author:a.reverse().join(' '),
+      blurb:blurbId(all('856','u')),audio:/gesprochen/i.test(all('336','a').join())});
   }).filter(b=>b.title);
   const best=list.sort((x,y)=>x.audio-y.audio||!!y.blurb-!!x.blurb)[0]||null;
   if(best){best.pages||=list.find(b=>b.pages)?.pages||0;best.cats=list.flatMap(b=>b.cats)}
@@ -883,7 +917,7 @@ async function dnb(isbn){
 }
 async function blurbText(idn){
   if(!server()||!idn)return'';
-  const r=await fetch(server()+'/blurb/'+idn,{signal:AbortSignal.timeout?.(10000)});
+  const r=await fetch(server()+'/blurb/'+idn,{signal:within(10000)});
   return r.ok?plain(await r.text()).replace(/\s*Quelle\/Source:[\s\S]*$/,''):'';
 }
 // Quadratische Bilder gehören fast immer zu Hörbüchern.
@@ -930,9 +964,12 @@ async function enrich(b,more){
 async function complete(b){
   const r=await enrich(b),now=books.find(x=>x.id===b.id);
   if(!now||now.deleted)return false;
-  const add={},swap=r.disc&&now.cover&&await square(now.cover);if(!now.desc&&r.desc)add.desc=r.desc;if(!now.blurb&&r.blurb)add.blurb=r.blurb;if(!now.pages&&r.pages)add.pages=r.pages;if((!now.cover||swap)&&r.covers[0])add.cover=r.covers[0];if(!now.genres&&r.genres?.length)add.genres=r.genres;
+  const add={},swap=r.disc&&now.cover&&await square(now.cover);
+  for(const k of['desc','blurb','pages'])if(!now[k]&&r[k])add[k]=r[k];
+  if((!now.cover||swap)&&r.covers[0])add.cover=r.covers[0];
+  if(!now.genres&&r.genres.length)add.genres=r.genres;
   if(!Object.keys(add).length)return false;
-  books=books.map(x=>x.id===b.id?{...x,...add,updated:Date.now()}:x);return true;
+  change(b.id,()=>add);return true;
 }
 
 let search=0;
@@ -954,7 +991,6 @@ async function find(text){
 $('search').onsubmit=e=>{e.preventDefault();$('q').blur();stop();if($('q').value.trim())find($('q').value.trim())};
 
 /* ---------- Barcode ---------- */
-let stream,run=0;
 // Sagt, warum die Kamera nicht startet. Ist sie gesperrt, fragt das iPhone nicht noch einmal nach.
 function camWhy(e){
   if(!navigator.mediaDevices?.getUserMedia)return'Dieser Browser gibt die Kamera nicht frei. Öffne die App in Safari oder über den Homebildschirm.';
@@ -968,31 +1004,43 @@ function camWhy(e){
   if(n==='NotFoundError'||n==='OverconstrainedError')return'Es wurde keine passende Kamera gefunden.';
   return'Der Scanner konnte nicht starten. Prüfe die Internetverbindung und versuch es noch einmal.'+(n?` (${n})`:'');
 }
-const reader=()=>new BarcodeDetectionAPI.BarcodeDetector({formats:['ean_13']});
-const isbnFrom=r=>r.map(x=>x.rawValue).find(v=>/^97[89]\d{10}$/.test(v));
-function stop(){run++;stream?.getTracks().forEach(t=>t.stop());stream=null;$('reader').replaceChildren();$('scanTools').hidden=true;$('stop').hidden=false}
+const SCANNER={overrides:{locateFile:()=>new URL('scanner/zxing-2.2.4.wasm',location.href).href}};
+function reader(format='ean_13'){BarcodeDetectionAPI.prepareZXingModule(SCANNER);return new BarcodeDetectionAPI.BarcodeDetector({formats:[format]})}
+const isbnFrom=codes=>codes.find(v=>/^97[89]\d{10}$/.test(v));
+/* Zeigt die Kamera in box und meldet erkannte Codes an hit, bis stop() kommt.
+   start() liefert den Fehler, falls die Kamera nicht läuft. Ein neuer Start oder stop() beendet den alten Lauf. */
+function camera(box){
+  let stream=null,run=0;
+  const stop=()=>{run++;stream?.getTracks().forEach(t=>t.stop());stream=null;box.replaceChildren()};
+  return{stop,on:()=>!!stream,async start(format,ready,hit){
+    stop();const mine=run;
+    try{
+      const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}});
+      if(mine!==run)return void s.getTracks().forEach(t=>t.stop());
+      stream=s;const v=el('video');v.muted=true;v.playsInline=true;v.srcObject=s;v.style.width='100%';
+      box.replaceChildren(v);await v.play();
+      const det=reader(format);if(mine===run)ready();
+      while(mine===run){
+        const codes=(await det.detect(v)).map(x=>x.rawValue);
+        if(mine===run)hit(codes);
+        await new Promise(r=>setTimeout(r,150));
+      }
+    }catch(e){if(mine===run){stop();return e}}
+  }};
+}
+const cam=camera($('reader')),bCam=camera($('bCam')),qrCam=camera($('qrCam'));
+function stop(){cam.stop();$('scanTools').hidden=true;$('stop').hidden=false}
 $('scan').onclick=async()=>{
-  stop();const mine=run;$('scanTools').hidden=false;msg('Kamera startet …');
-  try{
-    const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}});
-    if(mine!==run)return s.getTracks().forEach(t=>t.stop());
-    stream=s;
-    const v=document.createElement('video');v.muted=true;v.playsInline=true;v.srcObject=s;v.style.width='100%';
-    $('reader').replaceChildren(v);await v.play();
-    const det=reader();msg('Halte den Barcode ins Bild. Er wird automatisch erkannt.');
-    while(mine===run){
-      const code=isbnFrom(await det.detect(v));
-      if(code&&mine===run){stop();return find(code)}
-      await new Promise(r=>setTimeout(r,150));
-    }
-  }catch(e){if(mine===run){stop();msg(camWhy(e)+' Bis dahin kannst du den Barcode fotografieren oder die Zahl darunter ins Suchfeld tippen.');$('scanTools').hidden=false;$('stop').hidden=true}}
+  stop();$('scanTools').hidden=false;msg('Kamera startet …');
+  const e=await cam.start('ean_13',()=>msg('Halte den Barcode ins Bild. Er wird automatisch erkannt.'),codes=>{const code=isbnFrom(codes);if(code){stop();find(code)}});
+  if(e){msg(camWhy(e)+' Bis dahin kannst du den Barcode fotografieren oder die Zahl darunter ins Suchfeld tippen.');$('stop').hidden=true}
 };
 $('stop').onclick=()=>{stop();msg('')};
 $('photo').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   stop();msg('Lese Foto …');
   try{
-    const code=isbnFrom(await reader().detect(f));
+    const code=isbnFrom((await reader().detect(f)).map(x=>x.rawValue));
     if(code)return find(code);
   }catch{}
   msg('Kein Barcode erkannt. Fotografiere ihn noch einmal von nah und scharf oder tippe die Zahl darunter ins Suchfeld.');
@@ -1001,44 +1049,32 @@ $('photo').onchange=async e=>{
 
 /* ---------- Mehrere Bücher nacheinander ----------
    Jedes erkannte Buch wird sofort gespeichert. Ein Lesedatum bekommt es nicht, sonst stimmt die Statistik nicht. */
-let bRun=0,bStream,bTo='',bSeen=new Set(),bFind=Promise.resolve(),bFill=Promise.resolve();
-function bStop(){bRun++;bStream?.getTracks().forEach(t=>t.stop());bStream=null;$('bCam').replaceChildren()}
+let bTo='',bSeen=new Set(),bFind=Promise.resolve(),bFill=Promise.resolve();
 function bMode(on){
-  bStop();bTo='';bSeen=new Set();$('batch').hidden=!on;$('bList').replaceChildren();
+  bCam.stop();bTo='';bSeen=new Set();$('batch').hidden=!on;$('bList').replaceChildren();
   $('bMsg').textContent=on?'Wähle zuerst einen Bereich, dann startet die Kamera.':'';
   for(const k of['scan','search','batchRow','ebRow'])$(k).hidden=on;
   if(on){stop();search++;msg('');$('hits').replaceChildren();$('manual').hidden=true;bDraw()}
 }
 function bDraw(){
-  $('bStatus').replaceChildren(...Object.entries(STATUS).map(([k,name])=>{
-    const t=el('button','',name);t.type='button';t.setAttribute('aria-pressed',k===bTo);t.onclick=()=>{bTo=k;bDraw();if(!bStream)bScan()};return t;
-  }));
+  statusPicker($('bStatus'),bTo,k=>{bTo=k;bDraw();if(!bCam.on())bScan()});
 }
 async function bScan(){
-  bStop();const mine=bRun;$('bMsg').textContent='Kamera startet …';
-  try{
-    const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}});
-    if(mine!==bRun)return s.getTracks().forEach(t=>t.stop());
-    bStream=s;const v=el('video');v.muted=true;v.playsInline=true;v.srcObject=s;v.style.width='100%';
-    $('bCam').replaceChildren(v);await v.play();
-    const det=reader();$('bMsg').textContent='Halte einen Barcode nach dem anderen ins Bild. Jedes Buch wird sofort gespeichert'+(bTo==='read'?', ohne Lesedatum.':'.');
-    while(mine===bRun){
-      const code=isbnFrom(await det.detect(v));
-      if(code&&mine===bRun&&!bSeen.has(code)){
-        $('bCam').classList.add('hit');setTimeout(()=>$('bCam').classList.remove('hit'),250);bAdd(code,bTo);
-      }
-      await new Promise(r=>setTimeout(r,150));
-    }
-  }catch(e){if(mine===bRun){bStop();$('bMsg').textContent=camWhy(e)}}
+  $('bMsg').textContent='Kamera startet …';
+  const e=await bCam.start('ean_13',()=>$('bMsg').textContent='Halte einen Barcode nach dem anderen ins Bild. Jedes Buch wird sofort gespeichert'+(bTo==='read'?', ohne Lesedatum.':'.'),codes=>{
+    const code=isbnFrom(codes);if(!code||bSeen.has(code))return;
+    $('bCam').classList.add('hit');setTimeout(()=>$('bCam').classList.remove('hit'),250);bAdd(code,bTo);
+  });
+  if(e)$('bMsg').textContent=camWhy(e);
 }
 // Speichert einen Treffer sofort. Klappentext, Cover und Seiten kommen nach, ohne aufzuhalten.
 function quickAdd(hit,more){
-  const{gid,work,lang,audio,cats,...b}={...hit,...more,date:'',added:Date.now(),updated:Date.now()};
+  const b=slim({...hit,...more,date:'',added:Date.now(),updated:Date.now()});
   books=books.concat(b);render();store().then(sync);
   bFill=bFill.then(async()=>{if(await complete({...hit,...b})){await store();render();sync()}}).catch(()=>{});
   return b;
 }
-function quickDrop(id){books=books.map(x=>x.id===id?{id,deleted:true,updated:Date.now()}:x);render();store().then(sync)}
+function quickDrop(id){bury(id);render();store().then(sync)}
 function bAdd(isbn,to){
   bSeen.add(isbn);
   const li=el('li'),box=el('div'),name=el('b','',isbn),info=el('small','','Suche …'),act=el('button','quiet');act.hidden=true;
@@ -1055,7 +1091,7 @@ function bAdd(isbn,to){
     }
     if(!hit){
       info.textContent=down>1?'Buchdatenbanken nicht erreichbar':'Nicht gefunden';
-      return offer(down>1?'Nochmal':'Selbst eintragen',down>1?run:()=>{bStop();open(blank({isbn}))});
+      return offer(down>1?'Nochmal':'Selbst eintragen',down>1?run:()=>{bCam.stop();open(blank({isbn}))});
     }
     const b=quickAdd(hit,{isbn,status:to});name.textContent=b.title;info.textContent='Gespeichert unter '+STATUS[to];
     offer('Entfernen',()=>{
@@ -1077,9 +1113,7 @@ function ebMode(on){
   if(on){stop();search++;msg('');$('hits').replaceChildren();$('manual').hidden=true;ebDraw();$('ebQ').focus()}
 }
 function ebDraw(){
-  $('ebStatus').replaceChildren(...Object.entries(STATUS).map(([k,name])=>{
-    const t=el('button','',name);t.type='button';t.setAttribute('aria-pressed',k===ebTo);t.onclick=()=>{ebTo=k;$('ebWarn').textContent='';ebDraw()};return t;
-  }));
+  statusPicker($('ebStatus'),ebTo,k=>{ebTo=k;$('ebWarn').textContent='';ebDraw()});
 }
 // Ordnet Treffer: gemeinte Bücher und deutsche Ausgaben zuerst, Lektürehilfen und Hörbücher zuletzt.
 const SIDE=/interpretation|lekt[uü]re|analyse|erl[aä]uterung|unterricht|zusammenfassung|biogra(f|ph)ie|h[oö]rbuch|\bcd\b|\bliest\b|bildungsroman|adventskalender/;
@@ -1145,21 +1179,19 @@ const SETS=/schuber|sammelband|gesamtausgabe|leseprobe|kalender|handb[uü]ch|tex
 const HOUSE=/goldmann|taschenbuch|bibliothek|edition|verlag|rote reihe|weltbild|\bdtv\b|rororo|\bkiwi\b|club|klassiker|jahrbuch/i;
 async function dnbAuthor(name){
   const words=norm(name).split(' '),q=words.filter(w=>w.length>1).map(w=>'per='+w).concat('mat=books','spr=ger').join(' and ');
-  const r=await fetch('https://services.dnb.de/sru/dnb?'+new URLSearchParams({version:'1.1',operation:'searchRetrieve',maximumRecords:100,recordSchema:'MARC21-xml',query:q}),{signal:AbortSignal.timeout?.(20000)});
-  if(!r.ok)throw Error(r.status);
-  const doc=new DOMParser().parseFromString(await r.text(),'text/xml'),out=[];
-  for(const rec of doc.getElementsByTagNameNS('*','record')){
-    const kids=[...rec.children];if(!kids.some(c=>c.localName==='datafield'))continue;
-    const all=tag=>kids.filter(f=>f.getAttribute('tag')===tag),val=(f,code)=>[...f?.children||[]].find(c=>c.getAttribute('code')===code)?.textContent.normalize('NFC').replace(/[\x80-\x9f]/g,'').trim()||'';
+  const{records,total}=await catalog(q,100,20000),out=[];
+  for(const rec of records){
+    const kids=[...rec.children];
+    const all=tag=>kids.filter(f=>f.getAttribute('tag')===tag),val=(f,code)=>tidy([...f?.children||[]].find(c=>c.getAttribute('code')===code)?.textContent||'');
     const who=norm(val(all('100')[0],'a')).split(' '),size=val(all('300')[0],'a');
     if(!words.every(w=>who.some(x=>x===w||w.length===1&&x[0]===w))||/b[aä]nde/i.test(size)||kids.find(c=>c.localName==='leader')?.textContent[19]==='a'||/gesprochen/i.test(val(all('336')[0],'a')))continue;
     const t=all('245')[0],full=[val(t,'a'),val(t,'p')].filter(Boolean).join('. '),title=full.replace(/ \([^)]*\d+\)$/,'').replace(/ [-–] .*(ausgabe|bestseller|taschenbuch).*$/i,'').trim();
     if(!title||SETS.test(full+' '+val(t,'b'))||/ (and|of) the /i.test(title)||norm(title).includes(norm(name)))continue;
     const se=all('490').map(f=>[val(f,'a').replace(/^die /i,'').replace(/[- ]?(reihe|serie)$/i,'').replace(/-/g,' ').trim(),+(val(f,'v').match(/\d+/)?.[0]||0)]).find(([a,v])=>a&&v>0&&v<=40&&!HOUSE.test(a));
-    out.push(blank({title,author:name,isbn:val(all('020')[0],'9').replace(/-/g,''),pages:+(size.match(/(\d+)\s*(?:S\.|Seiten)/)?.[1]||0),
-      blurb:all('856').map(f=>val(f,'u').match(/\/idn\/(\w+)\/blurb/)?.[1]).find(Boolean)||'',year:+(kids.find(c=>c.getAttribute('tag')==='008')?.textContent.slice(7,11))||0,series:se?.[0]||'',band:se?.[1]||0}));
+    out.push(blank({title,author:name,isbn:val(all('020')[0],'9').replace(/-/g,''),pages:sheets(size),
+      blurb:blurbId(all('856').map(f=>val(f,'u'))),year:+(kids.find(c=>c.getAttribute('tag')==='008')?.textContent.slice(7,11))||0,series:se?.[0]||'',band:se?.[1]||0}));
   }
-  return{list:out,whole:+(doc.getElementsByTagNameNS('*','numberOfRecords')[0]?.textContent||0)<=100};
+  return{list:out,whole:total<=100};
 }
 let auRun=0;const auSeen=new Map();
 async function byAuthor(name){
@@ -1200,8 +1232,8 @@ $('ebOn').onclick=()=>ebMode(true);
 $('ebQ').oninput=()=>{clearTimeout(ebTimer);const t=$('ebQ').value.trim();ebRun++;$('ebList').inert=true;if(t.length<3){$('ebList').replaceChildren();$('ebMsg').textContent='';return}ebTimer=setTimeout(ebFind,700,t)};
 $('ebQ').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(ebTimer);$('ebQ').blur();const t=$('ebQ').value.trim();if(t)ebFind(t)}};
 $('ebQ').onfocus=()=>$('ebQ').select(); // nächster Titel ersetzt den alten
-$('ebDone').onclick=()=>{if(ebTo){tab=ebTo;localStorage.setItem('tab',JSON.stringify(tab));render()}$('add').close()};
-$('bDone').onclick=()=>{if(bTo){tab=bTo;localStorage.setItem('tab',JSON.stringify(tab));render()}$('add').close()};
+$('ebDone').onclick=()=>{if(ebTo){setTab(ebTo);render()}$('add').close()};
+$('bDone').onclick=()=>{if(bTo){setTab(bTo);render()}$('add').close()};
 
 /* ---------- Online-Sicherung, Backup, Einstellungen ---------- */
 async function sync(){
@@ -1224,7 +1256,7 @@ function readCode(t){
   return /^[0-9A-HJKMNP-TV-Z]{24}$/.test(c)?c:'';
 }
 async function api(path,body,code=cfg.code){
-  const r=await fetch(server()+path,{method:'POST',headers:{Authorization:'Bearer '+code,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout?.(30000)});
+  const r=await fetch(server()+path,{method:'POST',headers:{Authorization:'Bearer '+code,'Content-Type':'application/json'},body:JSON.stringify(body),signal:within(30000)});
   if(!r.ok)throw Error(r.status);return r.json();
 }
 const exchange=(code,since,list,device)=>api('/sync',{since,books:list,device},code);
@@ -1260,7 +1292,10 @@ async function syncCode(){
       more=r.more||books.some(b=>link.seen[b.id]!==(b.updated||0));
     }
     lastSync=Date.now();render();
-  }catch(e){ok=false;if(e.message==='403'&&cfg.code===code){unlink();toast('Dieses Gerät wurde vom Abgleich getrennt. Deine Bücher bleiben hier gespeichert.')}else if(e.message==='410'&&cfg.code===code){unlink();toast('Das Online-Regal wurde gelöscht. Deine Bücher bleiben auf diesem Gerät.')}else toast('Abgleich fehlgeschlagen. Auf dem Gerät ist alles gespeichert.')}
+  }catch(e){
+    ok=false;const why={403:'Dieses Gerät wurde vom Abgleich getrennt. Deine Bücher bleiben hier gespeichert.',410:'Das Online-Regal wurde gelöscht. Deine Bücher bleiben auf diesem Gerät.'}[e.message];
+    if(why&&cfg.code===code){unlink();toast(why)}else toast('Abgleich fehlgeschlagen. Auf dem Gerät ist alles gespeichert.');
+  }
   finally{syncing=false;drawLink();if(again){again=false;if(ok)sync()}}
   return ok;
 }
@@ -1299,7 +1334,8 @@ $('linkEnd').onclick=async()=>{
   const code=cfg.code,id=cfg.device?.id;unlink();
   if(id)api('/devices',{action:'remove',id},code).catch(()=>{}); // ohne Internet bleibt der Eintrag stehen und lässt sich woanders entfernen
 };
-async function join(text){
+// link: Der Code kam über einen angetippten Link. Den kann auch jemand anderes geschickt haben, also immer nachfragen.
+async function join(text,link=false){
   const code=readCode(text),n=alive().length;
   if(!code)return $('linkMsg').textContent='Das ist kein gültiger Code. Er hat 24 Zeichen.';
   if(code===cfg.code)return toast('Dieses Gerät ist schon verbunden.');
@@ -1308,7 +1344,9 @@ async function join(text){
     if(!(await exchange(code,0,[])).books.length)return $('linkMsg').textContent='Zu diesem Code gibt es kein Regal. Prüfe die Eingabe.';
   }catch{return $('linkMsg').textContent='Das hat nicht geklappt. Prüfe die Internetverbindung.'}
   $('linkMsg').textContent='';
-  if(n&&!confirm(`Mit diesem Regal verbinden? ${n===1?'Das Buch':`Die ${n} Bücher`} auf diesem Gerät ${n===1?'wird':'werden'} dazugelegt und ${n===1?'ist':'sind'} dann für alle sichtbar, die den Code haben.`))return;
+  const mine=n?`${n===1?'Das Buch':`Die ${n} Bücher`} auf diesem Gerät ${n===1?'wird':'werden'} dazugelegt und ${n===1?'ist':'sind'} dann für alle sichtbar, die den Code haben.`:'Alles, was du hier einträgst, ist dann für alle sichtbar, die den Code haben.';
+  const before=cfg.code?' Die Verbindung zu deinem bisherigen Online-Regal endet auf diesem Gerät.':'';
+  if((n||link||before)&&!confirm('Mit diesem Regal verbinden? '+mine+before))return;
   cfg.code=cfg.saved=code;cfg.device=newDevice();saveCfg();$('codeIn').value='';drawLink();
   if(await syncCode())toast('Verbunden');
   askShare();askDevices();
@@ -1373,10 +1411,9 @@ async function askShare(action='get',id,name){
   }catch{return false}
 }
 const OFFLINE='Gerade nicht erreichbar. Prüfe die Internetverbindung.';
-const ICON={share:'<path d="M12 15V3M8 7l4-4 4 4M7 10.5H5V21h14V10.5h-2"/>',more:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.6"/>'};
 function iconButton(icon,label){
   const b=el('button','round');b.setAttribute('aria-label',label);
-  b.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[icon]}</svg>`;return b;
+  b.innerHTML=`<svg width="20" height="20" aria-hidden="true"><use href="#i-${icon}"/></svg>`;return b;
 }
 // Teilen und Verwalten sitzen als kleine Knöpfe rechts neben dem Regalnamen.
 function shareTools(l){
@@ -1408,10 +1445,7 @@ $('nClose').onclick=()=>$('needDlg').close();
 function chips(box,has,toggle){
   const add=el('button','quiet','+ Neues Regal');add.type='button';
   add.onclick=()=>shelfDialog(null,id=>toggle(id,true));
-  box.replaceChildren(...sharedShelves().map(l=>{
-    const on=has(l.id),c=el('button','',l.name);c.type='button';c.setAttribute('aria-pressed',on);
-    c.onclick=()=>toggle(l.id,!on);return c;
-  }),add);
+  box.replaceChildren(...sharedShelves().map(l=>{const on=has(l.id);return option(l.name,on,()=>toggle(l.id,!on))}),add);
 }
 // Anlegen (ohne l) oder verwalten; done bekommt die Kennung eines neuen Regals.
 let shelf=null,shelfDone=null;
@@ -1501,7 +1535,7 @@ function drawStats(){
   // Nach einem Tipp neu zeichnen, ohne dass Scrollstand und Fokus verloren gehen.
   const again=(set,sel)=>()=>{set();const y=$('stat').scrollTop;drawStats();$('stat').scrollTop=y;$('statBody').querySelector(sel)?.focus({preventScroll:true})};
   const ys=el('div');ys.id='years';ys.setAttribute('role','group');ys.setAttribute('aria-label','Jahr');
-  for(const y of years){const t=el('button','',y);t.setAttribute('aria-pressed',y===statYear);t.onclick=again(()=>statYear=y,'#years [aria-pressed=true]');ys.append(t)}
+  for(const y of years){ys.append(option(y,y===statYear,again(()=>statYear=y,'#years [aria-pressed=true]')))}
 
   const year=dated.filter(b=>b.date.startsWith(statYear)),desk=el('div','desk'),row=el('div','sum');
   for(const[k,n,one,many]of[['books',year.length,'Buch','Bücher'],['pages',sum(year),'Seite','Seiten']]){
@@ -1546,25 +1580,15 @@ function drawStats(){
 $('stats').onclick=()=>{drawStats();$('stat').showModal();$('stat').scrollTop=0};
 $('statClose').onclick=()=>$('stat').close();
 $('joinForm').onsubmit=e=>{e.preventDefault();$('codeIn').blur();join($('codeIn').value)};
-let qrStream;
-function qrStop(){qrStream?.getTracks().forEach(t=>t.stop());qrStream=null;$('qrCam').replaceChildren();$('qrScan').textContent='QR-Code scannen'}
+function qrStop(){qrCam.stop();$('qrScan').textContent='QR-Code scannen'}
 $('qrScan').onclick=async()=>{
-  if(qrStream)return qrStop();
-  try{
-    const s=qrStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
-    if(!$('cfg').open)return qrStop();
-    $('qrScan').textContent='Scannen abbrechen';$('linkMsg').textContent='Halte den QR-Code vom anderen Gerät ins Bild.';
-    const v=el('video');v.muted=true;v.playsInline=true;v.srcObject=s;v.style.width='100%';$('qrCam').replaceChildren(v);await v.play();
-    const det=new BarcodeDetectionAPI.BarcodeDetector({formats:['qr_code']});
-    while(qrStream===s){
-      const hit=(await det.detect(v)).map(x=>x.rawValue).find(readCode);
-      if(hit&&qrStream===s){qrStop();return join(hit)}
-      await new Promise(r=>setTimeout(r,200));
-    }
-  }catch(e){qrStop();$('linkMsg').textContent=camWhy(e)+' Du kannst den Code auch von Hand eingeben.'}
+  if(qrCam.on())return qrStop();
+  const e=await qrCam.start('qr_code',()=>{$('qrScan').textContent='Scannen abbrechen';$('linkMsg').textContent='Halte den QR-Code vom anderen Gerät ins Bild.'},
+    codes=>{const hit=codes.find(readCode);if(hit){qrStop();join(hit)}});
+  if(e){qrStop();$('linkMsg').textContent=camWhy(e)+' Du kannst den Code auch von Hand eingeben.'}
 };
 $('cfg').onclose=()=>{qrStop();$('codeBox').hidden=true;$('linkMsg').textContent=''};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg.code)sync()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg.code&&!$('settings').hidden)sync()});
 
 const gaps=()=>alive().filter(b=>!b.cover||!b.pages||!b.genres||!b.desc&&(!b.blurb||server()));
 const gapText=()=>{const n=gaps().length;$('fillMsg').textContent=n?`Bei ${n} von ${alive().length} Büchern fehlt Klappentext, Cover, Seitenzahl oder Genre.`:'Bei keinem Buch fehlt etwas.';$('fill').disabled=!n};
@@ -1586,7 +1610,7 @@ $('settings').onclick=()=>{$('admin').hidden=true;drawLink();askDevices();for(co
 $('cfgClose').onclick=()=>$('cfg').close();
 $('cfgSave').onclick=()=>{for(const k of['server','gkey','url','token'])cfg[k]=$(k).value.trim();saveCfg();$('cfg').close();toast('Gespeichert');sync()};
 $('export').onclick=async()=>{
-  const file=new File([JSON.stringify(books,null,2)],`buecher-${new Date().toLocaleDateString('sv')}.json`,{type:'application/json'});
+  const file=new File([JSON.stringify(books,null,2)],`buecher-${today()}.json`,{type:'application/json'});
   // In der Homescreen-App auf dem iPhone klappt nur das Teilen-Menü zuverlässig.
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]}))
     try{return await navigator.share({files:[file]})}catch(e){if(e.name==='AbortError')return}
@@ -1612,7 +1636,7 @@ function finder(on){
 }
 $('finder').onclick=()=>finder($('findBox').hidden);
 $('sort').value=load('sort','date');
-$('sort').onchange=()=>{if(!guest)localStorage.setItem('sort',JSON.stringify($('sort').value));render()};
+$('sort').onchange=()=>{if(!guest)save('sort',$('sort').value);render()};
 $('fab').onclick=()=>{$('q').value='';$('msg').textContent='';$('hits').replaceChildren();$('manual').hidden=true;$('add').showModal()};
 $('addClose').onclick=()=>$('add').close();
 $('add').onclose=()=>{search++;stop();bMode(false);ebMode(false)};
@@ -1652,20 +1676,30 @@ for(const d of document.querySelectorAll('dialog:not(#edit)')){
   d.addEventListener('touchend',end);d.addEventListener('touchcancel',end);
 }
 
+// Der Speicher des Geräts antwortet nicht. Nichts anzeigen und nichts ändern, bis er wieder lesbar ist.
+function unreadable(){
+  $('settings').hidden=$('stats').hidden=$('tools').hidden=$('fab').hidden=true;
+  const e=el('div','empty'),again=el('button','main','Neu laden');again.onclick=()=>location.reload();
+  e.append(el('h2','','Dein Regal lässt sich gerade nicht öffnen'),el('p','','Deine Bücher wurden nicht verändert. Schließe die App ganz und öffne sie neu.'),again);$('shelf').replaceChildren(e);
+}
 setLook(root.dataset.look);
 (async()=>{
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   const token=location.hash.match(/^#regal=([0-9a-f]{32})$/)?.[1];
   if(token&&server())return visit(token);
   // Bücher aus Version 1 lagen in localStorage; sie werden übernommen und dort nicht gelöscht.
-  let saved=[];try{saved=await idb('readonly',s=>s.get('books'))||[];link=await idb('readonly',s=>s.get('link'))||link}catch{}
+  let saved=[];
+  const read=async()=>{saved=await idb('readonly',s=>s.get('books'))||[];link=await idb('readonly',s=>s.get('link'))||link};
+  try{await read().catch(()=>new Promise(r=>setTimeout(r,600)).then(read))}
+  catch{if(load('stored',false))return unreadable()} // sonst würde das nächste Speichern die Bücher durch ein leeres Regal ersetzen
+  if(saved.length)save('stored',true);
   books=merge(books,merge(saved,load('books',[])));
   render();navigator.storage?.persist?.();
   if(books.length&&!saved.length)await store();
   sync();dropCovers();askShare();
   // Link aus dem QR-Code, falls er mit der normalen Kamera geöffnet wurde
   const hash=location.hash;
-  if(hash.startsWith('#code=')){history.replaceState(null,'',location.pathname);if(server()){$('settings').onclick();join(hash)}}
+  if(hash.startsWith('#code=')){history.replaceState(null,'',location.pathname);if(server()){$('settings').onclick();join(hash,true)}}
 })();
 </script>
 </body>
