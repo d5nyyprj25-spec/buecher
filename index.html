@@ -65,7 +65,7 @@ header{padding:calc(env(safe-area-inset-top) + 10px) 0 2px}
 header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;margin-right:-11px}
 #tools{position:sticky;top:0;z-index:2;margin:0 -20px;padding:calc(env(safe-area-inset-top) + 6px) 20px 8px;background:var(--bg)}
 .bar1,#findBox{display:flex;gap:10px}#findBox{margin-top:16px}#finder{background:none;width:44px;min-height:44px;margin-right:-11px}#finder[aria-expanded=true]{color:var(--green)}
-#filter{flex:1;min-width:0}#sort{flex:0 0 auto;max-width:44%}
+#flip svg{display:block}#filter{flex:1;min-width:0}#sort{flex:0 0 auto;max-width:44%}
 
 #tabs{flex:1;min-width:0}#tabs button{min-height:40px}
 .acts{display:flex;gap:10px}
@@ -147,7 +147,7 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 @media(prefers-reduced-motion:reduce){.switch input,.switch input::after{transition:none}}
 
 /* Auswahl der Regal-Designs */
-#modes{margin-top:10px}#colors{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 0;margin:8px 0 0}#colors button{background:none;padding:0;min-height:0;display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--mute);padding:6px 0;border-radius:10px}#colors i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}#colors [aria-pressed=true]{color:var(--ink);font-weight:600}#colors [aria-pressed=true] i{outline:3px solid var(--green);outline-offset:3px}
+#modes{margin-top:10px}#views{margin-top:14px}#colors{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 0;margin:8px 0 0}#colors button{background:none;padding:0;min-height:0;display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--mute);padding:6px 0;border-radius:10px}#colors i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}#colors [aria-pressed=true]{color:var(--ink);font-weight:600}#colors [aria-pressed=true] i{outline:3px solid var(--green);outline-offset:3px}
 #hue{-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:44px;height:44px;padding:0;margin:0;background:none;touch-action:pan-y}#hue::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg in oklch longer hue,oklch(.62 .13 0),oklch(.62 .13 360))}#hue::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-8px;border-radius:50%;background:oklch(.62 .13 var(--at));border:4px solid #fff;box-shadow:0 1px 5px #0007}
 #looks{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;margin:4px -20px 0;padding:6px 20px 2px;scrollbar-width:none}#looks::-webkit-scrollbar{display:none}#looks button{flex:0 0 136px;scroll-snap-align:start;padding:0 0 4px;background:none;font-size:15px;border-radius:12px}
 #looks [aria-pressed=true]{font-weight:600}#looks [aria-pressed=true] .mini{outline:3px solid var(--pick);outline-offset:2px}
@@ -176,6 +176,19 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 .cloth i{position:absolute;inset:5% 6% 5% 13%;border:1px solid #fbf4e266;padding:14% 5% 8%;display:flex;flex-direction:column;justify-content:space-between;font-style:normal;overflow:hidden}
 .cloth b{font:650 11.5cqw/1.2 var(--serif);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;hyphens:auto;overflow-wrap:anywhere}
 .cloth u{font:500 8cqw/1.2 var(--serif);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Buchrücken: Farbe und Muster kommen vom linken Rand des Covers, der über die ganze Breite gezogen wird. */
+.grid.spines{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 1px}
+.spine{flex:0 0 var(--w);border-radius:2px;transition:transform .16s ease-out}.spine.pulled{transform:translateY(-14px)}
+.spine .stand{padding:0;height:var(--h)}
+.back{position:absolute;inset:0;overflow:hidden;border-radius:2.5px 2.5px 1px 1px;background:var(--c);box-shadow:1px 0 2px #0006}
+.back img{position:absolute;left:-70%;top:-2%;width:4500%;height:104%;max-width:none}
+.back::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0006,#fff3 14%,#0000 32%,#0000 66%,#0002 82%,#0007),#00000070}
+.back:not(:has(img))::after{background:linear-gradient(90deg,#0006,#fff3 14%,#0000 32%,#0000 66%,#0002 82%,#0007)}
+.back div{position:absolute;z-index:1;left:0;top:100%;width:var(--h);height:var(--w);padding:0 9px;transform:rotate(-90deg);transform-origin:0 0;display:flex;align-items:center;gap:8px;color:#fff;text-shadow:0 0 3px #000a,0 1px 2px #000a}
+.back b{flex:1;min-width:0;font:650 12.5px/1.12 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.back .two{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.back small{flex:none;max-width:42%;color:inherit;font:500 10.5px/1.2 -apple-system,system-ui,sans-serif}
+@media(prefers-reduced-motion:reduce){.spine{transition:none}}
 
 /* Nussholz: ein Bücherschrank mit Rückwand und dicken Böden */
 [data-look=nussholz] #shelf .grid{--ink:#f8efe6;--mute:#d6c1ae;--gold:#f0c36a;--green:#f2c193;margin:0 -20px;padding:20px 20px 18px;border-top:12px solid var(--board);border-bottom:12px solid var(--edge);box-shadow:inset 0 14px 14px -8px #0008;
@@ -263,13 +276,15 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M12 15V3M8 7l4-4 4 4M7 10.5H5V21h14V10.5h-2"/></symbol>
+<symbol id="i-spines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 4h4v16H4zM8 7h4v13H8zM14.5 7.2l3.6-1 3.6 13-3.6 1z"/></symbol>
+<symbol id="i-covers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"><path d="M4 4h6.5v7H4zM13.5 4H20v7h-6.5zM4 14h6.5v6.5H4zM13.5 14H20v6.5h-6.5z"/></symbol>
 <symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.6"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
 </svg>
 <header><div class="top"><h1 id="head">Bücherregal</h1><div class="acts"><button id="stats" class="round" aria-label="Lesestatistik"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg></button><button id="settings" class="round" aria-label="Einstellungen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button></div></div>
 <p id="count"></p></header>
-<div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div></div></div>
+<div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><button id="flip" class="round"></button><div id="genres" role="group" aria-label="Nach Genre filtern"></div></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.19</footer>
+<footer id="version">Version 3.20</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -370,7 +385,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <dialog id="cfg" aria-labelledby="cfgH">
 <div class="head"><h2 id="cfgH">Einstellungen</h2><button id="cfgClose" class="round" aria-label="Schließen"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button></div>
 <a class="btn" id="help" href="anleitung/">Anleitung öffnen</a>
-<section><h3 id="looksH">Regal-Design</h3><div id="looks" role="group" aria-labelledby="looksH"></div></section>
+<section><h3 id="looksH">Regal-Design</h3><div id="looks" role="group" aria-labelledby="looksH"></div><div id="views" class="seg" role="group" aria-label="Ansicht der Bücher"></div></section>
 <section><h3>Farben</h3><div id="modes" class="seg" role="group" aria-label="Hell oder dunkel"></div>
 <div id="colors" role="group" aria-label="Farbe"></div>
 <label id="hueBox">Eigener Farbton<input id="hue" type="range" min="0" max="359" step="1"></label></section>
@@ -497,20 +512,29 @@ function setLook(k){
   }));
   $('hueBox').hidden=!own;const at=typeof tint==='number'?tint:255;$('hue').value=at;$('hue').style.setProperty('--at',at);
 }
+// Ansicht: Cover oder Buchrücken, umschaltbar hinter der Lupe und in den Einstellungen
+function drawViews(){
+  const on=pref('spines')===true,b=$('flip');
+  b.setAttribute('aria-label',on?'Cover zeigen':'Buchrücken zeigen');b.innerHTML=`<svg width="22" height="22" aria-hidden="true"><use href="#i-${on?'covers':'spines'}"/></svg>`;
+  redraw($('views'),[['Cover',false],['Buchrücken',true]].map(([name,v])=>option(name,v===on,()=>setView(v))));
+}
+const setView=v=>{save('spines',v);drawViews();render()};
+$('flip').onclick=()=>setView(pref('spines')!==true);
 $('hue').oninput=()=>{save('own',true);save('tint',+$('hue').value);setLook(root.dataset.look)};
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>setLook(root.dataset.look));
 
 /* ---------- Regal ---------- */
 const CLOTH=['#7a2f2b','#24506b','#5b4a1f','#3d3f6e','#2b5d50','#6b3556','#8a4b20','#3c4a52'];
+const hash=t=>{let h=0;for(const c of t||'')h=(h*31+c.charCodeAt(0))>>>0;return h};
+const safeCover=b=>/^(https:|data:image\/)/.test(b.cover||'');
 function cloth(b){
-  let h=0;for(const c of b.title||'')h=(h*31+c.charCodeAt(0))>>>0;
-  const e=el('div','cover cloth'),i=el('i');e.style.setProperty('--c',CLOTH[h%CLOTH.length]);
+  const e=el('div','cover cloth'),i=el('i');e.style.setProperty('--c',CLOTH[hash(b.title)%CLOTH.length]);
   i.append(el('b','',b.title||'Ohne Titel'),el('u','',b.author||''));e.append(i);return e;
 }
 // Google nennt in der Suche nur Miniaturen (128 Pixel breit). Mit „fife“ kommt dasselbe Bild größer.
 const sharp=u=>/^https:\/\/books\.google\.[a-z.]+\/books\//.test(u)&&!u.includes('fife=')?u+'&fife=w480':u;
 function picture(b,small){
-  if(!/^(https:|data:image\/)/.test(b.cover||''))return cloth(b);
+  if(!safeCover(b))return cloth(b);
   const img=el('img','cover');img.alt='';img.decoding='async';
   const src=small?b.cover:sharp(b.cover);
   img.onerror=()=>{if(img.src!==b.cover&&src!==b.cover)img.src=b.cover;else img.replaceWith(cloth(b))};
@@ -546,6 +570,26 @@ function card(b,fn){
   if(giftShown(b))t.append(el('small','out',myGifts().includes(b.id)?'Schenkst du':'Schon vergeben'));
   t.style.maxWidth='100%';c.append(s,t);c.onclick=fn;return c;
 }
+// Dieselbe Karte als Buchrücken: Die Seitenzahl bestimmt die Dicke, der Titel die Höhe.
+function spine(b,fn){
+  const w=b.ebook?24:b.pages?Math.round(Math.min(50,Math.max(24,15+b.pages/19))):30,long=b.title.length;
+  const c=el('button','book spine'),s=el('div','stand'),back=el('div','back'),t=el('div'),two=w>32&&long>15;
+  c.style.cssText=`--w:${w}px;--h:${184+hash(b.title)%5*7}px;--c:${CLOTH[hash(b.title)%CLOTH.length]}`;
+  if(safeCover(b)){
+    const i=el('img');i.alt='';i.decoding='async';i.loading='lazy';
+    i.onerror=()=>{if(i.src!==b.cover)i.src=b.cover;else i.remove()};
+    i.onload=()=>{if(i.naturalWidth<20)i.remove();else keepCover(b)};
+    i.src=sharp(b.cover);back.append(i);
+  }
+  t.append(el('b',two?'two':'',b.title));
+  if(two||long<19)t.append(el('small','',(b.author||'').split(',')[0].trim().split(' ').pop()));
+  back.append(t);s.append(back);c.append(s);c.setAttribute('aria-label',[b.title,b.author].filter(Boolean).join(', '));
+  c.onclick=()=>{
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return fn();
+    c.classList.add('pulled');setTimeout(()=>{fn();c.classList.remove('pulled')},170);
+  };
+  return c;
+}
 const starText=n=>n?n.toLocaleString('de-DE')+(n===1?' Stern':' Sterne'):'Keine Bewertung';
 function starLine(n){
   const e=el('div','stars','★'.repeat(Math.floor(n)));if(n%1)e.append(el('span','half','★'));
@@ -567,9 +611,11 @@ function render(){
   const list=all.filter(b=>f?(!genre||b.genres?.includes(genre))&&[b.title,b.author,b.note,b.isbn,isLent(b)?'verliehen '+b.lent:''].join(' ').toLowerCase().includes(text):guest||st(b)===tab).sort(sort);
   const order=Object.keys(STATUS),mixed=f||guest;if(mixed)list.sort((a,b)=>order.indexOf(st(a))-order.indexOf(st(b)));
   const groups=groupBy(list,b=>mixed||tab!=='read'?STATUS[st(b)]:by==='date'?((b.date||'').slice(0,4)||'Ohne Datum'):by==='rating'?(b.rating?'★'.repeat(Math.floor(b.rating))+(b.rating%1?'½':''):'Ohne Bewertung'):'Gelesen');
+  // Gäste und die Liste der verliehenen Bücher brauchen die Angaben unter dem Cover.
+  const narrow=pref('spines')===true&&!guest&&text!=='verliehen';
   const section=(name,bs,l)=>{
-    const s=el('section','shelf'),g=el('div','grid'),h=el('h3',!f&&!guest&&tab!=='shared'&&(tab!=='read'||name==='Gelesen')?'vh':'',name);
-    g.append(...bs.map(b=>card(b,()=>show(b))));
+    const s=el('section','shelf'),g=el('div',narrow?'grid spines':'grid'),h=el('h3',!f&&!guest&&tab!=='shared'&&(tab!=='read'||name==='Gelesen')?'vh':'',name);
+    g.append(...bs.map(b=>(narrow?spine:card)(b,()=>show(b))));
     if(l){
       const top=el('div','shareTop'),t=el('div');t.append(h,el('small',l.token?'on':'',count(bs.length)+(l.token?', wird geteilt':', nicht geteilt')));
       top.append(t,shareTools(l));s.append(top);
@@ -1500,7 +1546,7 @@ $('sClose').onclick=()=>$('shelfDlg').close();
 // Zeigt ein fremdes Regal. Das eigene wird dabei weder gelesen noch verändert.
 async function visit(token){
   guest=token;books=[];document.title=$('head').textContent='Geteiltes Regal';
-  $('settings').hidden=$('fab').hidden=true;$('sort').value='title';$('sort').options[0].hidden=true;
+  $('settings').hidden=$('fab').hidden=$('flip').hidden=true;$('sort').value='title';$('sort').options[0].hidden=true;
   const home=el('a','btn','Mein eigenes Regal öffnen');home.href=location.pathname;home.id='home';$('version').before(home);
   $('shelf').replaceChildren(el('p','empty','Regal wird geladen …'));
   try{
@@ -1700,7 +1746,7 @@ function unreadable(){
   const e=el('div','empty'),again=el('button','main','Neu laden');again.onclick=()=>location.reload();
   e.append(el('h2','','Dein Regal lässt sich gerade nicht öffnen'),el('p','','Deine Bücher wurden nicht verändert. Schließe die App ganz und öffne sie neu.'),again);$('shelf').replaceChildren(e);
 }
-setLook(root.dataset.look);
+setLook(root.dataset.look);drawViews();
 if('token'in cfg||'url'in cfg){delete cfg.token;delete cfg.url;saveCfg()} // Zugang zum Worker aus Version 1, samt Passwort
 (async()=>{
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
