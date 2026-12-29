@@ -197,7 +197,7 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 @media(prefers-reduced-motion:reduce){.spine{transition:none}}
 
 /* Deko zwischen den Buchrücken. --lift ist der Abstand vom Brett zum unteren Rand der Reihe. */
-.spines{--lift:20px}[data-look=nussholz] .spines{--lift:28px}[data-look=studio] .spines{--lift:16px}
+#shelf{isolation:isolate}.spines{--lift:20px}[data-look=nussholz] .spines{--lift:28px}[data-look=studio] .spines{--lift:16px}
 .deko{flex:none;position:relative;z-index:1;pointer-events:none;width:var(--dw);height:var(--dh);margin-bottom:calc(var(--lift) - 10px)}
 .deko img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
 .deko[data-deko]{pointer-events:auto;cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.deko img{pointer-events:none}
@@ -206,7 +206,7 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 @media(prefers-reduced-motion:no-preference){.deko.hop img{animation:hop .45s ease-out}}
 @keyframes hop{0%{transform:translateX(-50%) scale(.86,.8)}45%{transform:translate(-50%,-9px) scale(1.03,1.05)}75%{transform:translateX(-50%) scale(1.03,.96)}100%{transform:translateX(-50%)}}
 .deko.drift{margin-bottom:var(--lift)}.deko.drift img{height:20px;width:88px}
-.deko.hang{margin-bottom:calc(var(--lift) + 52px)}
+.deko.hang{margin-bottom:calc(var(--lift) + 66px)}
 .deko.hang::before{content:"";position:absolute;left:50%;top:-60px;height:74px;width:1px;background:var(--mute);opacity:.6}
 .deko.hang::after{content:"";position:absolute;z-index:-1;inset:-14px;border-radius:50%;background:radial-gradient(closest-side,#ffb34788,#ffb34700)}
 .girlande{flex:none;align-self:flex-end;position:relative;z-index:2;width:0;height:0;margin:0 0 var(--lift) -1px;pointer-events:none}
@@ -624,13 +624,13 @@ function spine(b,fn){
 }
 /* ---------- Deko im Regal, passend zur Jahreszeit ---------- */
 // Breite im Regal, dann Höhe des Bilds in Pixeln. Die Bilder sind dreimal so groß und haben am Rand Platz für den Schatten.
-const DEKO={bogenhanf:[96,214],monstera:[186,222],kerze:[80,213],sanduhr:[82,160],tulpen:[128,207],kuerbisse:[182,118],muscheln:[172,96],
-  tanne:[118,227],
-  schneemann:[106,133],wichtel:[83,137],pinguin:[88,123],rentier:[83,133],katze:[110,92],kakao:[82,110],lebkuchenmann:[82,113],lebkuchenhaus:[148,109],stern:[116,118],schneekugel:[90,115],geschenke:[136,103],wehe:[62,20]};
+const DEKO={tanne:[98,178],stern:[99,104],lebkuchenhaus:[129,125],schneekugel:[90,123],geschenke:[129,126],kerze:[92,135],bogenhanf:[87,144],
+  kaktus:[96,131],sanduhr:[73,138],tulpen:[98,156],kuerbisse:[138,100],muscheln:[193,87],
+  schneemann:[106,133],wichtel:[83,137],pinguin:[88,123],rentier:[83,133],katze:[110,92],kakao:[82,110],lebkuchenmann:[82,113],wehe:[62,20]};
 function season(d=new Date()){
   const m=d.getMonth()+1,t=d.getDate();
   if(m===12||m===1&&t<7)return{xmas:true,list:['tanne','schneemann','lebkuchenhaus','rentier','stern','katze','geschenke','pinguin','schneekugel','wichtel','kakao','lebkuchenmann','kerze']};
-  return{list:m<3?['kerze','bogenhanf','sanduhr','monstera']:m<6?['tulpen','sanduhr','bogenhanf','monstera']:m<9?['muscheln','bogenhanf','sanduhr','monstera']:['kuerbisse','kerze','sanduhr','bogenhanf']};
+  return{list:m<3?['kerze','bogenhanf','sanduhr','kaktus']:m<6?['tulpen','sanduhr','bogenhanf','kaktus']:m<9?['muscheln','bogenhanf','sanduhr','kaktus']:['kuerbisse','kerze','sanduhr','bogenhanf']};
 }
 function dekoItem(name){
   const[w,h]=DEKO[name],e=el('div','deko'+({stern:' hang',wehe:' drift'}[name]||'')),i=el('img');
@@ -1803,10 +1803,10 @@ $('fill').onclick=async()=>{
 let taps=0,tapTimer;
 // Neuigkeiten, neueste zuerst. Der erste Eintrag bestimmt auch die Versionsnummer der App. Vier Einträge reichen.
 const NEWS=[
+  {v:'3.25',neu:['Alles im neuen Look: Baum, Girlande, Lebkuchenhaus und die übrige Deko sind jetzt rund, weich und verspielt, viele Stücke mit Gesicht.'],fix:['Beim Scrollen verdeckt die Girlande nicht mehr die Reiter.']},
   {v:'3.24',neu:['Neue Mitbewohner im Regal: Schneemann, Wichtel, Pinguin, Rentier, schlafende Katze, Kakaobecher und Lebkuchenmann.','Deko selbst aufstellen: gedrückt halten und verschieben, oder antippen und tauschen.']},
   {v:'3.23',neu:['Frohe Weihnachten im Regal: Zwischen den Buchrücken steht jetzt Deko, die mit der Jahreszeit wechselt.','Zu sehen ist sie, wenn du in den Einstellungen unter „Regal-Design“ die Buchrücken wählst. Dort kannst du sie auch abschalten.']},
   {v:'3.22',fix:['Auf neueren iPhones sollte der obere Rand der App jetzt scharf bleiben und nicht mehr verschwimmen.']},
-  {v:'3.21',neu:['Nach jeder neuen Version zeigt dir dieses Fenster kurz, was sich geändert hat. Nachlesen kannst du es in den Einstellungen unter „Was ist neu?“.']},
 ];
 $('version').textContent='Version '+NEWS[0].v;
 function showNews(list){
