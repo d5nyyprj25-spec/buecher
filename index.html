@@ -12,6 +12,7 @@
 <title>Bücherregal</title>
 <script>
 // Läuft vor dem ersten Zeichnen, damit nichts in der falschen Farbe aufblitzt.
+if(navigator.standalone)document.documentElement.classList.add('ios'); // nur iPhone und iPad, vom Home-Bildschirm geöffnet
 const pref=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 // Leselampe ist auch bei „Automatisch“ dunkel, das macht dieses Design aus.
 const modeOf=look=>{const m=pref('mode');return m==='light'||m==='dark'?m:look==='leselampe'||matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'};
@@ -58,12 +59,17 @@ button:active,.btn:active{opacity:.75}button:disabled{opacity:.5}
 .row{display:flex;gap:10px;margin-top:12px}.row>*{flex:1;min-width:0;text-align:center}.row>[type=submit]{flex:0 0 auto}.row>input{text-align:left}
 .stars{color:var(--gold);letter-spacing:.06em}.half{background:linear-gradient(90deg,var(--gold) 47%,color-mix(in srgb,var(--gold) 30%,transparent) 47%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-header{padding:calc(env(safe-area-inset-top) + 10px) 0 2px}
+/* iOS 26 zeichnet in der App vom Home-Bildschirm oben einen unscharfen Rand. Ein fester, deckender Streifen über die ganze Breite
+   (mindestens 11px hoch, antippbar) bringt es dazu, dort eine glatte Farbe zu nehmen. */
+:root{--top:env(safe-area-inset-top)}
+.ios{--top:max(12px,env(safe-area-inset-top))}
+#edge{display:none}.ios #edge{display:block;position:fixed;top:0;left:0;right:0;height:var(--top);z-index:3;background-color:var(--bg)}
+header{padding:calc(var(--top) + 10px) 0 2px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .round{width:48px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
 #count{color:var(--mute);margin:0 0 6px}#count:empty{display:none}
 header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;margin-right:-11px}
-#tools{position:sticky;top:0;z-index:2;margin:0 -20px;padding:calc(env(safe-area-inset-top) + 6px) 20px 8px;background:var(--bg)}
+#tools{position:sticky;top:0;z-index:2;margin:0 -20px;padding:calc(var(--top) + 6px) 20px 8px;background:var(--bg)}
 .bar1,#findBox{display:flex;gap:10px}#findBox{margin-top:16px}#finder{background:none;width:44px;min-height:44px;margin-right:-11px}#finder[aria-expanded=true]{color:var(--green)}
 #filter{flex:1;min-width:0}#sort{flex:0 0 auto;max-width:44%}
 
@@ -275,6 +281,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 </style>
 </head>
 <body>
+<div id="edge"></div>
 <svg hidden>
 <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></symbol>
@@ -1672,10 +1679,10 @@ $('fill').onclick=async()=>{
 let taps=0,tapTimer;
 // Neuigkeiten, neueste zuerst. Der erste Eintrag bestimmt auch die Versionsnummer der App. Vier Einträge reichen.
 const NEWS=[
+  {v:'3.22',fix:['Auf neueren iPhones sollte der obere Rand der App jetzt scharf bleiben und nicht mehr verschwimmen.']},
   {v:'3.21',neu:['Nach jeder neuen Version zeigt dir dieses Fenster kurz, was sich geändert hat. Nachlesen kannst du es in den Einstellungen unter „Was ist neu?“.']},
   {v:'3.20',neu:['Dein Regal kann jetzt Buchrücken statt Cover zeigen, dicke Bücher sind dabei dicker. Umschalten kannst du in den Einstellungen unter „Regal-Design“.']},
   {v:'3.19',neu:['Gerät verloren? Mit „Sync-Code erneuern“ in den Einstellungen sperrst du alle anderen Geräte aus.']},
-  {v:'3.18',fix:['Kann das Handy den Speicher einmal nicht lesen, bleiben deine Bücher jetzt sicher erhalten.','Ein zugeschickter Link verbindet dein Gerät nicht mehr ohne Nachfrage mit einem fremden Regal.']},
 ];
 $('version').textContent='Version '+NEWS[0].v;
 function showNews(list){
