@@ -34,3 +34,7 @@ Seitenzahl: Deutsche Nationalbibliothek (exakte Ausgabe), dann Google Books, dan
 Genre: Kategorien von Google und Angaben der Deutschen Nationalbibliothek, zugeordnet über die Tabelle `GENRES` in `index.html`.
 
 Sonst von Hand: Cover fotografieren, Rückseite mit „Text scannen“ einlesen
+
+## Deko im Regal
+
+In der Ansicht „Buchrücken“ stellt `decorate()` höchstens ein Stück pro Brett dazu. Welche Stücke zu sehen sind, bestimmt `season()` nach dem Datum, vom 1. Dezember bis 6. Januar gibt es zusätzlich Girlanden und Schnee. Die Bilder in `deko/` sind selbst modelliert und in dreifacher Größe gespeichert, `DEKO` enthält die Breite im Regal und die Bildhöhe in Pixeln.

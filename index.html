@@ -153,7 +153,7 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 @media(prefers-reduced-motion:reduce){.switch input,.switch input::after{transition:none}}
 
 /* Auswahl der Regal-Designs */
-#modes{margin-top:10px}#views{margin-top:14px}#colors{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 0;margin:8px 0 0}#colors button{background:none;padding:0;min-height:0;display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--mute);padding:6px 0;border-radius:10px}#colors i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}#colors [aria-pressed=true]{color:var(--ink);font-weight:600}#colors [aria-pressed=true] i{outline:3px solid var(--green);outline-offset:3px}
+#modes{margin-top:10px}#views{margin-top:14px}#dekos{margin-top:10px}#colors{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 0;margin:8px 0 0}#colors button{background:none;padding:0;min-height:0;display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--mute);padding:6px 0;border-radius:10px}#colors i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}#colors [aria-pressed=true]{color:var(--ink);font-weight:600}#colors [aria-pressed=true] i{outline:3px solid var(--green);outline-offset:3px}
 #hue{-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:44px;height:44px;padding:0;margin:0;background:none;touch-action:pan-y}#hue::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg in oklch longer hue,oklch(.62 .13 0),oklch(.62 .13 360))}#hue::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-8px;border-radius:50%;background:oklch(.62 .13 var(--at));border:4px solid #fff;box-shadow:0 1px 5px #0007}
 #looks{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;margin:4px -20px 0;padding:6px 20px 2px;scrollbar-width:none}#looks::-webkit-scrollbar{display:none}#looks button{flex:0 0 136px;scroll-snap-align:start;padding:0 0 4px;background:none;font-size:15px;border-radius:12px}
 #looks [aria-pressed=true]{font-weight:600}#looks [aria-pressed=true] .mini{outline:3px solid var(--pick);outline-offset:2px}
@@ -195,6 +195,18 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 .back b{flex:1;min-width:0;font:650 12.5px/1.12 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.back .two{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .back small{flex:none;max-width:42%;color:inherit;font:500 10.5px/1.2 -apple-system,system-ui,sans-serif}
 @media(prefers-reduced-motion:reduce){.spine{transition:none}}
+
+/* Deko zwischen den Buchrücken. --lift ist der Abstand vom Brett zum unteren Rand der Reihe. */
+.spines{--lift:20px}[data-look=nussholz] .spines{--lift:28px}[data-look=studio] .spines{--lift:16px}
+.deko{flex:none;position:relative;z-index:1;pointer-events:none;width:var(--dw);height:var(--dh);margin-bottom:calc(var(--lift) - 10px)}
+.deko img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
+.deko.drift{margin-bottom:var(--lift)}.deko.drift img{height:20px;width:88px}
+.deko.hang{margin-bottom:calc(var(--lift) + 52px)}
+.deko.hang::before{content:"";position:absolute;left:50%;top:-60px;height:74px;width:1px;background:var(--mute);opacity:.6}
+.deko.hang::after{content:"";position:absolute;z-index:-1;inset:-14px;border-radius:50%;background:radial-gradient(closest-side,#ffb34788,#ffb34700)}
+.girlande{flex:none;align-self:flex-end;position:relative;z-index:2;width:0;height:0;margin:0 0 var(--lift) -1px;pointer-events:none}
+.girlande::before{content:"";position:absolute;top:-6px;left:var(--gx);width:var(--gw);height:37px;background:url(deko/girlande.webp) 0 0/270px 37px repeat-x}
+.haube{position:absolute;z-index:1;left:-1px;right:-1px;bottom:calc(100% - 5px);height:15px;border-radius:8px 8px 4px 4px/9px 9px 4px 4px;background:url(deko/haube.webp) var(--p) 0/112px 17px;pointer-events:none}
 
 #help{text-align:center;text-decoration:none}#helpRow{margin:4px 0 24px}#helpRow>*{margin:0}
 #newsList h3{margin:18px 0 4px}#newsList ul{margin:0;padding-left:20px}#newsList li{margin:6px 0;line-height:1.45}#newsList .hint{margin:10px 0 0;font-weight:600}
@@ -398,7 +410,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <dialog id="cfg" aria-labelledby="cfgH">
 <div class="head"><h2 id="cfgH">Einstellungen</h2><button id="cfgClose" class="round" aria-label="Schließen"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button></div>
 <div class="row" id="helpRow"><a class="btn" id="help" href="anleitung/">Anleitung öffnen</a><button id="newsOpen">Was ist neu?</button></div>
-<section><h3 id="looksH">Regal-Design</h3><div id="looks" role="group" aria-labelledby="looksH"></div><div id="views" class="seg" role="group" aria-label="Ansicht der Bücher"></div></section>
+<section><h3 id="looksH">Regal-Design</h3><div id="looks" role="group" aria-labelledby="looksH"></div><div id="views" class="seg" role="group" aria-label="Ansicht der Bücher"></div><div id="dekos" class="seg" role="group" aria-label="Deko im Regal"></div></section>
 <section><h3>Farben</h3><div id="modes" class="seg" role="group" aria-label="Hell oder dunkel"></div>
 <div id="colors" role="group" aria-label="Farbe"></div>
 <label id="hueBox">Eigener Farbton<input id="hue" type="range" min="0" max="359" step="1"></label></section>
@@ -529,8 +541,10 @@ function setLook(k){
 function drawViews(){
   const on=pref('spines')===true;
   redraw($('views'),[['Cover',false],['Buchrücken',true]].map(([name,v])=>option(name,v===on,()=>setView(v))));
+  $('dekos').hidden=!on;redraw($('dekos'),[['Mit Deko',true],['Ohne Deko',false]].map(([name,v])=>option(name,v===(pref('deko')!==false),()=>{save('deko',v);drawViews();render()})));
 }
 const setView=v=>{save('spines',v);drawViews();render()};
+addEventListener('resize',()=>{if($('shelf').querySelector('.spines')&&$('shelf').clientWidth!==dekoWidth)render()});
 $('hue').oninput=()=>{save('own',true);save('tint',+$('hue').value);setLook(root.dataset.look)};
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>setLook(root.dataset.look));
 
@@ -601,6 +615,50 @@ function spine(b,fn){
   };
   return c;
 }
+/* ---------- Deko im Regal, passend zur Jahreszeit ---------- */
+// Breite im Regal, dann Höhe des Bilds in Pixeln. Die Bilder sind dreimal so groß und haben am Rand Platz für den Schatten.
+const DEKO={bogenhanf:[96,214],monstera:[186,222],kerze:[80,213],sanduhr:[82,160],tulpen:[128,207],kuerbisse:[182,118],muscheln:[172,96],
+  tanne:[118,227],lebkuchenhaus:[148,109],stern:[116,118],schneekugel:[90,115],geschenke:[136,103],wehe:[62,20]};
+function season(d=new Date()){
+  const m=d.getMonth()+1,t=d.getDate();
+  if(m===12||m===1&&t<7)return{xmas:true,list:['tanne','schneekugel','stern','lebkuchenhaus','geschenke','kerze']};
+  return{list:m<3?['kerze','bogenhanf','sanduhr','monstera']:m<6?['tulpen','sanduhr','bogenhanf','monstera']:m<9?['muscheln','bogenhanf','sanduhr','monstera']:['kuerbisse','kerze','sanduhr','bogenhanf']};
+}
+function dekoItem(name){
+  const[w,h]=DEKO[name],e=el('div','deko'+({stern:' hang',wehe:' drift'}[name]||'')),i=el('img');
+  e.style.cssText=`--dw:${w}px;--dh:${h}px`;i.alt='';i.decoding='async';i.src=`deko/${name}.webp`;e.append(i);return e;
+}
+// Rechnet nach, welche Bücher auf welches Brett passen, und stellt höchstens ein Stück pro Brett dazu:
+// auf dem letzten Brett ans freie Ende, sonst auf jedes zweite Brett zwischen die Bücher.
+let dekoWidth=0;
+function decorate(){
+  dekoWidth=$('shelf').clientWidth;
+  const{list,xmas}=season();let turn=0,board=0;
+  const next=room=>{for(let i=0;i<list.length;i++){const n=list[(turn+i)%list.length];if(DEKO[n][0]+1<=room){turn+=i+1;return n}}return null};
+  for(const g of $('shelf').querySelectorAll('.spines')){
+    const c=getComputedStyle(g),pad=parseFloat(c.paddingLeft),room=g.clientWidth-pad-parseFloat(c.paddingRight)-1,books=[...g.children],wide=books.map(b=>parseFloat(b.style.getPropertyValue('--w'))+1);
+    if(room<200)continue;
+    for(let i=0;i<books.length;board++){
+      const fill=max=>{let n=i,sum=0;while(n<books.length&&sum+wide[n]<=max+1){sum+=wide[n];n++}return[n,sum]};
+      let[end,sum]=fill(room),name=null,after;
+      if(end===books.length){name=next(room-sum)||(xmas&&room-sum>DEKO.wehe[0]?'wehe':null);after=books[end-1]}
+      else if(board%2===0){
+        name=next(150);
+        if(name){[end]=fill(room-DEKO[name][0]-1);after=books[i+Math.ceil((end-i)*.55)-1]}
+      }
+      let last=books[end-1];
+      if(name){const d=dekoItem(name);after.after(d);if(after===last)last=d}
+      if(xmas){
+        last.after(el('i','girlande'));
+        for(const b of books.slice(i,end))if(hash(b.getAttribute('aria-label'))%5<3){const i=el('i','haube');i.style.setProperty('--p',-8-hash(b.getAttribute('aria-label'))%43+'px');b.firstChild.append(i)}
+      }
+      i=end;
+    }
+  }
+  if(xmas)for(const e of $('shelf').querySelectorAll('.girlande')){ // über die ganze Breite, auch wenn das Brett nicht voll ist
+    const x=e.getBoundingClientRect().left;e.style.cssText=`--gx:${-x}px;--gw:${document.documentElement.clientWidth}px`;
+  }
+}
 const starText=n=>n?n.toLocaleString('de-DE')+(n===1?' Stern':' Sterne'):'Keine Bewertung';
 function starLine(n){
   const e=el('div','stars','★'.repeat(Math.floor(n)));if(n%1)e.append(el('span','half','★'));
@@ -640,6 +698,7 @@ function render(){
     const top=el('div','shelfTop');top.append(el('span','',count(shelves.length,'Regal','Regale')),add);
     $('shelf').replaceChildren(...(shelves.length?[top]:[]),...shelves.map(l=>section(l.name,all.filter(b=>inShelf(b,l.id)).sort(sort),l)));
   }else $('shelf').replaceChildren(...groups.map(([k,bs])=>section(k,bs,tab==='wish'&&!f&&!guest&&server()?wishShelf():null)));
+  if(narrow&&!f&&pref('deko')!==false)decorate();
   $('count').textContent=guest&&all.length?count(all.length)+', nur zum Ansehen':'';
   $('tools').hidden=!all.length;$('stats').hidden=!!guest||!all.some(b=>st(b)==='read');
   $('tabs').hidden=!!guest;
@@ -1679,10 +1738,10 @@ $('fill').onclick=async()=>{
 let taps=0,tapTimer;
 // Neuigkeiten, neueste zuerst. Der erste Eintrag bestimmt auch die Versionsnummer der App. Vier Einträge reichen.
 const NEWS=[
+  {v:'3.23',neu:['Frohe Weihnachten im Regal: Zwischen den Buchrücken stehen jetzt Tannenbaum, Lebkuchenhaus, Schneekugel und mehr, dazu Girlanden und etwas Schnee. Nach dem 6. Januar wechselt die Deko mit der Jahreszeit.','Zu sehen ist sie, wenn du in den Einstellungen unter „Regal-Design“ die Buchrücken wählst. Dort kannst du sie auch abschalten.']},
   {v:'3.22',fix:['Auf neueren iPhones sollte der obere Rand der App jetzt scharf bleiben und nicht mehr verschwimmen.']},
   {v:'3.21',neu:['Nach jeder neuen Version zeigt dir dieses Fenster kurz, was sich geändert hat. Nachlesen kannst du es in den Einstellungen unter „Was ist neu?“.']},
   {v:'3.20',neu:['Dein Regal kann jetzt Buchrücken statt Cover zeigen, dicke Bücher sind dabei dicker. Umschalten kannst du in den Einstellungen unter „Regal-Design“.']},
-  {v:'3.19',neu:['Gerät verloren? Mit „Sync-Code erneuern“ in den Einstellungen sperrst du alle anderen Geräte aus.']},
 ];
 $('version').textContent='Version '+NEWS[0].v;
 function showNews(list){
