@@ -5,6 +5,7 @@ Private Web-App für gelesene Bücher: https://d5nyyprj25-spec.github.io/buecher
 - `index.html`: die ganze App. Bücher liegen in IndexedDB auf dem Gerät, optional zusätzlich im eigenen Worker.
 - `literata.woff2`: Schrift (Lizenz in `literata-LICENSE.txt`).
 - `qr.mjs`: erzeugt den QR-Code ([uqr](https://github.com/unjs/uqr), Lizenz in `qr-LICENSE.txt`).
+- Neue Version: in `index.html` oben in `NEWS` einen Eintrag ergänzen (`neu` und/oder `fix`) und den ältesten entfernen. Daraus kommen die Versionsnummer und das Fenster „Das ist neu“, das jeder nach dem Update einmal sieht.
 - `scanner/`: Barcode-Erkennung ([barcode-detector](https://github.com/Sec-ant/barcode-detector) 3.0.8 und [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) 2.2.4, unverändert aus npm, Lizenz in `scanner/LICENSE.txt`). Bei einer neuen Version auch die Dateinamen ändern, `sw.js` speichert sie dauerhaft.
 - `sw.js`: lässt die App ohne Internet starten.
 - `worker.js`: Cloudflare-Worker für „Geräte verbinden“, „Regal teilen“ und speicherbare DNB-Klappentexte.

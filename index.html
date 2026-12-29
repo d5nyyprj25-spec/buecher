@@ -190,6 +190,9 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 .back small{flex:none;max-width:42%;color:inherit;font:500 10.5px/1.2 -apple-system,system-ui,sans-serif}
 @media(prefers-reduced-motion:reduce){.spine{transition:none}}
 
+#help{text-align:center;text-decoration:none}#helpRow{margin:4px 0 24px}#helpRow>*{margin:0}
+#newsList h3{margin:18px 0 4px}#newsList ul{margin:0;padding-left:20px}#newsList li{margin:6px 0;line-height:1.45}#newsList .hint{margin:10px 0 0;font-weight:600}
+
 /* Nussholz: ein Bücherschrank mit Rückwand und dicken Böden */
 [data-look=nussholz] #shelf .grid{--ink:#f8efe6;--mute:#d6c1ae;--gold:#f0c36a;--green:#f2c193;margin:0 -20px;padding:20px 20px 18px;border-top:12px solid var(--board);border-bottom:12px solid var(--edge);box-shadow:inset 0 14px 14px -8px #0008;
   background:repeating-linear-gradient(90deg,#0000 0 41px,#0003 41px 42px,#fff1 42px 43px,#0000 43px 88px,#0002 88px 89px),var(--panel)}
@@ -231,7 +234,7 @@ dialog .round[aria-label="Schließen"]{display:none}
 }
 .head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
 label{display:block;margin-top:16px;font-size:15px;color:var(--mute)}label>input,label>textarea{margin-top:6px;color:var(--ink)}
-.btn{margin:0;color:var(--ink);font-size:16px}#help{display:block;text-align:center;text-decoration:none;margin:14px 0 26px}
+.btn{margin:0;color:var(--ink);font-size:16px}
 .hint{color:var(--mute);font-size:15px;margin:8px 0 0}
 
 #reader{border-radius:16px;overflow:hidden;margin-top:12px}#reader video{display:block}
@@ -282,7 +285,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.20.1</footer>
+<footer id="version"></footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -380,9 +383,14 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <div class="row"><button id="sOff" class="danger">Link abschalten</button><button id="sDel" class="danger">Regal löschen</button></div>
 </dialog>
 
+<dialog id="news" aria-labelledby="newsH">
+<div class="head"><h2 id="newsH">Das ist neu</h2><button id="newsClose" class="round" aria-label="Schließen"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<div id="newsList"></div>
+<div class="row"><button id="newsOk" class="main">Alles klar</button></div>
+</dialog>
 <dialog id="cfg" aria-labelledby="cfgH">
 <div class="head"><h2 id="cfgH">Einstellungen</h2><button id="cfgClose" class="round" aria-label="Schließen"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button></div>
-<a class="btn" id="help" href="anleitung/">Anleitung öffnen</a>
+<div class="row" id="helpRow"><a class="btn" id="help" href="anleitung/">Anleitung öffnen</a><button id="newsOpen">Was ist neu?</button></div>
 <section><h3 id="looksH">Regal-Design</h3><div id="looks" role="group" aria-labelledby="looksH"></div><div id="views" class="seg" role="group" aria-label="Ansicht der Bücher"></div></section>
 <section><h3>Farben</h3><div id="modes" class="seg" role="group" aria-label="Hell oder dunkel"></div>
 <div id="colors" role="group" aria-label="Farbe"></div>
@@ -1662,6 +1670,30 @@ $('fill').onclick=async()=>{
 };
 // Technische Felder erscheinen erst nach fünfmal Tippen auf die Versionsnummer.
 let taps=0,tapTimer;
+// Neuigkeiten, neueste zuerst. Der erste Eintrag bestimmt auch die Versionsnummer der App. Vier Einträge reichen.
+const NEWS=[
+  {v:'3.21',neu:['Nach jeder neuen Version zeigt dir dieses Fenster kurz, was sich geändert hat. Nachlesen kannst du es in den Einstellungen unter „Was ist neu?“.']},
+  {v:'3.20',neu:['Dein Regal kann jetzt Buchrücken statt Cover zeigen, dicke Bücher sind dabei dicker. Umschalten kannst du in den Einstellungen unter „Regal-Design“.']},
+  {v:'3.19',neu:['Gerät verloren? Mit „Sync-Code erneuern“ in den Einstellungen sperrst du alle anderen Geräte aus.']},
+  {v:'3.18',fix:['Kann das Handy den Speicher einmal nicht lesen, bleiben deine Bücher jetzt sicher erhalten.','Ein zugeschickter Link verbindet dein Gerät nicht mehr ohne Nachfrage mit einem fremden Regal.']},
+];
+$('version').textContent='Version '+NEWS[0].v;
+function showNews(list){
+  $('newsList').replaceChildren(...list.flatMap(n=>[el('h3','','Version '+n.v),...[['Neu',n.neu],['Behoben',n.fix]].filter(([,t])=>t).flatMap(([name,t])=>{
+    const ul=el('ul');ul.append(...t.map(x=>el('li','',x)));return[el('p','hint',name),ul];
+  })]));
+  $('news').showModal();$('news').scrollTop=0;
+}
+// Nach einem Update einmal zeigen, was seit der zuletzt gesehenen Version dazukam. Wer neu anfängt, sieht nichts.
+function checkNews(){
+  const seen=pref('seen'),i=NEWS.findIndex(n=>n.v===seen);
+  if(!i)return;
+  if(!books.length)return save('seen',NEWS[0].v);
+  showNews(NEWS.slice(0,i<0?2:i));
+}
+$('news').addEventListener('close',()=>save('seen',NEWS[0].v));
+$('newsOk').onclick=$('newsClose').onclick=()=>$('news').close();
+$('newsOpen').onclick=()=>showNews(NEWS);
 $('version').onclick=()=>{
   clearTimeout(tapTimer);tapTimer=setTimeout(()=>taps=0,2000);
   if(++taps===5){taps=0;$('settings').onclick();$('admin').hidden=false;$('admin').scrollIntoView()}
@@ -1761,6 +1793,7 @@ if('token'in cfg||'url'in cfg){delete cfg.token;delete cfg.url;saveCfg()} // Zug
   // Link aus dem QR-Code, falls er mit der normalen Kamera geöffnet wurde
   const hash=location.hash;
   if(hash.startsWith('#code=')){history.replaceState(null,'',location.pathname);if(server()){$('settings').onclick();join(hash,true)}}
+  else checkNews();
 })();
 </script>
 </body>
