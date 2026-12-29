@@ -4,6 +4,7 @@
 //   POST /share        verwaltet geteilte Regale ({"action":"get|on|off|rename|delete","id":…,"name":…}).
 //   GET  /shared/<T>   liefert nur die Bücher des geteilten Regals zu diesem Link, ohne Notizen.
 //   POST /gift/<T>     reserviert ein Wunschbuch als Geschenk ({"id":…,"on":true|false}). Das eigene Regal erfährt davon nichts.
+//   POST /renew        zieht das Regal auf einen neuen Sync-Code um ({"code":…,"device":{…}}). Der alte Code gilt danach nicht mehr.
 //   POST /delete       löscht das Online-Regal samt allen Links.
 //   GET  /blurb/<IDN>  reicht den Klappentext der Deutschen Nationalbibliothek weiter.
 const ORIGIN = 'https://d5nyyprj25-spec.github.io';
@@ -42,9 +43,9 @@ async function small(request) {
 }
 
 // Liefert das Regal zum Sync-Code oder null.
-async function shelfOf(request) {
-  const code = (request.headers.get('Authorization') || '').replace('Bearer ', '');
-  if (!/^[0-9A-HJKMNP-TV-Z]{24}$/.test(code)) return null;
+const shelfOf = request => hashOf((request.headers.get('Authorization') || '').replace('Bearer ', ''));
+async function hashOf(code) {
+  if (typeof code !== 'string' || !/^[0-9A-HJKMNP-TV-Z]{24}$/.test(code)) return null;
   // Gespeichert wird nur der Hash. Aus der Datenbank lässt sich kein Code zurückrechnen.
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
   return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -160,6 +161,21 @@ async function gift(token, request, db) {
   return meta.changes ? json('{"gift":true}') : fail(409, 'Schon vergeben');
 }
 
+// Neuer Sync-Code. Bücher, Links und Reservierungen ziehen um, verbunden bleibt nur das Gerät, das den Code erneuert.
+async function renew(request, db, shelf) {
+  const { code, device } = await small(request), next = await hashOf(code);
+  if (!next || next === shelf || !isDevice(device?.id)) return fail(400, 'Ungültige Daten');
+  if (await isGone(db, next) || await db.prepare('SELECT 1 FROM books WHERE shelf = ? LIMIT 1').bind(next).first()) return fail(409, 'Code schon vergeben');
+  if (!await checkIn(db, shelf, device)) return fail(403, 'Gerät wurde entfernt');
+  await db.batch([
+    db.prepare('INSERT OR IGNORE INTO gone (shelf) VALUES (?)').bind(shelf),
+    db.prepare('UPDATE devices SET shelf = ? WHERE shelf = ? AND id = ?').bind(next, shelf, device.id),
+    ...['books', 'lists', 'gifts'].map(t => db.prepare(`UPDATE ${t} SET shelf = ? WHERE shelf = ?`).bind(next, shelf)),
+    db.prepare('DELETE FROM devices WHERE shelf = ?').bind(shelf),
+  ]);
+  return json('{"renewed":true}');
+}
+
 const remove = async (db, shelf) => {
   await db.batch([
     db.prepare('INSERT OR IGNORE INTO gone (shelf) VALUES (?)').bind(shelf),
@@ -185,7 +201,7 @@ export default {
       // Bremse gegen Massenanfragen, pro Internetanschluss. Greift nur, wenn die Bindung LIMIT eingerichtet ist.
       const limit = await env.LIMIT?.limit({ key: request.headers.get('CF-Connecting-IP') || '' });
       if (limit && !limit.success) return fail(429, 'Zu viele Anfragen');
-      const action = { '/sync': sync, '/share': share, '/devices': devices, '/delete': (_, db, shelf) => remove(db, shelf) }[pathname];
+      const action = { '/sync': sync, '/share': share, '/devices': devices, '/renew': renew, '/delete': (_, db, shelf) => remove(db, shelf) }[pathname];
       if (request.method === 'POST' && action) {
         const shelf = await shelfOf(request);
         if (!shelf) return fail(401, 'Ungültiger Code');

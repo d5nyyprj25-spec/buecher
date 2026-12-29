@@ -19,7 +19,7 @@ Bereits eingerichtet: Worker `buecher-sync` mit D1-Datenbank `buecher` (Speicher
 4. Empfohlen: eine Rate-Limit-Bindung mit dem Namen `LIMIT` (200 Anfragen pro 60 Sekunden). Sie bremst Massenanfragen.
 5. Adresse des Workers in `index.html` bei `const SERVER` eintragen. Zum Testen reicht der Admin-Bereich der App (fünfmal auf die Versionsnummer tippen).
 
-Jedes Regal gehört zu einem zufälligen Sync-Code. Auf dem Server liegt nur dessen Hash. Jedes geteilte Regal und die Wunschliste haben einen eigenen Link. Er liefert nur die Bücher dieses Regals, ohne Notizen, Lesedatum und ISBN. Die Zuordnung steht am Buch (`lists`, beim ersten Regal `shared`), Namen und Links liegen auf dem Server. Geschenk-Reservierungen (Tabelle `gifts`) liefert der Server nur über den Ansehen-Link, nie an das eigene Regal.
+Jedes Regal gehört zu einem zufälligen Sync-Code. Auf dem Server liegt nur dessen Hash. „Sync-Code erneuern“ zieht das Regal auf einen neuen Code um und trennt alle anderen Geräte. Jedes geteilte Regal und die Wunschliste haben einen eigenen Link. Er liefert nur die Bücher dieses Regals, ohne Notizen, Lesedatum und ISBN. Die Zuordnung steht am Buch (`lists`, beim ersten Regal `shared`), Namen und Links liegen auf dem Server. Geschenk-Reservierungen (Tabelle `gifts`) liefert der Server nur über den Ansehen-Link, nie an das eigene Regal.
 
 ## Woher Klappentext und Cover kommen
 

@@ -249,7 +249,7 @@ label{display:block;margin-top:16px;font-size:15px;color:var(--mute)}label>input
 #covers>*{flex:none;width:92px;padding:0;min-height:0;background:none;border-radius:4px}
 #covers [aria-pressed=true]{outline:3px solid var(--green);outline-offset:3px}
 #covers .btn{aspect-ratio:2/3;background:var(--fill);display:grid;place-items:center;align-content:center;gap:6px;text-align:center;font-size:14px;line-height:1.25;border-radius:4px}
-#wipeBox{margin-top:22px;border-top:1px solid var(--fill)}#wipeBox summary{color:var(--mute);font-weight:400;font-size:15px;margin-top:4px}#wipe{box-shadow:inset 0 0 0 1.5px var(--red)}
+#renewBox{margin-top:22px}#renewBox,#wipeBox{border-top:1px solid var(--fill)}#renewBox summary,#wipeBox summary{color:var(--mute);font-weight:400;font-size:15px;margin-top:4px}#renewBox[open],#wipeBox[open]{padding-bottom:12px}#wipe{box-shadow:inset 0 0 0 1.5px var(--red)}
 summary{padding:14px 0;margin-top:10px;color:var(--green);font-weight:600;cursor:pointer}details label:first-of-type{margin-top:0}
 section+section{margin-top:28px}
 #qr{display:block;width:min(70%,240px);margin:18px auto 0;border-radius:12px;background:#fff}#code{font:600 18px/1.5 ui-monospace,Menlo,monospace;text-align:center;margin:12px auto 0;max-width:16ch;user-select:all;-webkit-user-select:all}
@@ -269,7 +269,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p id="count"></p></header>
 <div id="tools"><div class="bar1"><div id="tabs" role="group" aria-label="Status"></div><button id="finder" class="round" aria-label="Suchen und sortieren" aria-expanded="false" aria-controls="findBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></button></div><div id="findBox" hidden><input id="filter" type="search" placeholder="Suchen" aria-label="Im Regal suchen"><select id="sort" aria-label="Sortieren"><option value="date">Neueste</option><option value="title">Titel</option><option value="author">Autor</option><option value="rating">Bewertung</option></select><div id="genres" role="group" aria-label="Nach Genre filtern"></div></div></div>
 <main id="shelf"></main>
-<footer id="version">Version 3.18</footer>
+<footer id="version">Version 3.19</footer>
 <button id="fab" class="main"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Buch</button>
 <div id="toast" role="status"></div>
 
@@ -392,6 +392,8 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <div id="remind" class="note" hidden><strong>Sichere deinen Sync-Code</strong><p>Ohne ihn kommst du nicht mehr an dein Online-Regal, wenn dieses Gerät verloren geht. Leg ihn zum Beispiel in deiner Passwort-App oder deinen Notizen ab.</p>
 <div class="row"><button id="codeSave" class="main">Code sichern</button><button id="codeDone">Ist gesichert</button></div></div>
 <div class="row"><button id="linkEnd">Dieses Gerät trennen</button></div>
+<details id="renewBox"><summary>Sync-Code erneuern</summary><p class="hint">Hilft, wenn ein Gerät verloren ging oder jemand deinen Code kennt. Der alte Code gilt dann nicht mehr und alle anderen Geräte werden getrennt. Geteilte Links funktionieren weiter.</p>
+<div class="row"><button id="renew">Neuen Code erstellen</button></div></details>
 <details id="wipeBox"><summary>Online-Regal löschen</summary><p class="hint">Trennt alle Geräte und löscht deine Online-Kopie samt geteilten Regalen und Links. Die Bücher auf deinen Geräten bleiben. Das lässt sich nicht rückgängig machen.</p>
 <div class="row"><button id="wipe" class="danger">Endgültig löschen</button></div></details></div>
 <p class="hint" id="linkMsg" role="status"></p></section>
@@ -400,9 +402,7 @@ footer{width:fit-content;margin-inline:auto;padding:14px 24px;user-select:none;-
 <p class="hint" id="where"></p>
 <div class="row"><button id="export">Exportieren</button><label class="btn">Importieren<input type="file" accept=".json,application/json" id="import" hidden></label></div></section>
 <section id="admin" hidden><h3>Admin</h3>
-<label>Neuer Worker (Geräte verbinden, Klappentexte)<input id="server" type="url" placeholder="https://…workers.dev"></label>
-<label>Alter Worker: Adresse<input id="url" type="url" placeholder="https://…workers.dev"></label>
-<label>Alter Worker: Passwort (TOKEN)<input id="token" type="password"></label>
+<label>Worker: Adresse<input id="server" type="url" placeholder="https://…workers.dev"></label>
 <label>Eigener Google-Books-API-Schlüssel<input id="gkey" autocapitalize="off" autocomplete="off"></label>
 <div class="row"><button class="main" id="cfgSave">Speichern</button></div></section>
 </dialog>
@@ -1236,16 +1236,7 @@ $('ebDone').onclick=()=>{if(ebTo){setTab(ebTo);render()}$('add').close()};
 $('bDone').onclick=()=>{if(bTo){setTab(bTo);render()}$('add').close()};
 
 /* ---------- Online-Sicherung, Backup, Einstellungen ---------- */
-async function sync(){
-  if(guest||navigator.onLine===false)return;
-  if(cfg.code&&server())return syncCode();
-  if(!cfg.url||!cfg.token)return;
-  try{
-    const r=await fetch(cfg.url.replace(/\/$/,''),{method:'POST',headers:{Authorization:'Bearer '+cfg.token,'Content-Type':'application/json'},body:JSON.stringify(books)});
-    if(!r.ok)throw 0;
-    books=merge(books,await r.json());await store();render();
-  }catch{toast('Online-Sicherung fehlgeschlagen. Auf dem Gerät ist alles gespeichert.')}
-}
+async function sync(){if(!guest&&navigator.onLine!==false&&cfg.code&&server())return syncCode()}
 
 /* Geräte verbinden: Jedes Regal hat einen zufälligen Code (120 Bit). Wer ihn kennt, sieht das Regal. */
 const ABC='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
@@ -1267,7 +1258,7 @@ function newDevice(){
   const app=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
   return{id:uid(),name:`${kind} (${app?'App':'Browser'})`};
 }
-function unlink(){delete cfg.device;delete cfg.lists;delete cfg.code;delete cfg.saved;saveCfg();lastSync=0;$('codeBox').hidden=true;drawLink()}
+function unlink(){delete cfg.device;delete cfg.lists;delete cfg.code;delete cfg.saved;delete cfg.next;saveCfg();lastSync=0;$('codeBox').hidden=true;drawLink()}
 let syncing=false,again=false,lastSync=0;
 async function syncCode(){
   if(syncing){again=true;return}
@@ -1293,7 +1284,8 @@ async function syncCode(){
     }
     lastSync=Date.now();render();
   }catch(e){
-    ok=false;const why={403:'Dieses Gerät wurde vom Abgleich getrennt. Deine Bücher bleiben hier gespeichert.',410:'Das Online-Regal wurde gelöscht. Deine Bücher bleiben auf diesem Gerät.'}[e.message];
+    if(e.message==='410'&&cfg.code===code&&await moved()){again=true;return ok}
+    ok=false;const why={403:'Dieses Gerät wurde vom Abgleich getrennt. Deine Bücher bleiben hier gespeichert.',410:'Das Online-Regal wurde gelöscht oder hat einen neuen Sync-Code. Deine Bücher bleiben auf diesem Gerät.'}[e.message];
     if(why&&cfg.code===code){unlink();toast(why)}else toast('Abgleich fehlgeschlagen. Auf dem Gerät ist alles gespeichert.');
   }
   finally{syncing=false;drawLink();if(again){again=false;if(ok)sync()}}
@@ -1304,7 +1296,7 @@ function drawLink(){
   $('remind').hidden=!on||cfg.saved===cfg.code;
   $('linkOff').hidden=on;$('linkOn').hidden=!on;
   $('linkState').textContent=on?(lastSync?'Verbunden. Zuletzt abgeglichen um '+new Date(lastSync).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr.':'Verbunden. Noch nicht abgeglichen.'):'';
-  $('where').textContent=on||cfg.url&&cfg.token?'':'Deine Bücher liegen nur auf diesem Gerät. Exportiere sie ab und zu.';
+  $('where').textContent=on?'':'Deine Bücher liegen nur auf diesem Gerät. Exportiere sie ab und zu.';
 }
 // Legt ein Online-Regal mit neuem Sync-Code an.
 async function createCode(){
@@ -1357,6 +1349,32 @@ async function send(data,copied,failed='Teilen ist hier nicht möglich.'){
 }
 $('codeSave').onclick=()=>send({title:'Sync-Code Bücherregal',text:pretty(cfg.code)},'Code kopiert');
 $('codeDone').onclick=()=>{cfg.saved=cfg.code;saveCfg();drawLink()};
+/* Sync-Code erneuern. Der neue Code wird vor der Anfrage gemerkt (next). Kommt die Antwort nicht an,
+   obwohl der Umzug geklappt hat, findet das Gerät sein Regal beim nächsten Abgleich trotzdem wieder. */
+async function adopt(){
+  cfg.code=link.code=cfg.next;delete cfg.next;delete cfg.saved;saveCfg();await store();drawLink();
+}
+async function moved(){
+  if(!cfg.next)return false;
+  try{if(!(await exchange(cfg.next,0,[])).books.length)return false}catch{return false}
+  await adopt();return true;
+}
+$('renew').onclick=async()=>{
+  if(!confirm('Neuen Sync-Code erstellen? Der alte gilt dann nicht mehr. Andere Geräte werden getrennt und brauchen den neuen Code.'))return;
+  $('renew').disabled=true;$('linkMsg').textContent='Code wird erneuert …';
+  const idle=async()=>{while(syncing)await new Promise(r=>setTimeout(r,100))};
+  await idle();let ok=await sync();await idle(); // erst alles hochladen
+  const code=cfg.code;
+  if(ok&&code){
+    cfg.next||=newCode();saveCfg();syncing=true;
+    try{await api('/renew',{code:cfg.next,device:cfg.device});await adopt()}
+    catch(e){ok=e.message==='410'&&await moved()}
+    finally{syncing=false}
+  }
+  $('renew').disabled=false;
+  if(!ok||!code)return $('linkMsg').textContent=cfg.code?'Das hat nicht geklappt. Prüfe die Internetverbindung und versuch es noch einmal.':'';
+  $('linkMsg').textContent='';$('renewBox').open=false;toast('Neuer Sync-Code erstellt');showCode();$('codeBox').scrollIntoView({block:'center'});sync();askDevices();
+};
 $('wipe').onclick=async()=>{
   if(!confirm('Online-Regal endgültig löschen? Alle verbundenen Geräte werden getrennt, geteilte Regale und ihre Links verschwinden. Die Bücher auf den Geräten bleiben erhalten.'))return;
   try{await api('/delete',{});unlink();toast('Online-Regal gelöscht')}
@@ -1384,7 +1402,7 @@ function drawDevices(list){
     else{
       const del=el('button','danger','Entfernen');del.setAttribute('aria-label',`„${d.name}“ entfernen`);
       del.onclick=async()=>{
-        if(confirm(`„${d.name}“ entfernen? Das Gerät wird nicht mehr abgeglichen. Bücher, die dort gespeichert sind, bleiben dort. Mit dem Sync-Code lässt es sich wieder verbinden.`)&&await askDevices('remove',d.id))toast('Gerät entfernt');
+        if(confirm(`„${d.name}“ entfernen? Das Gerät wird nicht mehr abgeglichen. Bücher, die dort gespeichert sind, bleiben dort. Mit dem Sync-Code lässt es sich wieder verbinden. Ist es verloren gegangen, erneuere danach auch den Sync-Code.`)&&await askDevices('remove',d.id))toast('Gerät entfernt');
       };li.append(del);
     }
     return li;
@@ -1606,9 +1624,9 @@ $('version').onclick=()=>{
   clearTimeout(tapTimer);tapTimer=setTimeout(()=>taps=0,2000);
   if(++taps===5){taps=0;$('settings').onclick();$('admin').hidden=false;$('admin').scrollIntoView()}
 };
-$('settings').onclick=()=>{$('admin').hidden=true;drawLink();askDevices();for(const k of['server','gkey','url','token'])$(k).value=cfg[k]||'';if(!$('fill').disabled||!gaps().length||$('fillMsg').textContent==='')gapText();$('cfg').showModal();$('cfg').scrollTop=0};
+$('settings').onclick=()=>{$('admin').hidden=true;drawLink();askDevices();for(const k of['server','gkey'])$(k).value=cfg[k]||'';if(!$('fill').disabled||!gaps().length||$('fillMsg').textContent==='')gapText();$('cfg').showModal();$('cfg').scrollTop=0};
 $('cfgClose').onclick=()=>$('cfg').close();
-$('cfgSave').onclick=()=>{for(const k of['server','gkey','url','token'])cfg[k]=$(k).value.trim();saveCfg();$('cfg').close();toast('Gespeichert');sync()};
+$('cfgSave').onclick=()=>{for(const k of['server','gkey'])cfg[k]=$(k).value.trim();saveCfg();$('cfg').close();toast('Gespeichert');sync()};
 $('export').onclick=async()=>{
   const file=new File([JSON.stringify(books,null,2)],`buecher-${today()}.json`,{type:'application/json'});
   // In der Homescreen-App auf dem iPhone klappt nur das Teilen-Menü zuverlässig.
@@ -1683,6 +1701,7 @@ function unreadable(){
   e.append(el('h2','','Dein Regal lässt sich gerade nicht öffnen'),el('p','','Deine Bücher wurden nicht verändert. Schließe die App ganz und öffne sie neu.'),again);$('shelf').replaceChildren(e);
 }
 setLook(root.dataset.look);
+if('token'in cfg||'url'in cfg){delete cfg.token;delete cfg.url;saveCfg()} // Zugang zum Worker aus Version 1, samt Passwort
 (async()=>{
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   const token=location.hash.match(/^#regal=([0-9a-f]{32})$/)?.[1];
