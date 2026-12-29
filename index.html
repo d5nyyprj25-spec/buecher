@@ -153,7 +153,7 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 @media(prefers-reduced-motion:reduce){.switch input,.switch input::after{transition:none}}
 
 /* Auswahl der Regal-Designs */
-#modes{margin-top:10px}#views{margin-top:14px}#dekos{margin-top:10px}#dekoTip{font-size:15px;color:var(--mute);margin:10px 0 0}#dekoAuto{display:block;min-height:44px;padding:0;background:none;color:var(--green);font-weight:600}#colors{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 0;margin:8px 0 0}#colors button{background:none;padding:0;min-height:0;display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--mute);padding:6px 0;border-radius:10px}#colors i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}#colors [aria-pressed=true]{color:var(--ink);font-weight:600}#colors [aria-pressed=true] i{outline:3px solid var(--green);outline-offset:3px}
+#modes{margin-top:10px}#views{margin-top:14px}#dekos{margin-top:10px}@media(max-width:365px){#dekos button{font-size:13px;padding:6px 1px}}#dekoTip{font-size:15px;color:var(--mute);margin:10px 0 0}#dekoAuto{display:block;min-height:44px;padding:0;background:none;color:var(--green);font-weight:600}#colors{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 0;margin:8px 0 0}#colors button{background:none;padding:0;min-height:0;display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--mute);padding:6px 0;border-radius:10px}#colors i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}#colors [aria-pressed=true]{color:var(--ink);font-weight:600}#colors [aria-pressed=true] i{outline:3px solid var(--green);outline-offset:3px}
 #hue{-webkit-appearance:none;appearance:none;display:block;width:100%;min-height:44px;height:44px;padding:0;margin:0;background:none;touch-action:pan-y}#hue::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg in oklch longer hue,oklch(.62 .13 0),oklch(.62 .13 360))}#hue::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-8px;border-radius:50%;background:oklch(.62 .13 var(--at));border:4px solid #fff;box-shadow:0 1px 5px #0007}
 #looks{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;margin:4px -20px 0;padding:6px 20px 2px;scrollbar-width:none}#looks::-webkit-scrollbar{display:none}#looks button{flex:0 0 136px;scroll-snap-align:start;padding:0 0 4px;background:none;font-size:15px;border-radius:12px}
 #looks [aria-pressed=true]{font-weight:600}#looks [aria-pressed=true] .mini{outline:3px solid var(--pick);outline-offset:2px}
@@ -199,15 +199,25 @@ header .round{background:none;width:44px;min-height:44px}header .acts{gap:0;marg
 /* Deko zwischen den Buchrücken. --lift ist der Abstand vom Brett zum unteren Rand der Reihe. */
 #shelf{isolation:isolate}.spines{--lift:20px}[data-look=nussholz] .spines{--lift:28px}[data-look=studio] .spines{--lift:16px}
 .deko{flex:none;position:relative;z-index:1;pointer-events:none;width:var(--dw);height:var(--dh);margin-bottom:calc(var(--lift) - 10px)}
-.deko img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
-.deko[data-deko]{pointer-events:auto;cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.deko img{pointer-events:none}
-.deko.ghost{position:fixed;z-index:30;margin:0;pointer-events:none;filter:drop-shadow(0 10px 10px #0005)}.deko.ghost::before{display:none}
+.fig{position:absolute;left:calc(50% - var(--iw)/2);bottom:0;width:var(--iw);height:100%;transform-origin:50% 94%}.fig img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none}
+.fig .zu{opacity:0}[data-deko=kerze] .fig img{clip-path:inset(28.4% 0 0 0)}[data-deko=kerze] .fig .flame{clip-path:inset(0 0 71.6% 0);transform-origin:46.2% 28.4%}
+.nose{position:absolute;left:50.0%;top:45.0%;width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(closest-side,#ff5340aa,#ff534000);opacity:0}
+.flakes{position:absolute;left:14.4%;top:8.8%;width:71.1%;height:67.1%;border-radius:50%;overflow:hidden;display:none}.flakes>i{position:absolute;inset:0 0 27%;overflow:hidden}.flakes i i{position:absolute;inset:-40px 0 0;background:radial-gradient(circle,#fff 0 1.1px,#fff0 1.7px) 3px 5px/23px 40px,radial-gradient(circle,#fffd 0 .9px,#fff0 1.5px) 14px 22px/29px 40px,radial-gradient(circle,#fffc 0 .7px,#fff0 1.2px) 8px 31px/17px 40px}
+.live .zu{animation:blink var(--t) var(--d) infinite steps(1)}@keyframes blink{0%{opacity:0}97.6%{opacity:1}99.8%{opacity:0}}
+.live[data-deko=stern]{transform-origin:50% -46px;animation:swing 3.2s var(--d) ease-in-out infinite alternate}@keyframes swing{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.live[data-deko=katze] .fig{animation:breathe 2.4s ease-in-out infinite alternate}@keyframes breathe{to{transform:scale(1.012,1.035)}}
+.live:is([data-deko=pinguin],[data-deko=wichtel],[data-deko=lebkuchenmann],[data-deko=schneemann]) .fig{animation:wiggle calc(var(--t)*2) var(--d) ease-in-out infinite}@keyframes wiggle{0%,86%,100%{transform:none}89%,95%{transform:rotate(-3deg)}92%,98%{transform:rotate(3deg)}}
+.live .flame{animation:flicker 1.7s var(--d) ease-in-out infinite}@keyframes flicker{0%,100%{transform:none}22%{transform:scale(.95,1.06) skewX(2deg)}45%{transform:scale(1.03,.95) skewX(-2deg)}70%{transform:scale(.97,1.04) skewX(-1deg)}86%{transform:scale(1.02,.98) skewX(1.5deg)}}
+.live .nose{animation:glow 2.2s ease-in-out infinite alternate}@keyframes glow{to{opacity:.9}}
+.live .flakes{display:block}.live .flakes i i{animation:snow 7s linear infinite}@keyframes snow{to{transform:translateY(40px)}}
+.deko[data-deko]{pointer-events:auto;cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.fig{pointer-events:none}
+.deko.ghost,.deko.ghost *{animation:none!important}.deko.ghost{position:fixed;z-index:30;margin:0;pointer-events:none;filter:drop-shadow(0 10px 10px #0005)}.deko.ghost::before{display:none}
 .dropline{position:fixed;z-index:29;width:4px;height:190px;border-radius:2px;background:var(--green);pointer-events:none}
-@media(prefers-reduced-motion:no-preference){.deko.hop img{animation:hop .45s ease-out}}
-@keyframes hop{0%{transform:translateX(-50%) scale(.86,.8)}45%{transform:translate(-50%,-9px) scale(1.03,1.05)}75%{transform:translateX(-50%) scale(1.03,.96)}100%{transform:translateX(-50%)}}
-.deko.drift{margin-bottom:var(--lift)}.deko.drift img{height:20px;width:88px}
+@media(prefers-reduced-motion:no-preference){.deko.hop .fig{animation:hop .45s ease-out}}
+@keyframes hop{0%{transform:scale(.86,.8)}45%{transform:translateY(-9px) scale(1.03,1.05)}75%{transform:scale(1.03,.96)}100%{transform:none}}
+.deko.drift{margin-bottom:var(--lift)}
 .deko.hang{margin-bottom:calc(var(--lift) + 66px)}
-.deko.hang::before{content:"";position:absolute;left:50%;top:-60px;height:74px;width:1px;background:var(--mute);opacity:.6}
+.deko.hang::before{content:"";position:absolute;left:50%;top:-46px;height:60px;width:1px;background:var(--mute);opacity:.6}
 .deko.hang::after{content:"";position:absolute;z-index:-1;inset:-14px;border-radius:50%;background:radial-gradient(closest-side,#ffb34788,#ffb34700)}
 .girlande{flex:none;align-self:flex-end;position:relative;z-index:2;width:0;height:0;margin:0 0 var(--lift) -1px;pointer-events:none}
 .girlande::before{content:"";position:absolute;top:-6px;left:var(--gx);width:var(--gw);height:37px;background:url(deko/girlande.webp) 0 0/270px 37px repeat-x}
@@ -547,7 +557,7 @@ function drawViews(){
   const on=pref('spines')===true;
   redraw($('views'),[['Cover',false],['Buchrücken',true]].map(([name,v])=>option(name,v===on,()=>setView(v))));
   $('dekos').hidden=!on;$('dekoTip').hidden=!on||pref('deko')===false;$('dekoAuto').hidden=!Object.values(pref('place')||{}).some(l=>l.length);
-  redraw($('dekos'),[['Mit Deko',true],['Ohne Deko',false]].map(([name,v])=>option(name,v===(pref('deko')!==false),()=>{save('deko',v);drawViews();render()})));
+  redraw($('dekos'),[['Bewegte Deko',true],['Ruhige Deko','still'],['Ohne Deko',false]].map(([name,v])=>option(name,v===(pref('deko')??true),()=>{save('deko',v);drawViews();render()})));
 }
 $('dekoAuto').onclick=()=>{save('place',{});drawViews();render()};
 const setView=v=>{save('spines',v);drawViews();render()};
@@ -623,24 +633,33 @@ function spine(b,fn){
   return c;
 }
 /* ---------- Deko im Regal, passend zur Jahreszeit ---------- */
-// Breite im Regal, dann Höhe des Bilds in Pixeln. Die Bilder sind dreimal so groß und haben am Rand Platz für den Schatten.
-const DEKO={tanne:[98,178],stern:[99,104],lebkuchenhaus:[129,125],schneekugel:[90,123],geschenke:[129,126],kerze:[92,135],bogenhanf:[87,144],
-  kaktus:[96,131],sanduhr:[73,138],tulpen:[98,156],kuerbisse:[138,100],muscheln:[193,87],
-  schneemann:[106,133],wichtel:[83,137],pinguin:[88,123],rentier:[83,133],katze:[110,92],kakao:[82,110],lebkuchenmann:[82,113],wehe:[62,20]};
+// Breite im Regal, dann Höhe und Breite des Bilds in Pixeln. Die Bilder sind dreimal so groß und haben am Rand Platz für den Schatten.
+const DEKO={tanne:[98,178,123],stern:[99,104,122],lebkuchenhaus:[129,125,155],schneekugel:[90,123,115],geschenke:[129,126,156],kerze:[92,135,118],bogenhanf:[87,144,112],
+  kaktus:[96,131,121],sanduhr:[73,138,98],tulpen:[98,156,121],kuerbisse:[138,100,162],muscheln:[193,87,220],
+  schneemann:[106,133,131],wichtel:[83,137,108],pinguin:[88,123,114],rentier:[83,133,109],katze:[110,92,137],kakao:[82,110,108],lebkuchenmann:[82,113,107],wehe:[62,20,88]};
+const BLINK=['tanne','stern','lebkuchenhaus','schneekugel','geschenke','kerze','bogenhanf','kaktus','sanduhr','tulpen','kuerbisse','muscheln','schneemann','pinguin','rentier','kakao','lebkuchenmann']; // haben ein zweites Bild mit geschlossenen Augen
 function season(d=new Date()){
   const m=d.getMonth()+1,t=d.getDate();
   if(m===12||m===1&&t<7)return{xmas:true,list:['tanne','schneemann','lebkuchenhaus','rentier','stern','katze','geschenke','pinguin','schneekugel','wichtel','kakao','lebkuchenmann','kerze']};
   return{list:m<3?['kerze','bogenhanf','sanduhr','kaktus']:m<6?['tulpen','sanduhr','bogenhanf','kaktus']:m<9?['muscheln','bogenhanf','sanduhr','kaktus']:['kuerbisse','kerze','sanduhr','bogenhanf']};
 }
 function dekoItem(name){
-  const[w,h]=DEKO[name],e=el('div','deko'+({stern:' hang',wehe:' drift'}[name]||'')),i=el('img');
-  e.style.cssText=`--dw:${w}px;--dh:${h}px`;i.alt='';i.decoding='async';i.src=`deko/${name}.webp`;i.draggable=false;e.append(i);
+  const[w,h,iw]=DEKO[name],e=el('div','deko'+({stern:' hang',wehe:' drift'}[name]||''));
+  const seed=hash(name+Math.random()),fig=el('span','fig'),img=(file,cls)=>{const i=el('img',cls);i.alt='';i.decoding='async';i.draggable=false;i.src=`deko/${file}.webp`;return i};
+  e.style.cssText=`--dw:${w}px;--dh:${h}px;--iw:${iw}px;--t:${5+seed%40/10}s;--d:${-(seed%90)/10}s`;fig.append(img(name));e.append(fig);
+  if(BLINK.includes(name))fig.append(img(name+'-zu','zu'));
+  if(name==='kerze')fig.append(img(name,'flame'));
+  if(name==='rentier')fig.append(el('i','nose'));
+  if(name==='schneekugel'){const f=el('i','flakes'),g=el('i');g.append(el('i'));f.append(g);fig.append(f)}
   if(name!=='wehe'){e.dataset.deko=name;grabbable(e)}
   return e;
 }
 // Automatisch steht höchstens ein Stück pro Brett: auf dem letzten ans freie Ende, sonst auf jedem zweiten zwischen den Büchern.
 // Sobald jemand etwas verschiebt oder tauscht, merkt sich place die Plätze dieses Reiters: [Regal, Buch, davor?, Stück].
 let dekoWidth=0;
+// Bewegt sich nur, was gerade zu sehen ist, und nur, wenn weder App noch Gerät um Ruhe bitten.
+const awake=new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle('live',x.isIntersecting)));
+const lively=()=>pref('deko')!=='still'&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const places=()=>pref('place')?.[tab]||[];
 const setPlaces=l=>{save('place',{...pref('place'),[tab]:l});drawViews();render()};
 function decorate(){
@@ -677,6 +696,7 @@ function decorate(){
     }
     g.replaceChildren(...rows.flat());
   }
+  awake.disconnect();if(lively())for(const e of $('shelf').querySelectorAll('[data-deko]'))awake.observe(e);
   if(xmas)for(const e of $('shelf').querySelectorAll('.girlande')){ // über die ganze Breite, auch wenn das Brett nicht voll ist
     const x=e.getBoundingClientRect().left;e.style.cssText=`--gx:${-x}px;--gw:${document.documentElement.clientWidth}px`;
   }
@@ -1803,10 +1823,10 @@ $('fill').onclick=async()=>{
 let taps=0,tapTimer;
 // Neuigkeiten, neueste zuerst. Der erste Eintrag bestimmt auch die Versionsnummer der App. Vier Einträge reichen.
 const NEWS=[
+  {v:'3.26',neu:['Die Deko lebt: Figuren blinzeln, die Kerze flackert, der Stern schaukelt. Lieber ruhig? Wähle in den Einstellungen „Ruhige Deko“.']},
   {v:'3.25',neu:['Alles im neuen Look: Baum, Girlande, Lebkuchenhaus und die übrige Deko sind jetzt rund, weich und verspielt, viele Stücke mit Gesicht.'],fix:['Beim Scrollen verdeckt die Girlande nicht mehr die Reiter.']},
   {v:'3.24',neu:['Neue Mitbewohner im Regal: Schneemann, Wichtel, Pinguin, Rentier, schlafende Katze, Kakaobecher und Lebkuchenmann.','Deko selbst aufstellen: gedrückt halten und verschieben, oder antippen und tauschen.']},
   {v:'3.23',neu:['Frohe Weihnachten im Regal: Zwischen den Buchrücken steht jetzt Deko, die mit der Jahreszeit wechselt.','Zu sehen ist sie, wenn du in den Einstellungen unter „Regal-Design“ die Buchrücken wählst. Dort kannst du sie auch abschalten.']},
-  {v:'3.22',fix:['Auf neueren iPhones sollte der obere Rand der App jetzt scharf bleiben und nicht mehr verschwimmen.']},
 ];
 $('version').textContent='Version '+NEWS[0].v;
 function showNews(list){
