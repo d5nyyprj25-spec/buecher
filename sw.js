@@ -1,11 +1,11 @@
 // Lässt die App ohne Internet starten. Eigene Dateien kommen immer zuerst frisch aus dem Netz,
 // damit neue Versionen sofort ankommen. Der Speicher springt nur ein, wenn das Netz fehlt oder hängt.
-const APP = 'app-5';
+const APP = 'app-6';
 const LIB = 'scanner-1'; // Barcode-Bibliothek, Dateinamen enthalten die Version
 const COVERS = 'covers'; // füllt die Seite selbst, siehe keepCover in index.html
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(APP).then(c => c.addAll(['./', 'literata.woff2', 'qr.mjs'])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(APP).then(c => c.addAll(['./', 'literata.woff2', 'archivo.woff2', 'qr.mjs'])).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
